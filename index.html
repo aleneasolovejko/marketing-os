@@ -45,15 +45,15 @@ main,header,footer,section{position:relative;z-index:1}
 .top nav{display:flex;gap:6px}
 .top nav a{font-size:14px;color:var(--soft);padding:10px 14px;border-radius:999px;border:1px solid transparent}
 .top nav a.on{color:var(--ink);border-color:var(--ink)}
-body.inapp .grid-lines{display:none}.sm{display:none}
-@media (max-width:480px){.lg{display:none}.sm{display:inline}.logo{font-size:18px}.logo span.by{display:none}.top nav a{padding:10px 10px}}
+body.inapp .grid-lines{display:none}.ns{display:none}
+@media (max-width:480px){.nl{display:none}.ns{display:inline}.logo{font-size:18px}.logo span.by{display:none}.top nav a{padding:10px 10px}}
 </style>
 </head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="#home"><img src="img/ladybug.svg" alt="">Marketing <em>OS</em></a>
-<nav><a href="#home" data-nav="home"><span class="lg">Про платформу</span><span class="sm">Платформа</span></a><a href="#app" data-nav="app"><span class="lg">Мій кабінет</span><span class="sm">Кабінет</span></a></nav>
+<nav><a href="#home" data-nav="home"><span class="nl">Про платформу</span><span class="ns">Платформа</span></a><a href="#app" data-nav="app"><span class="nl">Мій кабінет</span><span class="ns">Кабінет</span></a></nav>
 </div></header>
 
 <main id="home">
@@ -109,6 +109,13 @@ body.inapp .grid-lines{display:none}.sm{display:none}
 <h2><em>Для кого</em> перша версія</h2>
 <p class="lead">Пілот я відкриваю для SMM-спеціалістів і маркетологів, які ведуть кілька клієнтських проєктів одночасно і втомились щоразу збирати стратегію з нуля. Підприємців і команди підключу наступними, коли ми перевіримо, що платформа реально економить час</p>
 <ol class="steps8"><li>Створити проєкт клієнта</li><li>Заповнити бриф і розпаковку</li><li>Дослідити аудиторію через ситуативки</li><li>Сформувати стратегію по драбині Ханта</li><li>Зібрати контент-систему і банк ідей</li><li>Спроєктувати воронку</li><li>Поставити KPI і порівняти план з фактом</li><li>Оновити гіпотези і йти далі</li></ol>
+</div></section>
+
+<section class="sec" id="inwork"><div class="wrap">
+<h2>Як це виглядає <em>в роботі</em></h2>
+<p class="lead">Це дашборд проєкту вигаданої студії брів. Усі цифри й діаграми збираються самі з того, що ти заповнюєш у розділах, а нижче можна відкрити цей приклад і погортати кожен розділ</p>
+<div class="demo"><div class="demohead"><img src="img/ladybug.svg" alt="">Приклад: Brow Atelier<small>вигаданий приклад</small></div><div id="demo"></div></div>
+<div class="cta" style="margin-top:22px"><button class="pill g" id="demoBtn">Відкрити приклад повністю <span style="font-family:var(--sans);font-size:15px">→</span></button></div>
 </div></section>
 
 <section class="sec" id="modules"><div class="wrap">
@@ -203,6 +210,69 @@ td.calc{white-space:nowrap;padding-top:12px;font-family:var(--serif);color:var(-
 .note{background:var(--tint);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--soft);margin-bottom:14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fbf4ee;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}.toast.on{opacity:1}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);margin-bottom:2px}.stack td:empty{display:none}}
+.pill.sm{font-size:15px;min-height:44px;padding:8px 18px}
+.vnote{color:var(--soft);font-size:14px;margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kc small{font-size:13px;color:var(--soft)}.kc b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;white-space:nowrap}.kc b.mid{font-size:24px}.kc b.warn{color:var(--wine)}
+.kc .vs{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kr{display:flex;align-items:center;gap:10px;min-height:30px}.spark{flex:1;height:30px;min-width:40px}
+.ch{font-size:13px;padding:1px 8px;border-radius:999px;white-space:nowrap}.ch.up{background:#efe6d6;color:#7a5a22}.ch.dn{background:#f3e3e5;color:var(--wine)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:12px}.g2 .pc{margin-bottom:0}
+.pc h3{font-size:21px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pc h3 .big{font-size:30px;color:var(--wine)}
+.pc h4{font:400 13px var(--sans);color:var(--soft);margin-bottom:6px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+.vrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut{position:relative;width:150px;height:150px;flex:none}.donut svg{width:100%;height:100%}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.dc b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}.dc small{font-size:12.5px;color:var(--soft)}
+.lgd{list-style:none;flex:1;min-width:160px}.lgd li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.lgd li:last-child{border:0}.lgd i{width:10px;height:10px;border-radius:50%;flex:none}.lgd span{flex:1}.lgd b{font-weight:400;font-family:var(--serif)}
+.gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.gauge{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.gw{position:relative;width:110px;height:110px}.gw svg{width:100%;height:100%}.gw b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:400;font-size:24px}
+.gauge span{font-size:14px;line-height:1.3}.gauge small{font-size:12.5px;color:var(--soft)}
+.lc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.lcy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--soft);text-align:right;height:200px;white-space:nowrap}
+.lcp{position:relative;height:200px}.lcp svg{position:absolute;inset:0;width:100%;height:100%}.dot{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--paper)}
+.lcx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:210px;padding-top:18px}.bg{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.bb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}.bb i{position:relative;width:min(16px,40%);border-radius:4px 4px 0 0}.bb i em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:300 11px var(--sans);color:var(--soft);font-style:normal;padding-bottom:2px}
+.bg>span{font-size:12px;color:var(--soft)}.bars+.lgd{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.bars+.lgd li{border:0;flex:0 0 auto}
+@media(max-width:600px){.bb i em{display:none}}
+.fn{display:flex;flex-direction:column;gap:10px}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.fbw{display:flex;justify-content:center}.fb{height:44px;border-radius:10px}.fl b{font-weight:400;font-family:var(--serif);font-size:17px;display:block}.fl small{font-size:13px;color:var(--soft);line-height:1.4;display:block}
+.mods{list-style:none}.mods li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.mods li:last-child{border:0}.mods .bar{margin:0;width:100%}.mods b{font-weight:400;text-align:right;color:var(--soft);font-size:13px}
+.mods button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;min-height:30px}.mods button:hover{color:var(--wine)}
+.persona{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}.persona dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}.persona dt{color:var(--soft);font-size:13px;padding-top:2px}.persona dd{font-family:var(--serif);font-size:17px}
+.persona .vrow{gap:14px}.persona .donut{width:110px;height:110px}.persona .lgd{min-width:130px}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.pp ul{padding-left:16px;font-size:14.5px;line-height:1.45}.pp li{margin-bottom:5px}.pp li::marker{color:var(--wine)}
+@media(max-width:500px){.pp{grid-template-columns:minmax(0,1fr)}}
+.curve{position:relative;height:150px;margin:6px 0}.curve svg{position:absolute;inset:0;width:100%;height:100%}.curve i{position:absolute;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font:400 13px var(--serif);font-style:normal;box-shadow:0 0 0 3px var(--paper)}
+.risk{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.risk ul{list-style:none}.risk li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14.5px}.risk b{font-weight:400;font-family:var(--serif);color:var(--wine)}
+.cjl b{font-weight:300}.cjl .st{display:none}@media(max-width:560px){.cjl .lf{display:none}.cjl .st{display:inline}}
+.cjl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font-size:12px;color:var(--soft);text-align:center;gap:4px}
+.dl{list-style:none}.dl li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.dl li:last-child{border:0}.dl li>span{font-family:var(--serif);color:var(--wine);white-space:nowrap}.dl b{font-weight:300;display:block;font-size:15px}.dl small{font-size:13px;color:var(--soft)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.fv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}@media(max-width:760px){.fv{grid-template-columns:minmax(0,1fr)}}
+.fv .fgrid{margin-top:0}
+input[type=date],td select,.emos select,.pedit select{font:300 15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-height:44px}
+td input[type=text]{font-size:15px;padding:9px 10px;min-height:44px}
+table.cjm{table-layout:fixed;min-width:860px}table.cjm th{padding:0 4px 8px}.stg{display:block;background:var(--wine);color:#fbf4ee;border-radius:12px;padding:9px 8px;text-align:center;font:400 15px var(--serif)}
+table.cjm td.rl{font-family:var(--serif);font-size:15.5px;background:var(--tint);border-radius:12px;padding:12px 10px;vertical-align:middle}
+table.cjm textarea{min-height:84px;font-size:14px}.emos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.calh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}.mn{font-family:var(--serif);font-weight:400;font-size:22px;min-width:150px;text-align:center}
+.fchip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--soft)}.fchip.on{border-color:var(--wine);color:var(--wine)}.fchip:focus-visible{outline:2px solid var(--gold)}
+.calsum{font-size:13.5px;color:var(--soft);margin:0 0 10px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wd{font-size:12.5px;color:var(--soft);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--tint)}
+.cd{min-height:104px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}.cd.off{background:rgba(241,236,230,.5)}
+.dn{all:unset;cursor:pointer;font-size:13px;color:var(--soft);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}.dn:hover{background:var(--tint);color:var(--ink)}.cd.td .dn{background:var(--wine);color:#fbf4ee}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:1.3;padding:4px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 16%,white);border-left:3px solid var(--c);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.chip:hover{background:color-mix(in srgb,var(--c) 28%,white)}
+.call{list-style:none;display:none}.call button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;width:100%;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.cdte{font-family:var(--serif);color:var(--wine)}.call i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}.call small{display:block;font-size:13px;color:var(--soft)}
+@media(max-width:700px){.calg{display:none}.call{display:block}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--soft)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pedit{margin-top:18px;padding:18px;border:1px solid var(--gold);border-radius:18px;background:var(--bg)}.pedit h3{font-size:22px;margin-bottom:6px}
+.demo{margin-top:36px;border:1px solid var(--line);border-radius:26px;background:var(--tint);padding:clamp(12px,2vw,22px);box-shadow:0 30px 60px -40px rgba(91,21,33,.35)}
+.demo .bar{width:100%}
+.demohead{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:var(--serif);font-size:18px}.demohead img{width:24px}.demohead small{font:300 13px var(--sans);color:var(--soft);margin-left:auto}
 </style>
 <section id="app"><div class="ws">
 <aside class="side">
@@ -217,127 +287,270 @@ td.calc{white-space:nowrap;padding-top:12px;font-family:var(--serif);color:var(-
 
 <script>
 {
+const C={wine:'#5b1521',wine2:'#86303f',gold:'#b48c4c',ink:'#21161a',rose:'#c48b95',sand:'#dccfc2',soft:'#6f6266',line:'#e3dbd2'};
+const PLAT=['Instagram','TikTok','YouTube','Telegram'];
+const TYPES=[['Експертний широкий',C.wine],['Прогрів',C.gold],['Сторітелінг',C.rose],['Розважальний',C.sand]];
+const PST=['Ідея','Сценарій','Знято','Опубліковано'];
+const TST=[['Заплановано',C.sand],['В роботі',C.gold],['На перевірці',C.rose],['Готово',C.wine]];
+const CJS=['Знайомство','Інтерес','Порівняння','Покупка','Досвід','Лояльність'];
+const CJR=[['act','Що робить клієнт'],['touch','Точки контакту'],['emo','Емоція'],['goal','Ціль бізнесу'],['kpi','KPI етапу']];
+const EMO=['—','1 · злість','2 · сумнів','3 · спокій','4 · радість','5 · захват'];
+const MN=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const WKC=[['reach','Охоплення',C.wine],['subs','Нові підписники',C.gold],['leads','Заявки',C.rose],['rev','Дохід, грн',C.ink]];
+const FC=[C.wine,C.wine2,C.rose,C.gold];
+
 const MODS=[
-{id:'brief',n:'Бриф і розпаковка',tier:'Starter',d:'Збираєш усе про продукт, ціль і людину за брендом, щоб стратегія спиралась на правду, а не на здогадки',
+{id:'dash',n:'Дашборд',dash:true,d:'Уся картина проєкту на одному екрані'},
+{id:'brief',n:'Бриф і розпаковка',tier:'Starter',d:'Продукт, ціль і людина за брендом, щоб стратегія спиралась на правду, а не на здогадки',
  m:['Розпаковку я завжди роблю у трьох шарах: минуле, теперішнє і майбутнє. З кожного шару дістаю сенси, цінності, тригери й особисті болі, бо саме з них потім народжуються теми, про які людині легко і чесно говорити','Тут же шукаємо «тему збудження» — широку тему, яка зачіпає людину найбільше особисто. Через неї найлегше заходити в блог і будувати аналогії з нішею'],
- b:[{t:'Продукт і ціль',f:[['product','Що продаємо','Продукт, формат, для кого він'],['price','Ціна і як продаємо','Директ, дзвінок, сайт, запуск'],['goal','Ціль на 3 місяці','Конкретний результат у цифрах'],['now','Що є зараз','Підписники, охоплення, продажі, що вже пробували']]},
-    {t:'Розпаковка у трьох шарах',f:[['past','Минуле','Звідки прийшла, переломні моменти, що пережила'],['present','Теперішнє','Цінності, як працює зараз, що бісить у ніші'],['future','Майбутнє','Куди йде, яким бачить бренд через рік'],['triggers','Тригери й особисті болі','Теми, від яких «закипає» і є що сказати'],['broad','Тема збудження','Широка тема, через яку легко заходити в блог']]}]},
-{id:'aud',n:'Дослідження аудиторії',tier:'Starter',d:'Сегменти, ситуативки До, Зараз і Потім, справжня задача клієнта і конкуренти, у яких уже вийшло',
- m:['Питання, яке я ставлю першим: яку справжню задачу людина вирішує, купуючи продукт. Не «хоче манікюр», а «хоче не ховати руки на важливій зустрічі»','Ситуативки бувають трьох типів, і вони прямо лягають у сценарій: До — момент усвідомлення (це хук), Зараз — критерій вибору (середина), Потім — момент відмови (фінал і висновок). Пиши їх сценами, в яких людина впізнає себе, а не діагнозами на кшталт «я лінива»','Конкурентів дивимось ширше, ніж прямих: лідерів ринку, людей зі сфери, український ринок і закордон. Ми завжди шукаємо людину, у якої вже вийшло'],
- b:[{t:'Сегменти і ситуативки',tb:'seg',cols:[['s','Сегмент'],['before','До: момент усвідомлення'],['now','Зараз: критерій вибору'],['after','Потім: момент відмови'],['job','Справжня задача'],['obj','Заперечення']]},
+ b:[{t:'Продукт і ціль',f:[['product','Що продаємо','Продукт, формат, для кого він'],['price','Ціна і як продаємо','Директ, дзвінок, сайт, запуск'],['goal','Ціль на найближчі місяці','Конкретний результат у цифрах'],['now','Що є зараз','Підписники, охоплення, продажі, що вже пробували']]},
+    {t:'Розпаковка у трьох шарах',f:[['past','Минуле','Звідки прийшла, переломні моменти'],['present','Теперішнє','Цінності, як працює зараз, що бісить у ніші'],['future','Майбутнє','Куди йде, яким бачить бренд через рік'],['triggers','Тригери й особисті болі','Теми, від яких «закипає» і є що сказати'],['broad','Тема збудження','Широка тема, через яку легко заходити в блог']]}]},
+{id:'persona',n:'Портрет клієнта',tier:'Starter',d:'Демографія, болі, ідеальний досвід і ситуативки До, Зараз, Потім',
+ m:['Питання, яке я ставлю першим: яку справжню задачу людина вирішує, купуючи продукт. Не «хоче брови», а «хоче не малюватися щоранку і виглядати зібраною»','Ситуативки бувають трьох типів, і вони прямо лягають у сценарій: До — момент усвідомлення (це хук), Зараз — критерій вибору (середина), Потім — момент відмови (фінал). Пиши їх сценами, в яких людина впізнає себе, а не діагнозами на кшталт «я лінива»','Конкурентів дивимось ширше, ніж прямих: лідерів ринку, людей зі сфери, український ринок і закордон. Ми завжди шукаємо людину, у якої вже вийшло'],
+ b:[{t:'Демографія',f:[['age','Вік','25–40'],['income','Дохід','від 25 000 грн'],['loc','Локація','Місто, район, онлайн'],['female','Жінок в аудиторії, %','Наприклад, 80']],viz:'gender',short:true},
+    {t:'Болі та ідеальний досвід',hint:'Кожен пункт пиши з нового рядка',f:[['pains','Болі','Що її дратує і заважає'],['ideal','Ідеальний досвід','Як має бути, щоб вона сказала «вау»']]},
+    {t:'Сегменти і ситуативки',tb:'seg',cols:[['s','Сегмент'],['before','До: момент усвідомлення'],['now','Зараз: критерій вибору'],['after','Потім: момент відмови'],['job','Справжня задача'],['obj','Заперечення']]},
     {t:'Конкуренти і ті, у кого вже вийшло',tb:'comp',cols:[['who','Хто'],['works','Що в них стало вірусним'],['sense','Сенс цього контенту'],['diff','Чим ти інша']]}]},
 {id:'strat',n:'Стратегія',tier:'Professional',d:'Позиціонування, широка й експертна теми і драбина Ханта, де кожна сходинка закрита контентом',
  m:['Один контент не працює на всі сходинки. Кожна тема починається з нульової сходинки, де людина ще не бачить проблеми, і веде її вгору: усвідомити проблему, шукати рішення, порівняти варіанти, обрати тебе','Широку й експертну теми обираємо через розпаковку особистості й експертності, бо хочемо підписників, схожих на тебе цінностями, сенсами і життєвими обставинами. Такі люди найлояльніші'],
  b:[{t:'Позиціонування',f:[['pos','Позиціонування одним реченням','Для кого, що робиш, чим інша'],['msg','Ключове повідомлення','Що людина має запам’ятати після 10 твоїх відео'],['expert','Експертна тема','Підтеми і питання, які ставить аудиторія'],['hyp','Цілі та гіпотези','Що перевіряємо в перший місяць']]},
     {t:'Драбина Ханта',tb:'hunt',fixed:true,seed:[['0 · Проблеми немає','Зачепити широкою темою'],['1 · Проблема є','Пояснити причину'],['2 · Шукає рішення','Показати шлях'],['3 · Рішення знайдено','Чому саме твій спосіб'],['4 · Сумніви','Зняти страхи'],['5 · Покупка','Запросити']],cols:[['step','Сходинка'],['task','Задача контенту'],['scene','Ситуативка: сцена, де людина впізнає себе'],['fmt','Тема і формат']]}]},
-{id:'content',n:'Контент-система',tier:'Professional',d:'Рубрики, банк ідей і розбір референсів методом «скелет і шкіра»',
- m:['У контенті три типи: експертний для широкої аудиторії (підписки і продажі), експертний прогрів для тих, хто дивиться, але не купує, і особистий сторітелінг для підписки на тебе як людину. Плюс розважальні рілс для охоплення','«Кради як художник»: беремо скелет вірусного відео, тобто його суть, яка часто не на поверхні і може бути з будь-якої ніші, і одягаємо в свою шкіру — подачу, формат, свої слова і приклади. Розбираємо кожне відео на ціль, суть і сценарій','Після сильного хука не відповідай одразу. Постав інформаційний розрив, підкидай масло у вогонь прикладами і розкривай відповідь тільки в інсайті наприкінці'],
- b:[{t:'Рубрики',tb:'rub',cols:[['r','Рубрика'],['type','Тип контенту'],['why','Навіщо вона'],['freq','Як часто']]},
+{id:'cjm',n:'Шлях клієнта',tier:'Professional',d:'Що людина робить, де тебе зустрічає і що відчуває на кожному етапі',
+ m:['Шлях клієнта я розписую поруч із драбиною Ханта: сходинки показують, що в голові у людини, а карта показує, де саме вона тебе зустрічає і що робить','Дивись на криву емоцій. Там, де вона падає, людина може піти, тож саме цьому етапу потрібен контент, що знімає сумнів, або турбота в сервісі'],
+ b:[{t:'Карта шляху клієнта',hint:'Оціни емоцію на кожному етапі, і крива намалюється сама',sp:'cjm'}]},
+{id:'content',n:'Контент-система',tier:'Professional',d:'Контент-календар, рубрики, банк ідей і розбір референсів методом «скелет і шкіра»',
+ m:['У контенті три типи: експертний для широкої аудиторії (підписки і продажі), експертний прогрів для тих, хто дивиться, але не купує, і особистий сторітелінг для підписки на тебе як людину. Плюс розважальні відео для охоплення','«Кради як художник»: беремо скелет вірусного відео, тобто його суть, яка часто не на поверхні і може бути з будь-якої ніші, і одягаємо в свою шкіру — подачу, формат, свої слова і приклади','Після сильного хука не відповідай одразу. Постав інформаційний розрив, підкидай масло у вогонь прикладами і розкривай відповідь тільки в інсайті наприкінці'],
+ b:[{t:'Контент-календар',hint:'Натисни на число, щоб додати пост, або на пост, щоб його змінити',sp:'cal'},
+    {t:'Рубрики',tb:'rub',cols:[['r','Рубрика'],['type','Тип контенту'],['why','Навіщо вона'],['freq','Як часто']]},
     {t:'Скелет і шкіра: розбір референсів',tb:'refs',cols:[['link','Посилання'],['views','Перегляди'],['skel','Скелет: суть'],['skin','Шкіра: подача'],['mine','Як забрати собі']]},
     {t:'Банк ідей',tb:'ideas',cols:[['broad','Широка тема'],['hook','Підтема і хук'],['thought','Експертна думка'],['bridge','Тригер і біль аудиторії'],['insight','Інсайт трьома словами'],['cta','CTA'],['fmt','Формат і подача']]}]},
-{id:'funnel',n:'Воронка і продажі',tier:'Professional',d:'Етапи від лід-магніту до наступної пропозиції і скрипт відповіді на «скільки коштує?»',
+{id:'funnel',n:'Воронка і продажі',tier:'Professional',d:'Етапи від лід-магніту до наступної пропозиції, конверсія між ними і скрипт відповіді на «скільки коштує?»',
  m:['CTA на підписку може бути просто висновком відео. CTA на продаж — завжди конкретна пропозиція для конкретного сегмента, з ціною вголос','На «скільки коштує?» спочатку три питання: яка ситуація зараз, який результат хоче людина і що їй заважає. Потім коротка відповідь під неї, ціна, деталі, ще раз результат і пропозиція. Розмова до 5 хвилин, без тиску і великих знижок. Слухай більше, ніж говориш'],
- b:[{t:'Етапи воронки',tb:'fun',fixed:true,seed:[['Лід-магніт'],['Трипвайр'],['Основний продукт'],['Наступна пропозиція']],cols:[['stage','Етап'],['offer','Що пропонуємо'],['price','Ціна'],['entry','Як людина сюди потрапляє'],['conv','Конверсія, план']]},
+ b:[{t:'Воронка в цифрах',viz:'funnel'},
+    {t:'Етапи воронки',tb:'fun',fixed:true,seed:[['Лід-магніт'],['Трипвайр'],['Основний продукт'],['Наступна пропозиція']],cols:[['stage','Етап'],['offer','Що пропонуємо'],['price','Ціна'],['entry','Як людина сюди потрапляє'],['cnt','Людей на етапі','num']]},
     {t:'Відповідь на «скільки коштує?»',f:[['q1','Питання про ситуацію зараз',''],['q2','Питання про бажаний результат',''],['q3','Питання про те, що заважає',''],['pitch','Коротка відповідь і пропозиція','Інсайт під людину, ціна, результат']]},
     {t:'Заперечення',tb:'obj',cols:[['o','Що кажуть'],['a','Як відповідаю']]}]},
-{id:'an',n:'Аналітика і звіт',tier:'Professional',d:'KPI під цілі, план і факт, висновки тижня і наступна гіпотеза',
+{id:'an',n:'Аналітика і звіт',tier:'Professional',d:'Показники по тижнях з графіками, цілі план і факт, висновки і наступна гіпотеза',
  m:['Метрики ставимо від цілі, а не навпаки. Якщо ціль — впізнаваність, дивимось охоплення і повернення людей. Якщо продажі — заявки і конверсію в оплату','Після кожного звіту записуй одну наступну гіпотезу. Так аналітика стає рішенням, а не таблицею для галочки'],
- b:[{t:'KPI: план і факт',tb:'kpi',calc:true,cols:[['k','Метрика'],['plan','План'],['fact','Факт']]},
+ b:[{t:'Огляд по тижнях',viz:'an'},{t:'Цілі: план і факт',viz:'goals'},
+    {t:'Показники по тижнях',tb:'wk',cols:[['w','Тиждень'],['reach','Охоплення','num'],['subs','Нові підписники','num'],['leads','Заявки','num'],['sales','Продажі','num'],['rev','Дохід, грн','num']]},
+    {t:'Цілі',tb:'kpi',calc:true,cols:[['k','Метрика'],['plan','План','num'],['fact','Факт','num']]},
     {t:'Звіт тижня',f:[['good','Що спрацювало і чому',''],['bad','Що не спрацювало і чому',''],['next','Наступна гіпотеза',''],['date','Дата наступного звіту','']]}]},
-{id:'pm',n:'Управління проєктом',tier:'Professional',d:'Задачі, дедлайни і чекліст запуску, щоб нічого не загубилось',
+{id:'pm',n:'Управління проєктом',tier:'Professional',d:'Задачі зі статусами і дедлайнами, прогрес команди і чекліст запуску',
  m:['Проєкт тримається на ритмі: бриф, стратегія, контент, воронка, звіт. Чекліст нижче — мінімум, без якого я не запускаю жоден проєкт'],
- b:[{t:'Задачі',tb:'tasks',cols:[['task','Задача'],['who','Хто'],['due','Дедлайн'],['st','Статус']]},
+ b:[{t:'Огляд задач',viz:'pm'},
+    {t:'Задачі',tb:'tasks',cols:[['task','Задача'],['who','Хто'],['due','Дедлайн','date'],['st','Статус','sel',TST.map(x=>x[0])]]},
     {t:'Чекліст запуску',ck:'launch',items:['Бриф погоджено з клієнтом','Розпаковку проведено у трьох шарах','Сегменти і ситуативки описані','Кожна сходинка Ханта закрита контентом','Банк ідей на 2 тижні вперед','Лід-магніт і кодове слово готові','Скрипт відповіді на «скільки коштує?» готовий','KPI і дата першого звіту визначені']}]}
 ];
+const WORK=MODS.filter(m=>!m.dash);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isNaN(n)?NaN:n};
+const NF=new Intl.NumberFormat('uk-UA');
+const fmt=v=>isNaN(v)||v==null?'—':NF.format(Math.round(v*10)/10);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const today=()=>{const d=new Date();return ymd(d.getFullYear(),d.getMonth(),d.getDate())};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d.getFullYear(),d.getMonth(),d.getDate())};
+const dfmt=s=>{if(!s)return '—';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})};
+const tcol=t=>(TYPES.find(x=>x[0]===t)||TYPES[0])[1];
+const lines=v=>String(v||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const note=t=>`<p class="vnote">${t}</p>`;
 const LS='mos_projects_v1',LSC='mos_cur_v1';
-const S={projects:[],cur:null,mod:null,mode:'local',col:null,q:{},tm:{}};
+const now=new Date();
+const S={projects:[],cur:null,mod:'dash',mode:'local',col:null,q:{},tm:{},cy:now.getFullYear(),cm:now.getMonth(),pf:'all',edit:null};
 try{S.projects=JSON.parse(localStorage.getItem(LS)||'[]');S.cur=localStorage.getItem(LSC)}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S.projects));localStorage.setItem(LSC,S.cur||'')}catch(e){}};
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(S.tt);S.tt=setTimeout(()=>el.classList.remove('on'),2200)}
 function setStatus(){$('#status').textContent=S.mode==='db'?'Збережено у твоєму акаунті':'Збереження: цей браузер на цьому пристрої'}
 
-/* ladder picture */
+/* ---------- charts ---------- */
+function donut(segs,center,sub){const tot=segs.reduce((a,s)=>a+(s.v||0),0),r=46,L=2*Math.PI*r;let off=0;
+const arcs=tot?segs.filter(s=>s.v>0).map(s=>{const len=s.v/tot*L;const el=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.c}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(L-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"/>`;off+=len;return el}).join(''):`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${C.line}" stroke-width="15"/>`;
+return `<div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true">${arcs}</svg><div class="dc"><b>${esc(center)}</b><small>${esc(sub||'')}</small></div></div>`}
+const legend=segs=>`<ul class="lgd">${segs.map(s=>`<li><i style="background:${s.c}"></i><span>${esc(s.l)}</span><b>${esc(s.t??s.v)}</b></li>`).join('')}</ul>`;
+function gauge(pct,label,sub){const ok=!isNaN(pct),p=ok?Math.max(0,Math.min(100,pct)):0,r=40,full=2*Math.PI*r,L=full*.75;
+return `<div class="gauge"><div class="gw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="${C.line}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L.toFixed(2)} ${full.toFixed(2)}" transform="rotate(135 50 50)"/>${p>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${pct>=100?C.gold:C.wine}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*p/100).toFixed(2)} ${full.toFixed(2)}" transform="rotate(135 50 50)"/>`:''}</svg><b>${ok?Math.round(pct)+'%':'—'}</b></div><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</div>`}
+function spark(vals,c){const v=vals.filter(x=>!isNaN(x));if(v.length<2)return '';const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;
+return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map((x,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(27-(x-mn)/rg*24).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
+function lineChart(series,labels){const all=series.flatMap(s=>s.vals).filter(x=>!isNaN(x));if(!all.length)return note('Ще немає даних');const mx=Math.max(...all)*1.12||1,n=labels.length;
+const X=i=>n>1?i/(n-1)*100:50,Y=x=>100-(isNaN(x)?0:x)/mx*100;
+const path=s=>s.vals.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(2)} ${Y(x).toFixed(2)}`).join(' ');
+const s0=series[0];
+return `<div class="lc"><div class="lcy"><span>${fmt(mx)}</span><span>${fmt(mx/2)}</span><span>0</span></div><div class="lcm"><div class="lcp"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${[0,50,100].map(y=>`<line x1="0" x2="100" y1="${y}" y2="${y}" stroke="${C.line}" vector-effect="non-scaling-stroke"/>`).join('')}<path d="${path(s0)} L100 100 L0 100Z" fill="${s0.c}" opacity=".07"/>${series.map(s=>`<path d="${path(s)}" fill="none" stroke="${s.c}" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('')}</svg>${s0.vals.map((x,i)=>isNaN(x)?'':`<i class="dot" style="left:${X(i)}%;top:${Y(x)}%;background:${s0.c}" title="${esc(labels[i])}: ${fmt(x)}"></i>`).join('')}</div><div class="lcx">${labels.map(l=>`<span>${esc(l)}</span>`).join('')}</div></div></div>`}
+function bars(labels,series){const mx=Math.max(1,...series.flatMap(s=>s.vals.filter(x=>!isNaN(x))));
+return `<div class="bars">${labels.map((l,i)=>`<div class="bg"><div class="bb">${series.map(s=>{const v=s.vals[i];return `<i style="height:${Math.max(2,(isNaN(v)?0:v)/mx*100)}%;background:${s.c}" title="${esc(s.l)}: ${fmt(v)}"><em>${isNaN(v)?'':fmt(v)}</em></i>`}).join('')}</div><span>${esc(l)}</span></div>`).join('')}</div>${legend(series.map(s=>({c:s.c,l:s.l,t:fmt(s.vals.reduce((a,b)=>a+(isNaN(b)?0:b),0))})))}`}
+
+/* ---------- visualisations ---------- */
+const VIZ={};
+VIZ.gender=p=>{const f=num(p.f.female);if(isNaN(f))return note('Впиши відсоток жінок, і тут з’явиться розподіл');const ff=Math.max(0,Math.min(100,f));const segs=[{v:ff,c:C.wine,l:'Жінки',t:ff+'%'},{v:100-ff,c:C.gold,l:'Чоловіки',t:(100-ff)+'%'}];return `<div class="vrow">${donut(segs,ff+'%','жінок')}${legend(segs)}</div>`};
+VIZ.funnel=p=>{const rows=p.t.fun||[],v=rows.map(r=>num(r.cnt));if(!v.some(x=>x>0))return note('Впиши в таблиці нижче, скільки людей на кожному етапі, і тут з’явиться воронка');const mx=Math.max(...v.filter(x=>x>0));
+return `<div class="fn">${rows.map((r,i)=>{const w=v[i]>0?Math.max(16,Math.sqrt(v[i]/mx)*100):16;const conv=i>0&&v[i-1]>0&&!isNaN(v[i])?`${Math.round(v[i]/v[i-1]*1000)/10}% з попереднього етапу`:'';return `<div class="fr"><div class="fbw"><div class="fb" style="width:${w}%;background:${FC[i%4]}"></div></div><div class="fl"><b>${esc(r.stage)} · ${fmt(v[i])}</b><small>${esc(r.offer||'')}${conv?`<br>${conv}`:''}</small></div></div>`}).join('')}</div>`};
+const wkRows=p=>(p.t.wk||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));
+function kpiCards(p){const wk=wkRows(p);if(!wk.length)return '';const col=k=>wk.map(r=>num(r[k]));
+return `<div class="kpis">${WKC.map(([k,l,c])=>{const v=col(k),last=v[v.length-1],prev=v[v.length-2],ch=!isNaN(last)&&prev>0?Math.round((last-prev)/prev*1000)/10:null;return `<div class="kc"><small>${l}</small><b>${fmt(last)}</b><div class="kr">${ch==null?'<span></span>':`<span class="ch ${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch}%</span>`}${spark(v,c)}</div><small class="vs">${ch==null?'останній тиждень':'до попереднього тижня'}</small></div>`}).join('')}</div>`}
+VIZ.an=p=>{const wk=wkRows(p);if(!wk.length)return note('Додай перший тиждень у таблицю «Показники по тижнях», і тут з’являться графіки');const col=k=>wk.map(r=>num(r[k])),labels=wk.map(r=>r.w||'');
+return `${kpiCards(p)}<div class="g2"><div class="pc"><h3>Охоплення по тижнях</h3>${lineChart([{vals:col('reach'),c:C.wine,l:'Охоплення'}],labels)}</div><div class="pc"><h3>Заявки і продажі</h3>${bars(labels,[{vals:col('leads'),c:C.gold,l:'Заявки'},{vals:col('sales'),c:C.wine,l:'Продажі'}])}</div></div>`};
+VIZ.goals=p=>{const rows=(p.t.kpi||[]).filter(r=>num(r.plan)>0);if(!rows.length)return note('Додай цілі з планом і фактом у таблицю «Цілі»');return `<div class="gauges">${rows.map(r=>gauge(num(r.fact)/num(r.plan)*100,r.k||'Ціль',`${fmt(num(r.fact))} з ${fmt(num(r.plan))}`)).join('')}</div>`};
+const tasks=p=>(p.t.tasks||[]).filter(r=>(r.task||'').trim());
+VIZ.pm=p=>{const ts=tasks(p);if(!ts.length)return note('Додай задачі в таблицю нижче, і тут з’явиться прогрес');const done=ts.filter(t=>t.st==='Готово').length,td=today();
+const over=ts.filter(t=>t.due&&t.due<td&&t.st!=='Готово'),next=ts.filter(t=>t.due&&t.due>=td&&t.st!=='Готово').sort((a,b)=>a.due<b.due?-1:1).slice(0,5);
+const segs=TST.map(([s,c])=>({v:ts.filter(t=>(t.st||'Заплановано')===s).length,c,l:s}));const pc=Math.round(done/ts.length*100);
+return `<div class="kpis"><div class="kc"><small>Усього задач</small><b>${ts.length}</b></div><div class="kc"><small>Виконано</small><b>${pc}%</b><div class="bar"><span style="width:${pc}%"></span></div></div><div class="kc"><small>Прострочені</small><b class="${over.length?'warn':''}">${over.length}</b><small class="vs">${over.length?esc(over[0].task):'усе вчасно'}</small></div><div class="kc"><small>Найближчий дедлайн</small><b class="mid">${next[0]?dfmt(next[0].due):'—'}</b><small class="vs">${next[0]?esc(next[0].task):''}</small></div></div>
+<div class="g2"><div class="pc"><h3>Статуси задач</h3><div class="vrow">${donut(segs,ts.length,'задач')}${legend(segs)}</div></div><div class="pc"><h3>Найближчі дедлайни</h3>${next.length?`<ul class="dl">${next.map(t=>`<li><span>${dfmt(t.due)}</span><div><b>${esc(t.task)}</b><small>${esc(t.who||'')} · ${esc(t.st||'Заплановано')}</small></div></li>`).join('')}</ul>`:note('Немає відкритих задач з дедлайном')}</div></div>`};
+VIZ.cjmcurve=p=>{const e=(p.cjm||[]).map(c=>num(c.emo));const pts=CJS.map((_,i)=>({x:(i+.5)/6*100,v:e[i]})).filter(q=>q.v>0).map(q=>({...q,y:92-(q.v-1)/4*80}));if(!pts.length)return note('Обери емоцію хоча б для одного етапу');
+return `<div class="curve"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="52" y2="52" stroke="${C.line}" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="${pts.map((q,i)=>`${i?'L':'M'}${q.x.toFixed(2)} ${q.y.toFixed(2)}`).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>${pts.map(q=>`<i style="left:${q.x}%;top:${q.y}%;background:${q.v<=2?C.wine:q.v>=4?C.gold:C.sand};color:${q.v<=2?'#fbf4ee':C.ink}">${q.v}</i>`).join('')}</div>`};
+
+/* ---------- special blocks ---------- */
+const SP={};
+function ensure(p){if(!p.cjm||p.cjm.length!==6)p.cjm=CJS.map((_,i)=>(p.cjm&&p.cjm[i])||{});if(!p.cal)p.cal=[];MODS.forEach(m=>(m.b||[]).forEach(b=>{if(b.fixed&&!p.t[b.tb])p.t[b.tb]=b.seed.map(r=>{const o={};b.cols.forEach(([k],i)=>o[k]=r[i]||'');return o})}))}
+SP.cjm=p=>`<div class="scroll"><table class="cjm"><colgroup><col style="width:112px">${CJS.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th>${CJS.map(s=>`<th><span class="stg">${s}</span></th>`).join('')}</tr></thead><tbody>${CJR.map(([k,l])=>k==='emo'?`<tr><td class="rl">${l}</td><td colspan="6"><div data-viz="cjmcurve"></div><div class="emos">${CJS.map((_,i)=>`<select data-cj="${i}" data-k="emo" aria-label="Емоція на етапі ${CJS[i]}">${EMO.map((e,j)=>`<option value="${j||''}" ${String(p.cjm[i].emo||'')===String(j||'')?'selected':''}>${e}</option>`).join('')}</select>`).join('')}</div></td></tr>`:`<tr><td class="rl">${l}</td>${CJS.map((_,i)=>`<td><textarea rows="3" data-cj="${i}" data-k="${k}" aria-label="${l}: ${CJS[i]}">${esc(p.cjm[i][k])}</textarea></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+SP.cal=p=>{const y=S.cy,m=S.cm,start=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),mk=ymd(y,m,1).slice(0,7),td=today();
+const posts=p.cal.filter(x=>S.pf==='all'||x.plat===S.pf),by={};posts.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
+const mp=posts.filter(x=>(x.date||'').startsWith(mk)).sort((a,b)=>a.date<b.date?-1:1);
+let cells='';for(let i=0;i<start;i++)cells+='<div class="cd off"></div>';
+for(let d=1;d<=days;d++){const ds=ymd(y,m,d);cells+=`<div class="cd ${ds===td?'td':''}"><button class="dn" data-newpost="${ds}" aria-label="Додати пост на ${d} число">${d}</button>${(by[ds]||[]).map(x=>`<button class="chip" data-post="${esc(x.id)}" style="--c:${tcol(x.type)}" title="${esc(x.plat)} · ${esc(x.status)}">${esc(x.title||'Без назви')}</button>`).join('')}</div>`}
+const cnt=PST.map(s=>mp.filter(x=>x.status===s).length);
+return `<div class="calh"><div class="row"><button class="x" data-calnav="-1" aria-label="Попередній місяць">‹</button><b class="mn">${MN[m]} ${y}</b><button class="x" data-calnav="1" aria-label="Наступний місяць">›</button><button class="fchip" data-calnav="0">Сьогодні</button></div><div class="row">${['all',...PLAT].map(f=>`<button class="fchip ${S.pf===f?'on':''}" data-pf="${f}">${f==='all'?'Усі':f}</button>`).join('')}<button class="pill g sm" data-newpost="${mk===td.slice(0,7)?td:ymd(y,m,1)}">+ Пост</button></div></div>
+<p class="calsum">${mp.length} постів цього місяця · ${PST.map((s,i)=>`${s.toLowerCase()}: ${cnt[i]}`).join(' · ')}</p>
+<div class="calg">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
+<ul class="call">${mp.length?mp.map(x=>`<li><button data-post="${esc(x.id)}"><span class="cdte">${dfmt(x.date)}</span><span><i style="background:${tcol(x.type)}"></i>${esc(x.title||'Без назви')}<small>${esc(x.plat)} · ${esc(x.type)} · ${esc(x.status)}</small></span></button></li>`).join(''):'<li class="vnote">Цього місяця постів ще немає</li>'}</ul>
+<div class="legend">${TYPES.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>${S.edit?editor(p):''}`};
+function editor(p){const x=S.edit.id?p.cal.find(q=>q.id===S.edit.id):null;const v=x||{date:S.edit.date,plat:'Instagram',type:TYPES[0][0],status:'Ідея',title:'',note:''};const opt=(arr,cur)=>arr.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('');
+return `<form id="postf" class="pedit"><h3>${x?'Редагувати пост':'Новий пост'}</h3><div class="fgrid"><label class="f">Тема або хук<input type="text" name="title" value="${esc(v.title)}" required></label><label class="f">Дата<input type="date" name="date" value="${esc(v.date)}" required></label><label class="f">Платформа<select name="plat">${opt(PLAT,v.plat)}</select></label><label class="f">Тип контенту<select name="type">${opt(TYPES.map(t=>t[0]),v.type)}</select></label><label class="f">Статус<select name="status">${opt(PST,v.status)}</select></label><label class="f">Нотатка<input type="text" name="note" value="${esc(v.note)}" placeholder="Сценарій, референс, CTA"></label></div><div class="row" style="margin-top:14px"><button class="pill g" type="submit">Зберегти</button><button class="pill" type="button" data-act="cancelpost">Скасувати</button>${x?'<button class="pill" type="button" data-act="delpost">Видалити</button>':''}</div></form>`}
+
+/* ---------- landing ---------- */
 const steps=['Проблеми немає','Проблема є','Шукає рішення','Рішення знайдено','Сумніви','Покупка'];
 $('#steps').innerHTML=(()=>{let d='M5 392',o='';steps.forEach((s,i)=>{const x=5+i*80,y=392-(i+1)*58;d+=` L${x} ${y} L${x+80} ${y}`;o+=`<text x="${x+6}" y="${y+30}" fill="#5b1521" font-family="Playfair Display,serif" font-style="italic" font-size="24">${i}</text><text x="${x+6}" y="${y+50}" fill="#21161a" font-family="IBM Plex Sans,sans-serif" font-weight="300" font-size="13.5">${s}</text>`});return `<path d="${d}" fill="none" stroke="url(#gl)" stroke-width="1.6" stroke-linejoin="round"/><line x1="5" y1="392" x2="535" y2="392" stroke="#e3dbd2"/>`+o})();
-$('#modCards').innerHTML=MODS.map((m,i)=>`<div class="pr"><div class="n">0${i+1}</div><div><h3>${m.n}</h3><span class="tag">${m.tier}</span></div><p>${m.d}</p></div>`).join('');
+$('#modCards').innerHTML=WORK.map((m,i)=>`<div class="pr"><div class="n">0${i+1}</div><div><h3>${m.n}</h3><span class="tag">${m.tier}</span></div><p>${m.d}</p></div>`).join('');
 
-/* projects */
+/* ---------- projects ---------- */
 const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const newProj=(name,client,niche)=>({id:uid(),name,client,niche,created:Date.now(),updated:Date.now(),f:{},t:{},c:{}});
+const newProj=(name,client,niche)=>{const p={id:uid(),name,client,niche,created:Date.now(),updated:Date.now(),f:{},t:{},c:{},cjm:null,cal:[]};ensure(p);return p};
 const cur=()=>S.projects.find(p=>p.id===S.cur);
-function seedTables(p){MODS.forEach(m=>m.b.forEach(b=>{if(b.fixed&&!p.t[b.tb])p.t[b.tb]=b.seed.map(r=>{const o={};b.cols.forEach(([k],i)=>o[k]=r[i]||'');return o})}))}
-function units(p,m){let n=0,d=0;m.b.forEach(b=>{if(b.f)b.f.forEach(([k])=>{n++;if((p.f[k]||'').trim())d++});if(b.tb){n++;const rows=p.t[b.tb]||[];const ed=b.cols.filter((c,i)=>!(b.fixed&&i<b.seed[0].length)).map(c=>c[0]);if(rows.some(r=>ed.some(k=>(r[k]||'').trim())))d++}if(b.ck)b.items.forEach((x,i)=>{n++;if(p.c[b.ck+i])d++})});return n?Math.round(d/n*100):0}
-const total=p=>Math.round(MODS.reduce((a,m)=>a+units(p,m),0)/MODS.length);
-
+function units(p,m){if(m.dash)return 0;let n=0,d=0;m.b.forEach(b=>{if(b.f)b.f.forEach(([k])=>{n++;if((p.f[k]||'').trim())d++});if(b.tb){n++;const rows=p.t[b.tb]||[];const ed=b.cols.filter((c,i)=>!(b.fixed&&i<b.seed[0].length)).map(c=>c[0]);if(rows.some(r=>ed.some(k=>String(r[k]||'').trim())))d++}if(b.ck)b.items.forEach((x,i)=>{n++;if(p.c[b.ck+i])d++});if(b.sp==='cjm'){n++;if((p.cjm||[]).some(c=>(c.act||'').trim()))d++}if(b.sp==='cal'){n++;if((p.cal||[]).length)d++}});return n?Math.round(d/n*100):0}
+const total=p=>Math.round(WORK.reduce((a,m)=>a+units(p,m),0)/WORK.length);
 function save(p){p.updated=Date.now();saveLocal();clearTimeout(S.tm[p.id]);S.tm[p.id]=setTimeout(()=>{S.q[p.id]=(S.q[p.id]||Promise.resolve()).then(()=>remote(p))},700)}
-async function remote(p){if(S.mode!=='db')return;try{await S.col.doc(p.id).set(JSON.parse(JSON.stringify(p)))}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await S.col.doc(p.id).set(JSON.parse(JSON.stringify(p)))}catch(e2){}}else{S.mode='local';setStatus();toast('Зберігаю в цьому браузері')}}}
-async function removeP(p){S.projects=S.projects.filter(x=>x.id!==p.id);if(S.cur===p.id){S.cur=S.projects[0]?.id||null;S.mod=null}saveLocal();if(S.mode==='db'){try{await S.col.doc(p.id).delete()}catch(e){}}renderApp()}
+async function remote(p){if(S.mode!=='db')return;const body=()=>JSON.parse(JSON.stringify(p));try{await S.col.doc(p.id).set(body())}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await S.col.doc(p.id).set(body())}catch(e2){}}else{S.mode='local';setStatus();toast('Зберігаю в цьому браузері')}}}
+async function removeP(p){S.projects=S.projects.filter(x=>x.id!==p.id);if(S.cur===p.id){S.cur=S.projects[0]?.id||null;S.mod='dash'}saveLocal();if(S.mode==='db'){try{await S.col.doc(p.id).delete()}catch(e){}}renderApp()}
 
-/* sample */
-function sample(){const p=newProj('Приклад: Brow Atelier','Студія брів (вигаданий приклад)','Б’юті, брови');seedTables(p);
-Object.assign(p.f,{product:'Комплексне оформлення брів і ламінування для жінок 25–40',price:'Запис через директ, від 900 грн',goal:'+40 нових записів за 3 місяці з Reels',now:'1 800 підписників, записи лише від постійних клієнток, Reels знімали без системи',past:'Почала з дому, працювала по 12 годин і боялась підняти ціну',present:'Цінує чесність: відмовляє, якщо форма не пасує обличчю',future:'Своя студія і навчання майстрів',broad:'Жіноча впевненість і як ми звикаємо себе не помічати',pos:'Брови, з якими не треба фарбуватись щоранку, для зайнятих жінок, які хочуть виглядати доглянуто без зусиль',msg:'Доглянутий вигляд без щоденних 15 хвилин перед дзеркалом'});
-p.t.seg=[{s:'Мама в декреті',before:'Побачила себе на фото з дитиною і не впізнала',now:'Шукає, щоб довго трималось і не треба було малювати',after:'Не хоче, щоб брови виглядали намальованими',job:'Знову відчути себе собою, а не тільки мамою',obj:'«Нема часу на себе»'}];
-p.t.hunt[0].scene='Знову 7:40, діти кричать, а ти малюєш одну брову вище за іншу';p.t.hunt[0].fmt='Широка тема: «Чому ми звикаємо себе не помічати», сторітелінг';
-p.t.fun[0].offer='Тест «Яка форма брів пасує твоєму обличчю»';p.t.fun[0].entry='Кодове слово ФОРМА в директ';p.t.fun[2].offer='Комплексне оформлення';p.t.fun[2].price='900 грн';
-p.t.kpi=[{k:'Записи з Reels',plan:'40',fact:'12'},{k:'Охоплення Reels',plan:'60000',fact:'41000'}];
-S.projects.unshift(p);S.cur=p.id;S.mod='brief';save(p);location.hash='app';renderApp()}
+/* ---------- sample ---------- */
+function sampleProject(){const p=newProj('Приклад: Brow Atelier','Студія брів, вигаданий клієнт','Б’юті, брови');
+Object.assign(p.f,{product:'Комплексне оформлення брів: підбір форми, ламінування, фарбування',price:'Запис через директ і онлайн-запис, 900 грн за комплекс',goal:'+60 нових записів за 2 місяці з Reels і контенту в профілі',now:'1 800 підписників, записуються тільки постійні клієнтки, Reels знімали без системи і без стратегії',past:'Почала працювати вдома після декрету, брала по 8 клієнток на день і боялась підняти ціну',present:'Цінує чесність: відмовляє, якщо форма не пасує обличчю. Бісить, коли в ніші обіцяють «брови як у зірки» всім підряд',future:'Своя студія на 3 крісла і навчання майстринь своєму підходу до форми',triggers:'Жінки, які забувають про себе. Дешеві майстри, що псують брови складом',broad:'Як ми звикаємо себе не помічати',
+age:'25–40',income:'від 25 000 грн',loc:'Київ, Оболонь і Виноградар',female:'92',
+pains:'Щоранку малює брови, і щоразу виходить по-різному\nБоїться, що після ламінування брови стануть як щітка\nНе розуміє, яка форма пасує її обличчю\nВже обпікалась у дешевих майстрів',
+ideal:'Прокинулась і вже виглядає доглянуто\nМайстриня сама підказує форму і пояснює догляд\nЗапис за хвилину, без довгих переписок\nРезультат тримається 6 тижнів',
+pos:'Брови, з якими не треба малюватися щоранку, для зайнятих жінок, які хочуть виглядати доглянуто без зусиль',msg:'Доглянутий вигляд без щоденних хвилин перед дзеркалом',expert:'Форми брів, ламінування, догляд. Питання аудиторії: чи шкодить ламінування, скільки тримається, як обрати форму',hyp:'Сторітелінг про ранок дасть більше заявок, ніж роботи «до і після» без пояснень',
+q1:'Як зараз виглядає твій ранок і скільки часу йде на брови?',q2:'Який результат хочеш бачити в дзеркалі через тиждень?',q3:'Що досі зупиняло записатися?',pitch:'Тобі підійде комплекс: підберу форму під обличчя, і 6 тижнів не треба малювати брови. Коштує 900 грн. Є віконце в четвер на 11:00, бронюю?',
+good:'Сторітелінг про ранок о 7:40 дав найбільше заявок за тиждень',bad:'Розважальні відео дають охоплення, але майже не дають заявок',next:'Тестуємо серію «До і після з поясненням форми» двічі на тиждень',date:dfmt(addDays(7))});
+p.t.seg=[{s:'Мама в декреті',before:'Побачила себе на фото з дитиною і не впізнала',now:'Шукає, щоб довго трималось і не треба було малювати',after:'Піде, якщо брови виглядатимуть намальованими',job:'Знову відчути себе собою, а не тільки мамою',obj:'«Нема часу на себе»'},{s:'Офісна дівчина 25–30',before:'У ліфті перед дзеркалом бачить, що одна брова «поїхала»',now:'Шукає швидко і поруч з роботою',after:'Відмовиться, якщо запис тільки через дзвінок',job:'Виглядати зібраною без ранкових зусиль',obj:'«Дорого за брови»'}];
+p.t.comp=[{who:'Студії брів у районі',works:'Відео «до і після» з поясненням форми',sense:'Людям цікаво, чому форма саме така',diff:'Пояснюю форму через риси обличчя і характер'},{who:'Б’юті-блогерки',works:'Ранкові рутини «зібратися за 5 хвилин»',sense:'Економія часу зранку',diff:'Даю цей результат без щоденного малювання'}];
+const hs=[['Знову 7:40, діти кричать, а ти малюєш одну брову вище за іншу','Широка тема «Як ми звикаємо себе не помічати», сторітелінг'],['Подруга на фото свіжа, а ти думаєш: «у неї просто гени»','Справа у формі, яка відкриває погляд, експертний широкий'],['О першій ночі гуглиш «ламінування брів відгуки»','Як обрати майстра і не переплатити, прогрів'],['Зберегла 5 профілів майстрів і не можеш обрати','Чому я спершу підбираю форму, а потім фарбую, експертний'],['«А раптом стануть як щітка?»','Розбір страхів і догляд після процедури, прогрів'],['Відкрила директ і не знаєш, що написати','Кодове слово ФОРМА і запис за хвилину, продаж']];
+p.t.hunt.forEach((r,i)=>{r.scene=hs[i][0];r.fmt=hs[i][1]});
+p.cjm=[{act:'Бачить Reels про те, як ми звикаємо себе не помічати',touch:'Reels, рекомендації',emo:'3',goal:'Зачепити і отримати підписку',kpi:'Охоплення, досмотри'},{act:'Дивиться профіль, хайлайти, роботи до і після',touch:'Профіль, сторіс',emo:'4',goal:'Довіра до майстрині',kpi:'Нові підписники'},{act:'Порівнює ціни з іншими студіями і сумнівається',touch:'Директ, Google Maps',emo:'2',goal:'Показати, чому якісний склад тримається довше',kpi:'Заявки в директ'},{act:'Пише кодове слово ФОРМА і записується',touch:'Директ, онлайн-запис',emo:'4',goal:'Перший візит',kpi:'Конверсія заявки в запис'},{act:'Приходить, хвилюється, не знає, як доглядати',touch:'Студія, нагадування в Telegram',emo:'2',goal:'Зняти тривогу турботою і памʼяткою',kpi:'Повторний запис'},{act:'Купує абонемент і рекомендує подрузі',touch:'Telegram-канал, сторіс',emo:'5',goal:'Повторні візити і рекомендації',kpi:'Абонементи, рекомендації'}];
+p.t.rub=[{r:'Обличчя і форма',type:'Експертний широкий',why:'Підписки і довіра',freq:'2 рази на тиждень'},{r:'Ранок без макіяжу',type:'Сторітелінг',why:'Підписка на особистість',freq:'1 раз на тиждень'},{r:'До і після з поясненням',type:'Прогрів',why:'Зняти сумніви',freq:'1 раз на тиждень'},{r:'Будні студії',type:'Розважальний',why:'Охоплення',freq:'1 раз на тиждень'}];
+p.t.refs=[{link:'Reels іншої майстрині',views:'1,2M',skel:'Людина впізнає себе в ранковій сцені',skin:'Розповідь від першої особи на тлі студії',mine:'Сцена о 7:40 і відповідь через форму брів'},{link:'TikTok візажистки',views:'640K',skel:'Очікування і реальність',skin:'Розбір форм на прикладі відомих облич',mine:'Розбираю форми на клієнтках за їхньою згодою'}];
+p.t.ideas=[{broad:'Як ми звикаємо себе не помічати',hook:'Як зробити так, щоб зранку взагалі не малювати брови?',thought:'Правильна форма економить час щоранку',bridge:'Мами в декреті, які не мають часу на себе',insight:'Форма важливіша за фарбу',cta:'Напиши ФОРМА, і я підберу форму під твоє обличчя',fmt:'Сторітелінг, голос за кадром'},{broad:'Гроші і переплата',hook:'Як зробити так, щоб дешеве ламінування не коштувало дорожче?',thought:'Дешеві склади ламають волосся',bridge:'Ті, хто вже обпікався',insight:'Дешеве виходить дорожче',cta:'Запис на корекцію за 450 грн',fmt:'Експертний, говоряча голова'},{broad:'Стосунки',hook:'Як зробити так, щоб чоловік помітив зміни, а ти нічого не казала?',thought:'Брови змінюють вираз обличчя',bridge:'Дівчата, які хочуть подобатися собі',insight:'Погляд відкривається',cta:'Підпишись, щоб не пропустити розбір форм',fmt:'Розважальний, ситуативка'}];
+const fo=[['Тест «Яка форма брів пасує саме тобі»','безкоштовно','Кодове слово ФОРМА в директ','420'],['Корекція форми','450 грн','Розсилка після тесту','96'],['Комплекс: форма, ламінування, фарбування','900 грн','Запис після корекції','58'],['Абонемент на 3 візити','2 400 грн','Пропозиція на першому візиті','21']];
+p.t.fun.forEach((r,i)=>{[r.offer,r.price,r.entry,r.cnt]=fo[i]});
+p.t.obj=[{o:'«Дорого за брови»',a:'Порахуймо твій час щоранку за 6 тижнів, і стане зрозуміло, що саме ти купуєш'},{o:'«Боюсь, що буде щітка»',a:'Показую роботи на таких самих бровах, як у тебе, і пояснюю догляд'},{o:'«Подумаю»',a:'Звісно! Скажи, що саме хочеш обдумати: ціну, час чи результат?'}];
+const W=[[8200,60,4,2,1800],[9100,74,5,3,2700],[12400,118,9,5,4500],[11800,96,7,4,3600],[16900,162,12,8,7200],[15200,140,11,7,6300],[21400,231,17,11,9900],[24800,264,21,14,12600]];
+p.t.wk=W.map((r,i)=>({w:'Т'+(i+1),reach:String(r[0]),subs:String(r[1]),leads:String(r[2]),sales:String(r[3]),rev:String(r[4])}));
+p.t.kpi=[{k:'Нові записи за 2 місяці',plan:'60',fact:'54'},{k:'Заявки',plan:'80',fact:'86'},{k:'Охоплення за місяць',plan:'70000',fact:'78300'},{k:'Нові підписники',plan:'1000',fact:'1145'}];
+p.t.tasks=[['Погодити бриф і розпаковку','Алена',-20,'Готово'],['Зібрати 20 референсів «скелет і шкіра»','Алена',-14,'Готово'],['Написати 12 сценаріїв на місяць','Алена',-6,'Готово'],['Зйомка контенту на 2 тижні','Майстриня',-2,'В роботі'],['Запустити тест «Яка форма тобі пасує»','Алена',2,'На перевірці'],['Налаштувати кодове слово ФОРМА в директі','Алена',3,'В роботі'],['Скрипт відповіді на «скільки коштує?»','Алена',5,'Заплановано'],['Монтаж 6 Reels','Монтажер',6,'Заплановано'],['Щотижневий звіт клієнтці','Алена',7,'Заплановано'],['План акції на абонемент','Алена',12,'Заплановано']].map(([task,who,d,st])=>({task,who,due:addDays(d),st}));
+const posts=[['Як ми звикаємо себе не помічати','Сторітелінг','Instagram'],['Яка форма брів пасує саме тобі','Експертний широкий','Instagram'],['3 помилки після ламінування','Прогрів','Instagram'],['Будні студії о 7:40','Розважальний','TikTok'],['Як зробити так, щоб брови трималися 6 тижнів?','Експертний широкий','Instagram'],['До і після: чому саме ця форма','Прогрів','Instagram'],['Чому я відмовляю клієнткам','Сторітелінг','Instagram'],['Брови за 15 хвилин: міф чи правда','Експертний широкий','YouTube'],['Розбір форм на клієнтках','Експертний широкий','TikTok'],['Тест: яка форма твоя','Прогрів','Telegram'],['Що я пообіцяла собі після декрету','Сторітелінг','Instagram'],['Як обрати майстра і не переплатити','Прогрів','Instagram'],['Кому пасують пухнасті брови, а кому ні','Розважальний','TikTok'],['Абонемент на 3 візити: що всередині','Прогрів','Instagram']];
+const dd=[2,4,6,8,9,11,13,15,16,18,20,22,24,27],y=now.getFullYear(),mo=now.getMonth(),dim=new Date(y,mo+1,0).getDate(),td=today();
+p.cal=posts.map(([title,type,plat],i)=>{const date=ymd(y,mo,Math.min(dd[i],dim));return {id:'c'+i,date,title,type,plat,status:date<td?'Опубліковано':date<=addDays(4)?'Знято':i%2?'Сценарій':'Ідея',note:''}});
+[0,1,2,3,4].forEach(i=>p.c['launch'+i]=true);
+return p}
+function sample(){const p=sampleProject();S.projects.unshift(p);S.cur=p.id;S.mod='dash';save(p);location.hash='app';renderApp();scrollTo(0,0)}
 $('#trySample').addEventListener('click',sample);
+$('#demoBtn')?.addEventListener('click',sample);
 
-/* render */
+/* ---------- dashboard ---------- */
+function risk(p){const r=(p.cjm||[]).map((c,i)=>({c,i})).filter(x=>num(x.c.emo)>0&&num(x.c.emo)<=2);if(!r.length)return '';return `<div class="risk"><h4>Де людина може піти</h4><ul>${r.map(x=>`<li><b>${CJS[x.i]}</b>${esc(x.c.goal||x.c.act||'')}</li>`).join('')}</ul></div>`}
+function dashHTML(p,demo){const td=today();const up=(p.cal||[]).filter(x=>x.date>=td).sort((a,b)=>a.date<b.date?-1:1).slice(0,5);
+const pains=lines(p.f.pains).slice(0,3),ideal=lines(p.f.ideal).slice(0,3);
+const ts=tasks(p),segs=TST.map(([s,c])=>({v:ts.filter(t=>(t.st||'Заплановано')===s).length,c,l:s}));
+return `${kpiCards(p)}
+<div class="g2"><div class="pc"><h3>Готовність проєкту <span class="big">${total(p)}%</span></h3><ul class="mods">${WORK.map(m=>`<li>${demo?`<span>${m.n}</span>`:`<button data-m="${m.id}">${m.n}</button>`}<div class="bar"><span style="width:${units(p,m)}%"></span></div><b>${units(p,m)}%</b></li>`).join('')}</ul></div>
+<div class="pc"><h3>Цілі: план і факт</h3>${VIZ.goals(p)}</div></div>
+<div class="g2"><div class="pc"><h3>Портрет клієнта</h3><div class="persona"><div><dl><dt>Вік</dt><dd>${esc(p.f.age||'—')}</dd><dt>Дохід</dt><dd>${esc(p.f.income||'—')}</dd><dt>Локація</dt><dd>${esc(p.f.loc||'—')}</dd></dl></div>${VIZ.gender(p)}</div><div class="pp"><div><h4>Болі</h4>${pains.length?`<ul>${pains.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:note('Ще не заповнено')}</div><div><h4>Ідеальний досвід</h4>${ideal.length?`<ul>${ideal.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:note('Ще не заповнено')}</div></div></div>
+<div class="pc"><h3>Шлях клієнта</h3>${VIZ.cjmcurve(p)}<div class="cjl">${CJS.map((s,i)=>`<span><b class="lf">${s}</b><b class="st">${['Знайом.','Інтерес','Порівн.','Покупка','Досвід','Лояльн.'][i]}</b></span>`).join('')}</div>${risk(p)}</div></div>
+<div class="g2"><div class="pc"><h3>Воронка</h3>${VIZ.funnel(p)}</div><div class="pc"><h3>Задачі</h3>${ts.length?`<div class="vrow">${donut(segs,ts.length,'задач')}${legend(segs)}</div>`:note('Задач ще немає')}</div></div>
+${wkRows(p).length?`<div class="pc"><h3>Охоплення по тижнях</h3>${lineChart([{vals:wkRows(p).map(r=>num(r.reach)),c:C.wine,l:'Охоплення'}],wkRows(p).map(r=>r.w||''))}</div>`:''}
+<div class="pc"><h3>Найближчі публікації</h3>${up.length?`<ul class="dl">${up.map(x=>`<li><span>${dfmt(x.date)}</span><div><b><i class="sw" style="background:${tcol(x.type)}"></i>${esc(x.title)}</b><small>${esc(x.plat)} · ${esc(x.type)} · ${esc(x.status)}</small></div></li>`).join('')}</ul>`:note('Запланованих постів немає')}</div>`}
+const demoEl=$('#demo');if(demoEl)demoEl.innerHTML=dashHTML(sampleProject(),true);
+
+/* ---------- render ---------- */
 function renderSide(){const p=cur();
-$('#plist').innerHTML=S.projects.length?S.projects.map(x=>`<button class="it ${x.id===S.cur?'on':''}" data-p="${esc(x.id)}"><span>${esc(x.name)}</span><span class="pct">${total(x)}%</span></button>`).join(''):'<p style="margin:0 4px;font-size:14px;color:#c9b3a8">Поки порожньо</p>';
+$('#plist').innerHTML=S.projects.length?S.projects.map(x=>`<button class="it ${x.id===S.cur?'on':''}" data-p="${esc(x.id)}"><span>${esc(x.name)}</span><span class="pct">${total(x)}%</span></button>`).join(''):'<p class="vnote" style="margin:0 6px">Поки порожньо</p>';
 $('#mhead').style.display=p?'':'none';
-$('#mlist').innerHTML=p?[`<button class="it ${!S.mod?'on':''}" data-m="">Огляд проєкту</button>`].concat(MODS.map(m=>`<button class="it ${S.mod===m.id?'on':''}" data-m="${m.id}"><span>${m.n}</span><span class="pct">${units(p,m)}%</span></button>`)).join(''):'';setStatus()}
+$('#mlist').innerHTML=p?MODS.map(m=>`<button class="it ${S.mod===m.id?'on':''}" data-m="${m.id}"><span>${m.n}</span>${m.dash?'':`<span class="pct">${units(p,m)}%</span>`}</button>`).join(''):'';setStatus()}
+function autosize(){document.querySelectorAll('#main td textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px'})}
+function refreshViz(p){document.querySelectorAll('#main [data-viz]').forEach(el=>{el.innerHTML=VIZ[el.dataset.viz](p)})}
 function renderApp(){renderSide();const p=cur(),mn=$('#main');
 if(S.form){mn.innerHTML=`<div class="card" style="max-width:560px"><h2>Новий проєкт</h2><p class="hint">Один клієнт або один твій продукт = один проєкт</p><form id="pf" class="fgrid" style="grid-template-columns:minmax(0,1fr)"><label class="f">Назва проєкту<input type="text" name="name" required placeholder="Напр. Запуск курсу Марини"></label><label class="f">Клієнт<input type="text" name="client" placeholder="Ім’я або бренд"></label><label class="f">Ніша<input type="text" name="niche" placeholder="Б’юті, освіта, ресторан"></label><div class="row"><button class="pill g" type="submit">Створити</button><button class="pill" type="button" id="cancelF">Скасувати</button></div></form></div>`;setTimeout(()=>mn.querySelector('input')?.focus(),0);return}
 if(!p){mn.innerHTML=`<div class="empty"><img src="img/ladybug.svg" alt=""><h1>Почни з <em>першого проєкту</em></h1><p class="lead">Створи проєкт клієнта або відкрий готовий приклад, щоб побачити, як усе працює</p><div class="row" style="justify-content:center"><button class="pill g" data-act="new">Створити проєкт</button><button class="pill" data-act="sample">Відкрити приклад</button></div></div>`;return}
-seedTables(p);
-if(!S.mod){mn.innerHTML=`<div class="mh"><div><h1>${esc(p.name)}</h1><p class="hint" style="margin:6px 0 0">${esc([p.client,p.niche].filter(Boolean).join(' · '))}</p><div class="bar"><span style="width:${total(p)}%"></span></div></div><div class="row"><button class="pill" data-act="copy">Копіювати як документ</button><button class="pill" data-act="del">Видалити</button></div></div>${p.name.startsWith('Приклад')?'<div class="note">Це вигаданий приклад для знайомства з платформою. Редагуй сміливо або створи свій проєкт</div>':''}<div class="card"><h2>Розділи</h2><p class="hint">Іди по черзі, кожен розділ спирається на попередній</p><div class="ov">${MODS.map(m=>`<button data-m="${m.id}"><span class="tag">${units(p,m)}%</span><b>${m.n}</b><span style="color:var(--mute);font-size:14px">${m.d}</span></button>`).join('')}</div></div>`;return}
-const m=MODS.find(x=>x.id===S.mod);
+ensure(p);
+const m=MODS.find(x=>x.id===S.mod)||MODS[0];
+if(m.dash){mn.innerHTML=`<div class="mh"><div><h1>${esc(p.name)}</h1><p class="hint" style="margin:6px 0 0">${esc([p.client,p.niche].filter(Boolean).join(' · '))}</p></div><div class="row"><button class="pill sm" data-act="copy">Копіювати як документ</button><button class="pill sm" data-act="del">Видалити</button></div></div>${p.name.startsWith('Приклад')?'<div class="note">Це вигаданий приклад, щоб показати, як виглядає проєкт у роботі. Цифри і клієнт вигадані. Редагуй сміливо або створи свій проєкт</div>':''}${dashHTML(p)}`;return}
 mn.innerHTML=`<div class="mh"><div><span class="tag">${m.tier}</span><h1 style="margin-top:8px">${m.n}</h1><div class="bar"><span id="mbar" style="width:${units(p,m)}%"></span></div></div></div>
 <details class="method"><summary>Як я це роблю</summary>${m.m.map(t=>`<p>${t}</p>`).join('')}</details>
-${m.b.map(b=>`<div class="card"><h2>${b.t}</h2>${b.f?`<div class="fgrid">${b.f.map(([k,l,ph])=>`<label class="f">${l}<textarea data-f="${k}" placeholder="${esc(ph)}">${esc(p.f[k])}</textarea></label>`).join('')}</div>`:''}${b.tb?tableHTML(p,b):''}${b.ck?b.items.map((x,i)=>`<label class="ck"><input type="checkbox" data-c="${b.ck+i}" ${p.c[b.ck+i]?'checked':''}>${x}</label>`).join(''):''}</div>`).join('')}
-<div class="row" style="justify-content:space-between">${navBtn(-1)}${navBtn(1)}</div>`}
+${m.b.map(b=>`<div class="card"><h2>${b.t}</h2>${b.hint?`<p class="hint">${b.hint}</p>`:''}${b.f?`<div class="${b.viz?'fv':''}"><div class="fgrid">${b.f.map(([k,l,ph])=>`<label class="f">${l}${b.short?`<input type="text" data-f="${k}" placeholder="${esc(ph)}" value="${esc(p.f[k])}">`:`<textarea data-f="${k}" placeholder="${esc(ph)}">${esc(p.f[k])}</textarea>`}</label>`).join('')}</div>${b.viz?`<div data-viz="${b.viz}"></div>`:''}</div>`:b.viz?`<div data-viz="${b.viz}"></div>`:''}${b.tb?tableHTML(p,b):''}${b.ck?b.items.map((x,i)=>`<label class="ck"><input type="checkbox" data-c="${b.ck+i}" ${p.c[b.ck+i]?'checked':''}>${x}</label>`).join(''):''}${b.sp?`<div data-sp="${b.sp}">${SP[b.sp](p)}</div>`:''}</div>`).join('')}
+<div class="row" style="justify-content:space-between">${navBtn(-1)}${navBtn(1)}</div>`;refreshViz(p);autosize()}
 function navBtn(d){const i=MODS.findIndex(x=>x.id===S.mod)+d;return MODS[i]?`<button class="pill ${d>0?'g':''}" data-m="${MODS[i].id}">${d>0?'Далі: ':'Назад: '}${MODS[i].n}</button>`:'<span></span>'}
-function pctCell(r){const a=parseFloat(String(r.plan||'').replace(/\s/g,'').replace(',','.')),b=parseFloat(String(r.fact||'').replace(/\s/g,'').replace(',','.'));return a>0&&!isNaN(b)?Math.round(b/a*100)+'%':'—'}
+function pctCell(r){const a=num(r.plan),b=num(r.fact);return a>0&&!isNaN(b)?Math.round(b/a*100)+'%':'—'}
+function cellHTML(b,r,ri,c){const [k,l,type,opts]=c;const a=`data-t="${b.tb}" data-r="${ri}" data-k="${k}" aria-label="${l}"`;
+if(type==='num')return `<input type="text" inputmode="decimal" ${a} value="${esc(r[k])}">`;
+if(type==='date')return `<input type="date" ${a} value="${esc(r[k])}">`;
+if(type==='sel')return `<select ${a}>${opts.map(o=>`<option ${o===(r[k]||opts[0])?'selected':''}>${o}</option>`).join('')}</select>`;
+return `<textarea rows="2" ${a}>${esc(r[k])}</textarea>`}
 function tableHTML(p,b){const rows=p.t[b.tb]||[],nf=b.fixed?b.seed[0].length:0;
-return `<div class="scroll"><table class="stack"><thead><tr>${b.cols.map(c=>`<th>${c[1]}</th>`).join('')}${b.calc?'<th>Виконання</th>':''}${b.fixed?'':'<th></th>'}</tr></thead><tbody>${rows.map((r,ri)=>`<tr>${b.cols.map(([k,l],ci)=>ci<nf?`<td class="fx" data-l="${l}">${esc(r[k])}</td>`:`<td data-l="${l}"><textarea rows="2" data-t="${b.tb}" data-r="${ri}" data-k="${k}">${esc(r[k])}</textarea></td>`).join('')}${b.calc?`<td class="calc" data-l="Виконання" data-pc="${ri}">${pctCell(r)}</td>`:''}${b.fixed?'':`<td><button class="x" data-del="${b.tb}" data-r="${ri}" aria-label="Видалити рядок">✕</button></td>`}</tr>`).join('')}</tbody></table></div>${b.fixed?'':`<button class="pill add" data-addrow="${b.tb}">+ Додати рядок</button>`}`}
+return `<div class="scroll"><table class="stack"><thead><tr>${b.cols.map(c=>`<th>${c[1]}</th>`).join('')}${b.calc?'<th>Виконання</th>':''}${b.fixed?'':'<th></th>'}</tr></thead><tbody>${rows.map((r,ri)=>`<tr>${b.cols.map((c,ci)=>ci<nf?`<td class="fx" data-l="${c[1]}">${esc(r[c[0]])}</td>`:`<td data-l="${c[1]}">${cellHTML(b,r,ri,c)}</td>`).join('')}${b.calc?`<td class="calc" data-l="Виконання" data-pc="${ri}">${pctCell(r)}</td>`:''}${b.fixed?'':`<td><button class="x" data-del="${b.tb}" data-r="${ri}" aria-label="Видалити рядок">✕</button></td>`}</tr>`).join('')}</tbody></table></div>${b.fixed?'':`<button class="pill add sm" data-addrow="${b.tb}">+ Додати рядок</button>`}`}
+function docText(p){let s=`${p.name}\n${[p.client,p.niche].filter(Boolean).join(' · ')}\n`;WORK.forEach(m=>{let out='';m.b.forEach(b=>{if(b.f)b.f.forEach(([k,l])=>{if((p.f[k]||'').trim())out+=`${l}: ${p.f[k]}\n`});if(b.tb){const rows=(p.t[b.tb]||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));if(rows.length){out+=`\n${b.t}\n`;rows.forEach(r=>out+='• '+b.cols.map(([k,l])=>r[k]?`${l}: ${r[k]}`:'').filter(Boolean).join(' | ')+'\n')}}if(b.sp==='cjm'){out+='\nШлях клієнта\n';CJS.forEach((st,i)=>{const c=p.cjm[i]||{};if(Object.values(c).some(Boolean))out+=`• ${st}: ${CJR.map(([k,l])=>c[k]?`${l}: ${k==='emo'?EMO[c[k]]:c[k]}`:'').filter(Boolean).join(' | ')}\n`})}if(b.sp==='cal'&&p.cal.length){out+='\nКонтент-календар\n';[...p.cal].sort((a,b)=>a.date<b.date?-1:1).forEach(x=>out+=`• ${x.date} · ${x.plat} · ${x.type} · ${x.status}: ${x.title}\n`)}if(b.ck)b.items.forEach((x,i)=>{if(p.c[b.ck+i])out+=`✓ ${x}\n`})});if(out)s+=`\n— ${m.n} —\n${out}`});return s}
 
-function docText(p){let s=`${p.name}\n${[p.client,p.niche].filter(Boolean).join(' · ')}\n`;MODS.forEach(m=>{let out='';m.b.forEach(b=>{if(b.f)b.f.forEach(([k,l])=>{if((p.f[k]||'').trim())out+=`${l}: ${p.f[k]}\n`});if(b.tb){const rows=(p.t[b.tb]||[]).filter(r=>Object.values(r).some(v=>String(v).trim()));if(rows.length){out+=`\n${b.t}\n`;rows.forEach(r=>out+='• '+b.cols.map(([k,l])=>r[k]?`${l}: ${r[k]}`:'').filter(Boolean).join(' | ')+'\n')}}if(b.ck)b.items.forEach((x,i)=>{if(p.c[b.ck+i])out+=`✓ ${x}\n`})});if(out)s+=`\n— ${m.n} —\n${out}`});return s}
-
-/* events */
-document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.closest('#app'))return;const p=cur();
-if(t.dataset.p!==undefined){S.cur=t.dataset.p;S.mod=null;S.form=false;saveLocal();renderApp();scrollTo(0,0)}
-else if(t.dataset.m!==undefined){S.mod=t.dataset.m||null;renderApp();scrollTo(0,0)}
-else if(t.id==='newP'||t.dataset.act==='new'){S.form=true;renderApp()}
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.closest('#app'))return;const p=cur(),d=t.dataset;
+if(d.p!==undefined){S.cur=d.p;S.mod='dash';S.form=false;S.edit=null;saveLocal();renderApp();scrollTo(0,0)}
+else if(d.m!==undefined){S.mod=d.m;S.edit=null;renderApp();scrollTo(0,0)}
+else if(t.id==='newP'||d.act==='new'){S.form=true;renderApp()}
 else if(t.id==='cancelF'){S.form=false;renderApp()}
-else if(t.dataset.act==='sample')sample();
-else if(t.dataset.addrow){(p.t[t.dataset.addrow]=p.t[t.dataset.addrow]||[]).push({});save(p);renderApp()}
-else if(t.dataset.del){p.t[t.dataset.del].splice(+t.dataset.r,1);save(p);renderApp()}
-else if(t.dataset.act==='copy'){try{await navigator.clipboard.writeText(docText(p));toast('Скопійовано, встав у Notion або Google Docs')}catch(err){toast('Не вдалося скопіювати')}}
-else if(t.dataset.act==='del'){if(t.dataset.sure){removeP(p)}else{t.dataset.sure=1;t.textContent='Точно видалити?'}}
+else if(d.act==='sample')sample();
+else if(d.addrow){(p.t[d.addrow]=p.t[d.addrow]||[]).push({});save(p);renderApp()}
+else if(d.del){p.t[d.del].splice(+d.r,1);save(p);renderApp()}
+else if(d.calnav!==undefined){const n=+d.calnav;if(n===0){S.cy=now.getFullYear();S.cm=now.getMonth()}else{const dt=new Date(S.cy,S.cm+n,1);S.cy=dt.getFullYear();S.cm=dt.getMonth()}renderApp()}
+else if(d.pf){S.pf=d.pf;renderApp()}
+else if(d.newpost){S.edit={date:d.newpost};renderApp();$('#postf')?.scrollIntoView({block:'center'});$('#postf input')?.focus()}
+else if(d.post){S.edit={id:d.post};renderApp();$('#postf')?.scrollIntoView({block:'center'})}
+else if(d.act==='cancelpost'){S.edit=null;renderApp()}
+else if(d.act==='delpost'){p.cal=p.cal.filter(x=>x.id!==S.edit.id);S.edit=null;save(p);renderApp();toast('Пост видалено')}
+else if(d.act==='copy'){try{await navigator.clipboard.writeText(docText(p));toast('Скопійовано, встав у Notion або Google Docs')}catch(err){toast('Не вдалося скопіювати')}}
+else if(d.act==='del'){if(d.sure){removeP(p)}else{d.sure=1;t.textContent='Точно видалити?'}}
 });
-document.addEventListener('submit',e=>{if(e.target.id!=='pf')return;e.preventDefault();const fd=new FormData(e.target),name=String(fd.get('name')||'').trim();if(!name)return;const p=newProj(name,String(fd.get('client')||'').trim(),String(fd.get('niche')||'').trim());seedTables(p);S.projects.unshift(p);S.cur=p.id;S.mod='brief';S.form=false;save(p);renderApp()});
-document.addEventListener('input',e=>{const el=e.target,p=cur();if(!p||!el.closest('#main'))return;
+document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();const fd=new FormData(e.target),name=String(fd.get('name')||'').trim();if(!name)return;const p=newProj(name,String(fd.get('client')||'').trim(),String(fd.get('niche')||'').trim());S.projects.unshift(p);S.cur=p.id;S.mod='brief';S.form=false;save(p);renderApp()}
+else if(e.target.id==='postf'){e.preventDefault();const p=cur(),fd=new FormData(e.target),o={};['title','date','plat','type','status','note'].forEach(k=>o[k]=String(fd.get(k)||'').trim());if(!o.title||!o.date)return;
+if(S.edit.id){Object.assign(p.cal.find(x=>x.id===S.edit.id),o)}else{p.cal.push({id:'c'+Date.now().toString(36),...o})}const [y,m]=o.date.split('-').map(Number);S.cy=y;S.cm=m-1;S.edit=null;save(p);renderApp();toast('Пост збережено')}});
+function onEdit(e){const el=e.target,p=cur();if(!p||!el.closest('#main')||el.closest('#postf'))return;
 if(el.dataset.f){p.f[el.dataset.f]=el.value}
 else if(el.dataset.t){const r=p.t[el.dataset.t][+el.dataset.r];r[el.dataset.k]=el.value;const pc=el.closest('tr').querySelector('[data-pc]');if(pc)pc.textContent=pctCell(r)}
+else if(el.dataset.cj){p.cjm[+el.dataset.cj][el.dataset.k]=el.value}
 else if(el.dataset.c){p.c[el.dataset.c]=el.checked}else return;
-save(p);const m=MODS.find(x=>x.id===S.mod);if(m){const b=$('#mbar');if(b)b.style.width=units(p,m)+'%'}renderSide()});
+if(el.tagName==='TEXTAREA'&&el.closest('td')){el.style.height='auto';el.style.height=Math.max(64,el.scrollHeight+2)+'px'}
+save(p);const m=MODS.find(x=>x.id===S.mod);const b=$('#mbar');if(b&&m)b.style.width=units(p,m)+'%';refreshViz(p);renderSide()}
+document.addEventListener('input',onEdit);
+document.addEventListener('change',e=>{if(e.target.matches('select,input[type=date],input[type=checkbox]'))onEdit(e)});
 
-/* routing */
+/* ---------- routing ---------- */
 function route(){const app=location.hash==='#app';$('#home').style.display=app?'none':'';$('#app').style.display=app?'block':'none';document.body.classList.toggle('inapp',app);document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(app?'app':'home')));if(app)renderApp()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
-/* account storage */
-(async()=>{if(!window.claude||!claude.use)return;try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;S.col=db.collection('data/users/'+id);
-const timer=setTimeout(()=>{},10000);const snap=await S.col.get();clearTimeout(timer);
-const rem=snap.docs.map(d=>d.data()).filter(x=>x&&x.id);const map=new Map(rem.map(x=>[x.id,JSON.parse(JSON.stringify(x))]));const push=[];
+/* ---------- account storage (only inside Claude) ---------- */
+(async()=>{if(!window.claude||!claude.use)return;try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;S.col=db.collection('data/users/'+id);const snap=await S.col.get();
+const map=new Map(snap.docs.map(d=>d.data()).filter(x=>x&&x.id).map(x=>[x.id,JSON.parse(JSON.stringify(x))]));const push=[];
 S.projects.forEach(l=>{const r=map.get(l.id);if(!r||(l.updated||0)>(r.updated||0)){map.set(l.id,l);push.push(l)}});
 S.projects=[...map.values()].sort((a,b)=>(b.updated||0)-(a.updated||0));S.mode='db';if(!cur())S.cur=S.projects[0]?.id||null;saveLocal();
-for(const p of push){await remote(p);if(S.mode!=='db')break}
-if(location.hash==='#app')renderApp();else setStatus()}catch(e){}})();
+for(const p of push){await remote(p);if(S.mode!=='db')break}if(location.hash==='#app')renderApp();else setStatus()}catch(e){}})();
 }
 </script>
 </body>
