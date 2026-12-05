@@ -3,172 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marketing OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;1,300&display=swap">
+<title>Marketing OS · Alena Solovejko</title>
+<meta name="description" content="Marketing OS — робочий простір маркетолога від Alena Solovejko: від брифу до звіту в одній системі">
+<link rel="icon" href="img/ladybug.svg" type="image/svg+xml">
 <style>
-/* VOICE: дорогий, спокійний, як особистий блокнот стратега, без маркетингового крику
-   IDEA: робочий журнал стратега у шкіряній обкладинці, де кожен розділ веде до наступного
-   PICTURE: золота драбина Ханта, шість сходинок від «проблеми немає» до «покупка»
-   COLOUR and TYPE: бордо + золото + кремовий папір; Playfair Display regular/italic і IBM Plex Sans Light
-   LAYOUT: лендінг як розворот журналу, кабінет як блокнот з закладками зліва */
-:root{color-scheme:light dark;--bg:light-dark(#f6eee2,#1c0910);--paper:light-dark(#fffaf2,#2a0f18);--ink:light-dark(#2b1117,#f3e6d6);--mute:light-dark(#7a5a5f,#c9b3a8);--wine:#5a0f1f;--wine2:#3d0a15;--gold:light-dark(#a8823f,#d8b46a);--goldl:#e6c98a;--line:light-dark(#e6d6c0,#4a2230)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
-em,i{font-family:"Playfair Display",Georgia,serif;font-style:italic}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);color:inherit;text-decoration:none;font:400 15px "IBM Plex Sans",sans-serif;background:transparent;cursor:pointer}
-.pill.g{background:linear-gradient(180deg,#e6c98a,#c49b52);color:#3d0a15;border-color:#c49b52}
+/* Чистий стиль сайту майстер-класу: світлий папір, тонкі лінії, Playfair Display + IBM Plex Sans Light, бордо і золото як акценти */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-cyrillic-300-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-latin-300-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{--bg:#fbf9f6;--tint:#f1ece6;--paper:#fffdfa;--ink:#21161a;--soft:#6f6266;--line:#e3dbd2;--wine:#5b1521;--gold:#b48c4c;--serif:"Playfair Display",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--col:max(22px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:300 17px/1.65 var(--sans);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--wine)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px;position:relative}
+.grid-lines{position:fixed;inset:0;pointer-events:none;z-index:0}
+.grid-lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+.grid-lines i:nth-child(1){left:calc(var(--col) + 120px)}.grid-lines i:nth-child(2){left:calc(var(--col) + 460px)}
+@media (max-width:860px){.grid-lines{display:none}}
+main,header,footer,section{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;font-family:var(--serif);font-size:18px;min-height:48px;padding:10px 28px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:.25s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.g{background:var(--wine);border-color:var(--wine);color:#fbf4ee}.pill.g:hover{background:var(--ink);border-color:var(--ink)}
 .pill:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(251,249,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;white-space:nowrap}
+.logo img{width:30px;height:35px}.logo em{color:var(--ink)}
+.top nav{display:flex;gap:6px}
+.top nav a{font-size:14px;color:var(--soft);padding:10px 14px;border-radius:999px;border:1px solid transparent}
+.top nav a.on{color:var(--ink);border-color:var(--ink)}
+body.inapp .grid-lines{display:none}.sm{display:none}
+@media (max-width:480px){.lg{display:none}.sm{display:inline}.logo{font-size:18px}.logo span.by{display:none}.top nav a{padding:10px 10px}}
 </style>
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--wine2) 94%,transparent);color:#f3e6d6;backdrop-filter:blur(8px)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:"Playfair Display",serif;font-size:22px;color:#f3e6d6;text-decoration:none;display:flex;align-items:center;gap:10px}
-.seal{width:34px;height:34px;border-radius:50%;border:1px solid #c9a35b;display:grid;place-items:center;font-style:italic;color:#e6c98a}
-.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.top nav a{color:#f3e6d6;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px}
-.top nav a.on{border:1px solid #c9a35b;color:#e6c98a}
-</style>
+<div class="grid-lines"><i></i><i></i></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="#home"><span class="seal">M</span>Marketing OS</a>
-<nav><a href="#home" data-nav="home">Про платформу</a><a href="#app" data-nav="app">Мій кабінет</a></nav>
+<a class="logo" href="#home"><img src="img/ladybug.svg" alt="">Marketing <em>OS</em></a>
+<nav><a href="#home" data-nav="home"><span class="lg">Про платформу</span><span class="sm">Платформа</span></a><a href="#app" data-nav="app"><span class="lg">Мій кабінет</span><span class="sm">Кабінет</span></a></nav>
 </div></header>
 
 <main id="home">
 <style>
-.hero{background:radial-gradient(120% 90% at 80% 10%,#7a1a2e 0%,#5a0f1f 45%,#3d0a15 100%);color:#f3e6d6}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05}.hero h1 i{color:#e6c98a}
-.hero p{font-size:17px;max-width:34em;color:#e9d9c6}.hero .by{font-family:"Playfair Display",serif;font-style:italic;color:#e6c98a;font-size:19px;margin:0 0 14px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero .pill{color:#f3e6d6}.hero .pill.g{color:#3d0a15}
+.hero{padding:46px 0 70px}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:22px}.crumb b{font-weight:300;color:var(--ink)}
+.hero h1{font-size:clamp(44px,7.2vw,92px);line-height:1.04;max-width:1050px}
+.hero h1 .paren{font-style:italic;color:var(--wine)}
+.hero-grid{display:grid;grid-template-columns:120px 340px 1fr;margin-top:46px;align-items:start}
+.hero-mark{width:84px}
+.hero-text{padding:0 26px}.hero-text p{font-size:16px;margin-bottom:16px}
+.who{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--serif);font-size:19px;line-height:1.35}
+.who small{display:block;font-family:var(--sans);font-size:13px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .ladder{width:100%;height:auto;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.hero{padding-top:30px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}.hero-mark{display:none}.hero-text{padding:0}}
 </style>
-<section class="hero band"><div class="wrap">
-<div>
-<p class="by">Alena Solovejko · 5+ років у SMM і маркетингу</p>
-<h1>Маркетинг, який ти <i>робиш</i>, а не просто знаєш</h1>
-<p>Marketing OS — це робочий простір, де моя методологія перетворюється на кроки. Створюєш проєкт клієнта, проходиш шлях від брифу до звіту, і кожне рішення зберігається в одному місці, а не в двадцяти вкладках і нотатках у телефоні</p>
-<div class="cta"><a class="pill g" href="#app">Відкрити кабінет</a><button class="pill" id="trySample">Подивитись на прикладі</button></div>
+<section class="hero"><div class="wrap">
+<div class="crumb">Робочий простір маркетолога / <b>пілотна версія</b></div>
+<h1>Маркетинг, який ти робиш, а не просто знаєш <span class="paren">(від брифу до звіту в одній системі)</span></h1>
+<div class="hero-grid">
+<img class="hero-mark" src="img/ladybug.svg" alt="">
+<div class="hero-text">
+<p>Створюєш проєкт клієнта і крок за кроком проходиш мою методологію: розпаковка, аудиторія, стратегія, контент, воронка, аналітика. Усі рішення лежать в одному місці, а не в двадцяти вкладках і нотатках у телефоні!</p>
+<div class="who"><small>Автор методології</small>Alena Solovejko, 5+ років у SMM і маркетингу</div>
+<div class="cta"><a class="pill g" href="#app">Відкрити кабінет <span style="font-family:var(--sans);font-size:15px">→</span></a><button class="pill" id="trySample">Подивитись на прикладі</button></div>
 </div>
-<svg class="ladder" viewBox="0 0 520 400" role="img" aria-label="Драбина Ханта: шість сходинок від «проблеми немає» до покупки">
-<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9a4"/><stop offset="1" stop-color="#b98d45"/></linearGradient>
-<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1628"/><stop offset="1" stop-color="#3d0a15"/></linearGradient></defs>
-<g id="steps"></g>
-<circle cx="50" cy="60" r="26" fill="none" stroke="#e6c98a" stroke-width="1"/><circle cx="72" cy="60" r="26" fill="none" stroke="#e6c98a" stroke-width="1" opacity=".6"/>
-</svg>
+<svg class="ladder" viewBox="0 0 540 400" role="img" aria-label="Драбина Ханта: шість сходинок від «проблеми немає» до покупки"><defs><linearGradient id="gl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a47b33"/><stop offset=".5" stop-color="#e3c98f"/><stop offset="1" stop-color="#94702c"/></linearGradient></defs><g id="steps"></g></svg>
+</div>
 </div></section>
 
 <style>
-.sec h2{font-size:clamp(30px,3.6vw,44px)}.sec h2 i{color:var(--gold)}.lead{color:var(--mute);max-width:44em;font-size:17px}
-.path{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none;padding:0;counter-reset:s}
-.path li{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;counter-increment:s}
-.path li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#e6c98a;font-family:"Playfair Display",serif;margin-bottom:8px}
-.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
-.mod{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
-.mod h3{font-size:22px;margin:6px 0 8px}.mod p{margin:0;color:var(--mute);font-size:15px}
-.tag{display:inline-block;font-size:13px;padding:2px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.two>div{border-radius:22px;padding:24px;border:1px solid var(--line);background:var(--paper)}
-.two>div:first-child{background:var(--wine);color:#f3e6d6;border-color:var(--wine)}
-.two h3{font-size:24px;margin-bottom:8px}.two ul{margin:0;padding-left:18px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:84px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(38px,5.6vw,66px)}
+.lead{font-size:16px;max-width:460px;color:var(--soft);margin-top:14px}
+.prog{margin-top:40px}
+.pr{display:grid;grid-template-columns:120px 340px 1fr;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.pr:last-child{border-bottom:1px solid var(--line)}
+.pr .n{font-size:14px;color:var(--soft)}.pr h3{font-size:24px;padding-right:26px}.pr p{font-size:16px;max-width:520px}
+.pr .tag{margin-top:8px}
+@media (max-width:860px){.pr{grid-template-columns:44px minmax(0,1fr)}.pr p{grid-column:2;margin-top:8px}}
+.tag{display:inline-block;font-size:13px;padding:2px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-family:var(--sans)}
+.steps8{list-style:none;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);counter-reset:s}
+.steps8 li{padding:20px 20px 22px 0;border-bottom:1px solid var(--line);counter-increment:s;font-size:16px}
+.steps8 li::before{content:counter(s);display:block;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--wine);margin-bottom:4px}
+@media (max-width:760px){.steps8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:120px 1fr 1fr;margin-top:40px;gap:0}
+.two>div{padding-right:30px}.two>div:first-child{grid-column:2}
+.two h3{font-size:28px;margin-bottom:12px}.two ul{list-style:none}.two li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:30px}.two>div:first-child{grid-column:auto}}
 </style>
-<section class="sec band"><div class="wrap">
-<h2>Для кого <i>перша версія</i></h2>
-<p class="lead">Пілот я відкриваю для SMM-спеціалістів і маркетологів, які ведуть кілька клієнтських проєктів одночасно і втомились щоразу збирати стратегію з нуля. Підприємців і команди підключу наступними, коли перевіримо, що платформа реально економить час</p>
-<h2 style="margin-top:40px">Шлях одного <i>проєкту</i></h2>
-<ol class="path"><li>Створити проєкт клієнта</li><li>Заповнити бриф і розпаковку</li><li>Дослідити аудиторію через ситуативки</li><li>Сформувати стратегію по драбині Ханта</li><li>Зібрати контент-систему і банк ідей</li><li>Спроєктувати воронку</li><li>Поставити KPI і порівняти план з фактом</li><li>Оновити гіпотези і йти далі</li></ol>
-<h2 style="margin-top:44px">Сім розділів, <i>одна логіка</i></h2>
-<div class="mods" id="modCards"></div>
+<section class="sec" id="who"><div class="wrap">
+<h2><em>Для кого</em> перша версія</h2>
+<p class="lead">Пілот я відкриваю для SMM-спеціалістів і маркетологів, які ведуть кілька клієнтських проєктів одночасно і втомились щоразу збирати стратегію з нуля. Підприємців і команди підключу наступними, коли ми перевіримо, що платформа реально економить час</p>
+<ol class="steps8"><li>Створити проєкт клієнта</li><li>Заповнити бриф і розпаковку</li><li>Дослідити аудиторію через ситуативки</li><li>Сформувати стратегію по драбині Ханта</li><li>Зібрати контент-систему і банк ідей</li><li>Спроєктувати воронку</li><li>Поставити KPI і порівняти план з фактом</li><li>Оновити гіпотези і йти далі</li></ol>
+</div></section>
+
+<section class="sec" id="modules"><div class="wrap">
+<h2>Сім розділів, <em>одна логіка</em></h2>
+<p class="lead">Кожен розділ спирається на попередній, тож стратегія не розвалюється на окремі документи</p>
+<div class="prog" id="modCards"></div>
 <div class="two">
-<div><h3>Ядро, яке не старіє</h3><ul><li>Дослідження клієнта і його справжньої задачі</li><li>Розпаковка у трьох шарах: минуле, теперішнє, майбутнє</li><li>Драбина Ханта і ситуативки</li><li>Позиціонування, шлях клієнта, вимірювання результату</li></ul></div>
-<div><h3>Шар, який оновлюється</h3><ul><li>Нові формати і референси, що працюють зараз</li><li>Зміни алгоритмів і платформ</li><li>Нові шаблони, розбори і кейси щомісяця</li><li>Банк хуків, який поповнюється</li></ul></div>
+<div><h3>Ядро, яке <em>не старіє</em></h3><ul><li>Дослідження клієнта і його справжньої задачі</li><li>Розпаковка у трьох шарах: минуле, теперішнє, майбутнє</li><li>Драбина Ханта і ситуативки</li><li>Позиціонування, шлях клієнта, вимірювання результату</li></ul></div>
+<div><h3>Шар, який <em>оновлюється</em></h3><ul><li>Нові формати і референси, що працюють зараз</li><li>Зміни алгоритмів і платформ</li><li>Нові шаблони, розбори і кейси щомісяця</li><li>Банк хуків, який поповнюється</li></ul></div>
 </div>
 </div></section>
 
 <style>
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;align-items:stretch}
-.tier{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.tier.pro{border:1.5px solid var(--gold);box-shadow:0 18px 40px -24px rgba(90,15,31,.5)}
-.tier h3{font-size:26px}.tier ul{margin:0;padding-left:18px;flex:1}.tier .price{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:19px}
-.tier .pill{align-self:flex-start;margin-top:6px}
-@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
-.pilot{background:var(--wine2);color:#f3e6d6;border-radius:28px;padding:clamp(24px,4vw,44px);margin-top:36px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
-.pilot h3{font-size:clamp(26px,3vw,36px)}.pilot h3 i{color:#e6c98a}.pilot .code{font-family:"Playfair Display",serif;font-size:42px;color:#e6c98a;letter-spacing:.04em}
-@media(max-width:700px){.pilot{grid-template-columns:minmax(0,1fr)}}
-details.faq{border-bottom:1px solid var(--line);padding:14px 0}details.faq summary{cursor:pointer;font-family:"Playfair Display",serif;font-size:20px;min-height:44px;display:flex;align-items:center}
-details.faq p{color:var(--mute);margin:8px 0 0;max-width:46em}
-footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.tier{padding:26px 26px 26px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.tier+.tier{padding-left:26px;border-left:1px solid var(--line)}
+.tier h3{font-size:28px}.tier .price{font-family:var(--serif);font-style:italic;color:var(--wine);font-size:19px}
+.tier ul{list-style:none;flex:1}.tier li{font-size:16px;padding:5px 0}
+.tier.pro h3::after{content:"популярний";font:300 12px var(--sans);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px;margin-left:10px;vertical-align:middle}
+@media (max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}.tier,.tier+.tier{padding:24px 0;border-left:0}}
+.pilot{margin-top:60px;background:var(--wine);color:#fbf4ee;border-radius:28px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center}
+.pilot h3{font-size:clamp(30px,4vw,44px)}.pilot h3 em{color:#e3c98f}.pilot p{margin:12px 0 20px;max-width:34em}
+.pilot .pill{border-color:#e3c98f;color:#fbf4ee}.pilot .pill:hover{background:#fbf4ee;color:var(--wine)}
+.code{text-align:center;font-family:var(--serif);font-size:15px;color:#e3c98f}.code b{display:block;font-weight:400;font-size:64px;line-height:1.1}
+@media (max-width:700px){.pilot{grid-template-columns:minmax(0,1fr)}.code{text-align:left}}
+details.faq{border-bottom:1px solid var(--line)}details.faq:first-of-type{border-top:1px solid var(--line);margin-top:30px}
+details.faq summary{cursor:pointer;font-family:var(--serif);font-size:22px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}details.faq summary::after{content:"+";font-family:var(--sans);color:var(--soft)}details.faq[open] summary::after{content:"−"}
+details.faq p{color:var(--soft);padding:0 0 20px;max-width:46em;font-size:16px}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--soft);font-size:14px}
+footer .logo{justify-content:center;color:var(--ink);font-size:24px;margin-bottom:8px}
 </style>
-<section class="sec band" style="padding-top:0"><div class="wrap">
-<h2>Тарифи <i>після пілоту</i></h2>
+<section class="sec" id="price"><div class="wrap">
+<h2>Тарифи <em>після пілоту</em></h2>
 <p class="lead">Зараз іде пілот, і всі розділи відкриті. Ціни я назву після того, як перші користувачі попрацюють у платформі місяць і я побачу, що для них найцінніше</p>
 <div class="tiers">
-<div class="tier"><span class="tag">Starter</span><h3>Для старту</h3><p class="price">ціна після пілоту</p><ul><li>Бриф і розпаковка</li><li>Дослідження аудиторії</li><li>Базові шаблони і чекліст запуску</li><li>Обмежена кількість проєктів</li></ul></div>
-<div class="tier pro"><span class="tag">Professional</span><h3>Повний робочий простір</h3><p class="price">ціна після пілоту</p><ul><li>Усе зі Starter</li><li>Стратегія і драбина Ханта</li><li>Контент-система, банк ідей, «скелет і шкіра»</li><li>Воронки, аналітика, план і факт</li><li>Більше проєктів</li></ul></div>
-<div class="tier"><span class="tag">Studio</span><h3>Для команд</h3><p class="price">з’явиться пізніше</p><ul><li>Усе з Professional</li><li>Командний доступ і ролі</li><li>Спільні проєкти</li><li>Розширена звітність</li></ul></div>
+<div class="tier"><span class="tag" style="align-self:flex-start">Starter</span><h3>Для старту</h3><p class="price">ціна після пілоту</p><ul><li>Бриф і розпаковка</li><li>Дослідження аудиторії</li><li>Базові шаблони і чекліст запуску</li><li>Обмежена кількість проєктів</li></ul></div>
+<div class="tier pro"><span class="tag" style="align-self:flex-start">Professional</span><h3>Повний простір</h3><p class="price">ціна після пілоту</p><ul><li>Усе зі Starter</li><li>Стратегія і драбина Ханта</li><li>Контент-система і банк ідей</li><li>Воронки, аналітика, план і факт</li><li>Більше проєктів</li></ul></div>
+<div class="tier"><span class="tag" style="align-self:flex-start">Studio</span><h3>Для команд</h3><p class="price">з’явиться пізніше</p><ul><li>Усе з Professional</li><li>Командний доступ і ролі</li><li>Спільні проєкти</li><li>Розширена звітність</li></ul></div>
 </div>
-<div class="pilot"><div><h3>Хочеш у <i>пілот</i>?</h3><p>Напиши мені в директ кодове слово, і я відкрию тобі доступ, покажу, з чого почати, і буду збирати твої відгуки, щоб платформа ставала зручнішою саме для тебе</p><a class="pill g" href="https://ig.me/m/aleneasolovejko">Написати в Instagram</a><p style="font-size:14px;color:#d9c4b0;margin-top:10px">Instagram: @aleneasolovejko</p></div><div class="code">OS</div></div>
-<h2 style="margin-top:44px">Питання</h2>
+<div class="pilot"><div><h3>Хочеш у <em>пілот</em>?</h3><p>Напиши мені в директ кодове слово, і я відкрию тобі доступ, покажу, з чого почати, і буду збирати твої відгуки, щоб платформа ставала зручнішою саме для тебе!</p><a class="pill" href="https://ig.me/m/aleneasolovejko">Написати в Instagram <span style="font-family:var(--sans);font-size:15px">→</span></a></div><div class="code">кодове слово<b>OS</b>@aleneasolovejko</div></div>
+<h2 style="margin-top:80px">Питання</h2>
 <details class="faq"><summary>Це курс?</summary><p>Ні. Тут немає уроків, які подивилась і забула. Це простір, де ти ведеш реальні проєкти клієнтів, а методологія підказує, що робити на кожному кроці</p></details>
 <details class="faq"><summary>Де зберігаються мої проєкти?</summary><p>У пілотній версії проєкти зберігаються в твоєму браузері на цьому пристрої, і бачиш їх тільки ти. Щоб перенести проєкт, натисни «Копіювати як документ» і встав у Notion або Google Docs. Збереження в акаунті з’явиться разом із реєстрацією</p></details>
 <details class="faq"><summary>Чи працює з телефону?</summary><p>Так, кабінет адаптований під телефон, тож бриф можна заповнити прямо на дзвінку з клієнтом</p></details>
-<details class="faq"><summary>Чи буде англійська версія?</summary><p>Так, після того, як перевіримо платформу на українському ринку</p></details>
+<details class="faq"><summary>Чи буде англійська версія?</summary><p>Так, після того, як ми перевіримо платформу на українському ринку</p></details>
 </div></section>
-<footer>Marketing OS · Alena Solovejko · пілотна версія</footer>
+<footer><div class="logo"><img src="img/ladybug.svg" alt="">Alena <em>Solovejko</em></div>Marketing OS · пілотна версія</footer>
 </main>
 
 <style>
 #app{display:none}
 .ws{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - 64px)}
-.side{background:var(--wine2);color:#f3e6d6;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
-.side h4{font:400 13px "IBM Plex Sans";color:#c9a35b;margin:6px 4px 0}
-.plist,.mlist{display:flex;flex-direction:column;gap:4px}
-.side button.it{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:8px 12px;border-radius:14px;cursor:pointer;color:#f3e6d6;font-size:15px}
-.side button.it:hover{background:rgba(230,201,138,.08)}.side button.it.on{background:rgba(230,201,138,.14);color:#e6c98a}
-.side button.it:focus-visible{outline:2px solid #e6c98a}
-.pct{font-size:13px;color:#c9a35b;flex:none}.side .pill{color:#f3e6d6;width:100%;justify-content:center}
-.status{font-size:13px;color:#c9b3a8;margin-top:auto;padding:4px}
-.main{padding:clamp(18px,3vw,40px);max-width:1100px}
-@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr)}.side{gap:10px}.plist,.mlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.side button.it{flex:none}.status{margin-top:0}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px);margin-bottom:16px}
-.mh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.mh h1{font-size:clamp(30px,3.6vw,42px)}.mh h1 i{color:var(--gold)}
-.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px;width:220px;max-width:100%}.bar span{display:block;height:100%;background:linear-gradient(90deg,#c49b52,#e6c98a)}
-details.method{background:var(--wine);color:#f3e6d6;border-radius:22px;padding:6px 22px;margin-bottom:16px}
-details.method summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:"Playfair Display",serif;font-style:italic;font-size:19px;color:#e6c98a}
-details.method p{margin:0 0 12px;max-width:52em}
-.card h2{font-size:24px;margin-bottom:4px}.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
-.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{background:var(--tint);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:12px}
+.side h4{font:300 13px var(--sans);color:var(--soft);margin:8px 6px 0}
+.plist,.mlist{display:flex;flex-direction:column;gap:2px}
+.side button.it{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:8px 12px;border-radius:14px;cursor:pointer;color:var(--ink);font-size:15px}
+.side button.it:hover{background:rgba(91,21,33,.06)}.side button.it.on{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--wine)}
+.side button.it:focus-visible{outline:2px solid var(--gold)}
+.pct{font-size:13px;color:var(--gold);flex:none}.side .pill{width:100%;font-size:16px;min-height:44px}
+.status{font-size:13px;color:var(--soft);margin-top:auto;padding:4px 6px}
+.main{padding:clamp(18px,3vw,44px);max-width:1100px}
+@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}.plist,.mlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.side button.it{flex:none}.status{margin-top:0}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,28px);margin-bottom:16px}
+.mh{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.mh h1{font-size:clamp(32px,4vw,48px)}
+.bar{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px;width:220px;max-width:100%}.bar span{display:block;height:100%;background:var(--wine)}
+details.method{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+details.method summary{cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--wine);list-style:none}
+details.method summary::-webkit-details-marker{display:none}details.method summary::after{content:"+";font:300 18px var(--sans);color:var(--soft)}details.method[open] summary::after{content:"−"}
+details.method p{margin:0 0 14px;max-width:52em;font-size:16px}
+.card h2{font-size:26px;margin-bottom:4px}.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
 @media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:15px}
-textarea,input[type=text]{font:300 16px/1.5 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;resize:vertical}
+textarea,input[type=text]{font:300 16px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--gold);outline:none}
 textarea{min-height:84px}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
-th{font:400 13px "IBM Plex Sans";color:var(--mute);text-align:left;padding:6px 6px;vertical-align:bottom}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;margin-top:10px}
+th{font:300 13px var(--sans);color:var(--soft);text-align:left;padding:6px;vertical-align:bottom}
 td{padding:4px;vertical-align:top}td textarea{min-height:64px;font-size:15px;padding:8px 10px}
-td.fx{font-family:"Playfair Display",serif;font-size:16px;padding-top:10px;min-width:130px}
-td.calc{white-space:nowrap;padding-top:12px;font-family:"Playfair Display",serif;color:var(--gold)}
-.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}.x:hover{color:var(--wine);background:var(--line)}
-.add{margin-top:10px}
-.ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer}.ck input{width:22px;height:22px;accent-color:#a8823f}
+td.fx{font-family:var(--serif);font-size:16px;padding-top:10px;min-width:130px}
+td.calc{white-space:nowrap;padding-top:12px;font-family:var(--serif);color:var(--wine)}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--soft)}.x:hover{color:var(--wine);background:var(--tint)}
+.add{margin-top:12px;font-size:16px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer;font-size:16px}.ck input{width:22px;height:22px;accent-color:#5b1521}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.empty{text-align:center;padding:clamp(30px,6vw,70px) 20px}.empty h1{font-size:clamp(30px,4vw,44px);margin-bottom:10px}.empty h1 i{color:var(--gold)}
-.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.ov button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:44px}
-.ov button:hover{border-color:var(--gold)}.ov b{font-weight:400;font-family:"Playfair Display",serif;font-size:19px;display:block}
-.note{background:var(--bg);border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mute);margin-bottom:14px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--wine2);color:#e6c98a;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}.toast.on{opacity:1}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.stack td:empty{display:none}}
+.empty{text-align:center;padding:clamp(30px,6vw,70px) 20px}.empty img{width:70px;margin:0 auto 16px;display:block}.empty h1{font-size:clamp(32px,4vw,48px);margin-bottom:10px}.empty .lead{margin:0 auto 24px}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.ov button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:44px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ov button:hover{border-color:var(--wine)}.ov b{font-weight:400;font-family:var(--serif);font-size:20px;display:block}
+.note{background:var(--tint);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fbf4ee;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40}.toast.on{opacity:1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);margin-bottom:2px}.stack td:empty{display:none}}
 </style>
 <section id="app"><div class="ws">
 <aside class="side">
@@ -226,8 +260,8 @@ function setStatus(){$('#status').textContent=S.mode==='db'?'Збережено 
 
 /* ladder picture */
 const steps=['Проблеми немає','Проблема є','Шукає рішення','Рішення знайдено','Сумніви','Покупка'];
-$('#steps').innerHTML=steps.map((s,i)=>{const x=10+i*56,y=340-i*58,h=48;return `<rect x="${x}" y="${y+6}" width="${510-x}" height="${h}" rx="10" fill="#1c0508" opacity=".45"/><rect x="${x}" y="${y}" width="${510-x}" height="${h}" rx="10" fill="url(#gf)" stroke="#c9a35b" stroke-width=".8"/><rect x="${x+10}" y="${y}" width="${490-x}" height="3" fill="url(#gs)"/><text x="${x+10}" y="${y+28}" fill="#e6c98a" font-family="Playfair Display,serif" font-style="italic" font-size="22">${i}</text><text x="${x+32}" y="${y+28}" fill="#f3e6d6" font-family="IBM Plex Sans,sans-serif" font-weight="300" font-size="15">${s}</text>`}).join('');
-$('#modCards').innerHTML=MODS.map(m=>`<div class="mod"><span class="tag">${m.tier}</span><h3>${m.n}</h3><p>${m.d}</p></div>`).join('');
+$('#steps').innerHTML=(()=>{let d='M5 392',o='';steps.forEach((s,i)=>{const x=5+i*80,y=392-(i+1)*58;d+=` L${x} ${y} L${x+80} ${y}`;o+=`<text x="${x+6}" y="${y+30}" fill="#5b1521" font-family="Playfair Display,serif" font-style="italic" font-size="24">${i}</text><text x="${x+6}" y="${y+50}" fill="#21161a" font-family="IBM Plex Sans,sans-serif" font-weight="300" font-size="13.5">${s}</text>`});return `<path d="${d}" fill="none" stroke="url(#gl)" stroke-width="1.6" stroke-linejoin="round"/><line x1="5" y1="392" x2="535" y2="392" stroke="#e3dbd2"/>`+o})();
+$('#modCards').innerHTML=MODS.map((m,i)=>`<div class="pr"><div class="n">0${i+1}</div><div><h3>${m.n}</h3><span class="tag">${m.tier}</span></div><p>${m.d}</p></div>`).join('');
 
 /* projects */
 const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -258,7 +292,7 @@ $('#mhead').style.display=p?'':'none';
 $('#mlist').innerHTML=p?[`<button class="it ${!S.mod?'on':''}" data-m="">Огляд проєкту</button>`].concat(MODS.map(m=>`<button class="it ${S.mod===m.id?'on':''}" data-m="${m.id}"><span>${m.n}</span><span class="pct">${units(p,m)}%</span></button>`)).join(''):'';setStatus()}
 function renderApp(){renderSide();const p=cur(),mn=$('#main');
 if(S.form){mn.innerHTML=`<div class="card" style="max-width:560px"><h2>Новий проєкт</h2><p class="hint">Один клієнт або один твій продукт = один проєкт</p><form id="pf" class="fgrid" style="grid-template-columns:minmax(0,1fr)"><label class="f">Назва проєкту<input type="text" name="name" required placeholder="Напр. Запуск курсу Марини"></label><label class="f">Клієнт<input type="text" name="client" placeholder="Ім’я або бренд"></label><label class="f">Ніша<input type="text" name="niche" placeholder="Б’юті, освіта, ресторан"></label><div class="row"><button class="pill g" type="submit">Створити</button><button class="pill" type="button" id="cancelF">Скасувати</button></div></form></div>`;setTimeout(()=>mn.querySelector('input')?.focus(),0);return}
-if(!p){mn.innerHTML=`<div class="empty"><h1>Почни з <i>першого проєкту</i></h1><p class="lead" style="margin:0 auto 22px">Створи проєкт клієнта або відкрий готовий приклад, щоб побачити, як усе працює</p><div class="row" style="justify-content:center"><button class="pill g" data-act="new">Створити проєкт</button><button class="pill" data-act="sample">Відкрити приклад</button></div></div>`;return}
+if(!p){mn.innerHTML=`<div class="empty"><img src="img/ladybug.svg" alt=""><h1>Почни з <em>першого проєкту</em></h1><p class="lead">Створи проєкт клієнта або відкрий готовий приклад, щоб побачити, як усе працює</p><div class="row" style="justify-content:center"><button class="pill g" data-act="new">Створити проєкт</button><button class="pill" data-act="sample">Відкрити приклад</button></div></div>`;return}
 seedTables(p);
 if(!S.mod){mn.innerHTML=`<div class="mh"><div><h1>${esc(p.name)}</h1><p class="hint" style="margin:6px 0 0">${esc([p.client,p.niche].filter(Boolean).join(' · '))}</p><div class="bar"><span style="width:${total(p)}%"></span></div></div><div class="row"><button class="pill" data-act="copy">Копіювати як документ</button><button class="pill" data-act="del">Видалити</button></div></div>${p.name.startsWith('Приклад')?'<div class="note">Це вигаданий приклад для знайомства з платформою. Редагуй сміливо або створи свій проєкт</div>':''}<div class="card"><h2>Розділи</h2><p class="hint">Іди по черзі, кожен розділ спирається на попередній</p><div class="ov">${MODS.map(m=>`<button data-m="${m.id}"><span class="tag">${units(p,m)}%</span><b>${m.n}</b><span style="color:var(--mute);font-size:14px">${m.d}</span></button>`).join('')}</div></div>`;return}
 const m=MODS.find(x=>x.id===S.mod);
@@ -293,7 +327,7 @@ else if(el.dataset.c){p.c[el.dataset.c]=el.checked}else return;
 save(p);const m=MODS.find(x=>x.id===S.mod);if(m){const b=$('#mbar');if(b)b.style.width=units(p,m)+'%'}renderSide()});
 
 /* routing */
-function route(){const app=location.hash==='#app';$('#home').style.display=app?'none':'';$('#app').style.display=app?'block':'none';document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(app?'app':'home')));if(app)renderApp()}
+function route(){const app=location.hash==='#app';$('#home').style.display=app?'none':'';$('#app').style.display=app?'block':'none';document.body.classList.toggle('inapp',app);document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(app?'app':'home')));if(app)renderApp()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
 /* account storage */
