@@ -1,5 +1,6 @@
 # Marketing AS
 
-Робочий простір маркетолога від Alena Solovejko. Пілотна версія.
+- Сайт платформи: `index.html`
+- Платформа (застосунок з входом): `app/index.html`
 
-Сайт: https://aleneasolovejko.github.io/marketing-os/
+Робочий простір для SMM-спеціалістів і маркетологів за методологією Alena Solovejko.
