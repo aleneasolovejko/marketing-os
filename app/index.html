@@ -717,6 +717,25 @@ body.inapp .pill:not(.g){border-color:#120a0c!important;color:#120a0c}
 body.dark.inapp{--ink:#fff;--soft:#e8dcd5}body.dark .hint,body.dark small,body.dark .wdate,body.dark .tbd small{color:#e8dcd5!important}body.dark .pc h3,body.dark .wtop h1{color:#fff}body.dark .pchip{background:#3a2e31;color:#fff}body.dark .fchip{color:#fff}body.dark.inapp .pill:not(.g){border-color:#fff!important;color:#fff}
 </style>
 <style>
+/* ДОРОГИЙ БОРДО І ЗОЛОТО у кабінеті */
+body.inapp{--bg:#f8f3ea;--wine:#6b1426;--gold:#c9a46a;background:#f8f3ea!important}
+.side,.tabbar{background:linear-gradient(180deg,#5c1222 0%,#3d0a14 60%,#2e0810 100%)!important;border-right:1px solid rgba(201,164,106,.25)}
+.side h4{color:rgba(232,210,162,.7)!important}
+.side button.it.on{background:rgba(232,210,162,.14)!important;box-shadow:inset 2px 0 0 #c9a46a!important}.side button.it.on .ic{color:#e8d2a2}
+body.inapp .pill.g.qbtn,.qrow2 button{background:linear-gradient(135deg,#f1dfb5,#c9a46a 50%,#e8d2a2)!important;color:#3d0a14!important}
+.hero2{background:radial-gradient(120% 120% at 85% 0%,#7a1a2e 0%,#4a0e1a 55%,#2e0810 100%)!important;box-shadow:0 0 0 1px rgba(201,164,106,.3),0 20px 40px -24px rgba(61,10,20,.7)!important}
+.hd b{background:linear-gradient(100deg,#f1dfb5,#c9a46a 50%,#e8d2a2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kpis .kc:nth-child(4n+1){background:linear-gradient(150deg,#7a1a2e,#3d0a14)!important}
+body.inapp .pill.g{background:linear-gradient(135deg,#7a1a2e,#4a0e1a)!important}
+body.inapp .card,body.inapp .pc,.qtask,.shc,.idc,.txc,.prc{box-shadow:0 0 0 1px rgba(201,164,106,.22),0 12px 30px -22px rgba(61,10,20,.35)!important}
+.kick{color:#a8813f!important}
+.chaps .done .cn,.tk.dn .tck,.onbl .ok i{background:linear-gradient(150deg,#7a1a2e,#4a0e1a)!important}
+.chaps .now .cn{background:linear-gradient(135deg,#f1dfb5,#c9a46a)!important}
+.tabbar button.on{color:#e8d2a2!important;background:rgba(232,210,162,.14)!important}
+.gate{background:radial-gradient(80% 60% at 50% 0%,#7a1a2e 0%,#3d0a14 60%,#2e0810 100%)!important}.gbtn{background:linear-gradient(135deg,#7a1a2e,#4a0e1a)!important}.gtabs button.on{background:#6b1426!important}
+.plan.pro{background:linear-gradient(150deg,#7a1a2e,#3d0a14)!important}
+</style>
+<style>
 .gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(80% 60% at 50% 0%,#6a1a29 0%,#2a080f 60%,#16050a 100%);overflow:auto}
 .gatef{position:relative;z-index:1;width:min(420px,100%);background:#fffaf1;border-radius:28px;padding:56px 26px 24px;text-align:center;box-shadow:inset 0 0 0 1px rgba(180,140,76,.35),inset 0 0 0 7px #fffaf1,inset 0 0 0 8px rgba(180,140,76,.25),0 30px 60px -20px rgba(0,0,0,.7)}
 .gseal{position:absolute;left:50%;top:-44px;transform:translateX(-50%) rotate(-8deg);width:88px;height:88px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
@@ -1643,7 +1662,7 @@ return `${wtop('projects',{proj:false,act:`<button class="pill g sm" data-act="n
 
 /* ПРОФІЛЬ */
 const GREETS=['Привіт','Бонжур','Хелоу','Добридень','Салют','Хей'];
-const PLANS=[['Starter','290 грн/міс','Методологія, бриф, контент-план, задачі, ідеї, тексти, звіт'],['Professional','690 грн/міс','Усе зі Starter, плюс AI-агенти, юніт-економіка, сценарії, погодження клієнтом'],['Studio','від 1 290 грн/міс','Усе з Professional для агенції: команда, ролі, задачі на людей']];
+const PLANS=[['Starter','299 грн/міс','Методологія, бриф, контент-план, задачі, ідеї, тексти, звіт'],['Professional','690 грн/міс','Усе зі Starter, плюс AI-агенти, юніт-економіка, сценарії, погодження клієнтом'],['Studio','від 1 290 грн/міс','Усе з Professional для агенції: команда, ролі, задачі на людей']];
 function SEC_profile(){const pr=WS.prof,mk=curMonth(),o=monthStats(mk,live()),hid=pr.hide||[];
 return `${wtop('profile',{proj:false})}<div class="pc prof"><div class="ava">${esc((pr.name||'А').trim().slice(0,1).toUpperCase())}</div><div><h3>${greet()}${pr.name?', '+esc(pr.name):''}!</h3><p class="hint" style="margin:0">${esc(pr.who||'Розкажи, чим займаєшся')}</p></div></div>
 <div class="g2"><div class="pc"><h3>Як до тебе звертатися</h3><div class="fgrid one"><label class="f">Ім’я<input type="text" data-pr="name" value="${esc(pr.name)}" placeholder="Алена"></label><label class="f">Хто ти<input type="text" data-pr="who" value="${esc(pr.who)}" placeholder="SMM, контент і креатив"></label></div></div></div>
