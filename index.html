@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marketing AS: школа маркетингу в одному кабінеті</title>
+<title>Marketing AS: робочий кабінет маркетолога, який навчає</title>
 <meta name="description" content="Робочий простір для SMM-спеціалістів і маркетологів: проєкти клієнтів, контент-план, задачі, зйомки, сценарії, AI-агенти і юніт-економіка за методологією Alena Solovejko">
 <meta name="theme-color" content="#24070d">
 <link rel="icon" href="img/seal.svg" type="image/svg+xml">
@@ -364,27 +364,57 @@ details{border:1px solid rgba(201,164,106,.3)!important}
 .sky{opacity:.35}
 @media(max-width:900px){.bpg{grid-template-columns:minmax(0,1fr)}}
 .logo img{width:44px!important;height:44px!important}
+
+/* ВАУ: сова, свічки, іскри */
+.btn.gold,.btn.gold span{color:#3d0a14!important;-webkit-text-fill-color:#3d0a14!important}
+.owlfly{position:absolute;z-index:5;top:16%;left:0;width:150px;pointer-events:none;animation:flight 22s linear 1.2s infinite;opacity:0}
+.owl{width:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.wl{transform-origin:52px 56px;animation:flapL .32s ease-in-out infinite alternate}.wr{transform-origin:88px 56px;animation:flapR .32s ease-in-out infinite alternate}
+@keyframes flapL{from{transform:rotate(-28deg)}to{transform:rotate(18deg)}}@keyframes flapR{from{transform:rotate(28deg)}to{transform:rotate(-18deg)}}
+.env2{animation:sway 1.2s ease-in-out infinite alternate;transform-origin:70px 90px}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes flight{0%{transform:translate(105vw,40px) rotate(-6deg);opacity:1}10%{transform:translate(80vw,0) rotate(-2deg)}20%{transform:translate(55vw,50px) rotate(-6deg)}30%{transform:translate(30vw,10px) rotate(-3deg)}40%{transform:translate(5vw,46px) rotate(-6deg)}48%{transform:translate(-25vw,12px) rotate(-3deg);opacity:1}49%,100%{transform:translate(-30vw,0);opacity:0}}
+.candle{position:absolute;left:var(--l);top:var(--t);width:12px;height:var(--h);border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#e9dcc6,#fffaf0 45%,#d9c8ad);box-shadow:0 0 0 1px rgba(201,164,106,.3);animation:candlefloat 6s ease-in-out var(--d) infinite alternate;z-index:2;pointer-events:none}
+.candle::before{content:"";position:absolute;left:50%;top:-5px;width:1.5px;height:6px;background:#3a2a20;transform:translateX(-50%)}
+.candle b{position:absolute;left:50%;top:-22px;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d8 0%,#ffd37a 35%,#f08a2a 70%,transparent 72%);animation:flick .18s ease-in-out infinite alternate;transform-origin:50% 90%}
+.candle b::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.28),transparent 65%);animation:glowc 2.4s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg);opacity:.95}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.94) rotate(-1deg);opacity:1}}
+@keyframes glowc{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+@keyframes candlefloat{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+.spk{position:absolute;left:var(--l);top:var(--t);width:10px;height:10px;z-index:2;pointer-events:none;background:radial-gradient(circle,#fff3d0 0 18%,transparent 20%),conic-gradient(from 0deg,transparent 0 10%,#f1dfb5 12%,transparent 14% 35%,#f1dfb5 37%,transparent 39% 60%,#f1dfb5 62%,transparent 64% 85%,#f1dfb5 87%,transparent 89%);animation:twinkle 3.2s ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(45deg)}}
+.hero .hg{position:relative;z-index:3}
+@media(max-width:900px){.owlfly{width:96px;top:1%}.candle{display:none}.candle:nth-of-type(3){display:block;left:auto;right:10px;top:84px}}
+@media(prefers-reduced-motion:reduce){.owlfly,.candle,.spk{animation:none!important}.owlfly{display:none}}
 </style>
 </head>
 <body>
 <i class="prog" id="prog"></i>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a>
-<nav><a href="#book">Глави</a><a href="#facs">Факультети</a><a href="#prices">Плани</a><a href="#faq">Питання</a></nav>
-<div class="tact"><a class="in" href="app/">Увійти</a><a class="btn gold sm" href="app/"><span class="bl">Прийняти запрошення</span><span class="bs">Увійти</span></a></div>
+<nav><a href="#book">Можливості</a><a href="#facs">Для кого</a><a href="#prices">Плани</a><a href="#faq">Питання</a></nav>
+<div class="tact"><a class="in" href="app/">Увійти</a><a class="btn gold sm" href="app/"><span class="bl">Спробувати безкоштовно</span><span class="bs">Увійти</span></a></div>
 </div></header>
 
-<section class="hero"><i class="sky"></i><div class="wrap hg">
+<section class="hero"><i class="sky"></i><i class="candle" style="--l:1.5%;--t:70px;--d:0s;--h:64px"><b></b></i><i class="candle" style="--l:5%;--t:170px;--d:-2s;--h:46px"><b></b></i><i class="candle" style="--l:93%;--t:60px;--d:-4s;--h:70px"><b></b></i><i class="candle" style="--l:97.5%;--t:150px;--d:-1s;--h:50px"><b></b></i><i class="spk" style="--l:12%;--t:22%;--d:0s"></i><i class="spk" style="--l:33%;--t:60%;--d:1.2s"></i><i class="spk" style="--l:47%;--t:18%;--d:2.1s"></i><i class="spk" style="--l:64%;--t:70%;--d:0.6s"></i><i class="spk" style="--l:78%;--t:40%;--d:1.7s"></i><i class="spk" style="--l:92%;--t:25%;--d:2.8s"></i><i class="spk" style="--l:20%;--t:82%;--d:3.3s"></i><i class="spk" style="--l:70%;--t:12%;--d:0.9s"></i><i class="spk" style="--l:52%;--t:88%;--d:2.4s"></i><div class="owlfly" aria-hidden="true"><svg viewBox="0 0 140 120" class="owl"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dfb5"/><stop offset=".5" stop-color="#c9a46a"/><stop offset="1" stop-color="#e8d2a2"/></linearGradient></defs>
+<g class="wl"><path d="M52 52 C30 40 12 44 4 58 C18 56 26 60 30 66 C36 62 44 62 52 64 Z" fill="#5c1222" stroke="url(#og)" stroke-width="1.4"/><path d="M14 56 C22 56 28 59 31 63 M22 52 C30 54 36 58 40 62" stroke="url(#og)" stroke-width=".8" fill="none"/></g>
+<g class="wr"><path d="M88 52 C110 40 128 44 136 58 C122 56 114 60 110 66 C104 62 96 62 88 64 Z" fill="#5c1222" stroke="url(#og)" stroke-width="1.4"/><path d="M126 56 C118 56 112 59 109 63 M118 52 C110 54 104 58 100 62" stroke="url(#og)" stroke-width=".8" fill="none"/></g>
+<path d="M50 34 L54 22 L62 30 L78 30 L86 22 L90 34 C96 44 96 72 70 84 C44 72 44 44 50 34 Z" fill="#4a0e1a" stroke="url(#og)" stroke-width="1.6"/>
+<path d="M58 62 C62 66 66 68 70 68 C74 68 78 66 82 62 M60 70 C64 73 76 73 80 70" stroke="url(#og)" stroke-width=".9" fill="none" opacity=".8"/>
+<circle cx="61" cy="44" r="8" fill="#fbf4ea" stroke="url(#og)" stroke-width="1.4"/><circle cx="79" cy="44" r="8" fill="#fbf4ea" stroke="url(#og)" stroke-width="1.4"/>
+<circle class="eye" cx="62" cy="45" r="3.6" fill="#2e0810"/><circle class="eye" cx="80" cy="45" r="3.6" fill="#2e0810"/>
+<path d="M67 50 L70 56 L73 50 Z" fill="#c9a46a"/>
+<path d="M64 84 L64 90 M76 84 L76 90" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round"/>
+<g class="env2"><rect x="55" y="90" width="30" height="20" rx="2" fill="#fbf6ec" stroke="#c9a46a" stroke-width="1"/><path d="M55 91 L70 102 L85 91" fill="none" stroke="#c9a46a" stroke-width="1"/><circle cx="70" cy="102" r="3.4" fill="#6b1426"/></g></svg></div><div class="wrap hg">
 <div>
-<span class="kick">Школа маркетингу Alena Solovejko</span>
-<h1>Тебе прийнято <em>до школи маркетингу</em></h1>
-<p class="lead">Увесь твій маркетинг в одному кабінеті, а моя методологія веде від брифу до продажів!</p>
-<div class="cta"><a class="btn gold" href="app/">Прийняти запрошення</a></div>
+<span class="kick">Робоча платформа для SMM і маркетологів</span>
+<h1>Робочий кабінет, <em>який ще й навчає</em></h1>
+<p class="lead">Клієнти, контент-план, задачі і стратегія в одному місці. А поруч методологія, AI-професори і жива підтримка, щоб із хаосу вийшла система!</p>
+<div class="cta"><a class="btn gold" href="app/">Спробувати безкоштовно</a></div>
 </div>
 <div class="env" id="env"><div class="letter">
 <p class="to">Шановна маркетологине!</p>
-<p>Для тебе відкрито місце в кабінеті Marketing AS</p>
-<div class="sign">Директорка школи<b>Alena Solovejko</b></div>
+<p>Твій кабінет готовий. Працюй і вчись у процесі!</p>
+<div class="sign">З теплом<b>Alena Solovejko</b></div>
 </div><img class="lseal" src="img/seal.svg" alt=""></div>
 </div></section>
 
@@ -393,7 +423,7 @@ details{border:1px solid rgba(201,164,106,.3)!important}
 <div class="fly" id="fly" aria-hidden="true"><div class="fbook"><div class="fbc"><img src="img/seal.svg" alt=""><b>Marketing AS</b><small>одна книга для всього</small></div></div><div class="fp" style="--i:0"><b>Бриф</b><small>у переписці</small></div><div class="fp" style="--i:1"><b>Сценарії</b><small>в документах</small></div><div class="fp" style="--i:2"><b>Референси</b><small>47 скрінів</small></div><div class="fp" style="--i:3"><b>Контент-план</b><small>у таблиці</small></div><div class="fp" style="--i:4"><b>Правки</b><small>в голосових</small></div><div class="fp" style="--i:5"><b>Стратегія</b><small>в голові</small></div><div class="fp" style="--i:6"><b>Ідеї</b><small>в нотатках</small></div></div>
 </div></div></section>
 <section class="paper pin" id="book"><div class="sticky"><div class="wrap">
-<div class="sh"><span class="kick" style="color:var(--gold2)">Що всередині</span><h2>П’ять <em>глав</em></h2></div>
+<div class="sh"><span class="kick" style="color:var(--gold2)">Працюєш і вчишся в процесі</span><h2>П’ять <em>глав</em></h2></div>
 <div class="book"><ol class="toc" id="toc"></ol><div class="spread" id="spread"></div></div>
 </div></div></section>
 
@@ -408,20 +438,20 @@ details{border:1px solid rgba(201,164,106,.3)!important}
 </div></section>
 
 <section class="night sec" id="facs"><i class="sky"></i><div class="wrap">
-<div class="sh rv"><h2>Обери свій <em>факультет</em></h2></div>
+<div class="sh rv"><span class="kick">Для будь-якого рівня</span><h2>Від хаосу <em>до системи</em></h2></div>
 <div class="facs">
-<div class="fac rv"><div class="crest">S</div><h3>SMM</h3><p>кілька клієнтів, план, звіти</p></div>
-<div class="fac rv"><div class="crest">E</div><h3>Експерти</h3><p>свій блог, воронка, продажі</p></div>
-<div class="fac rv"><div class="crest">K</div><h3>Контент-мейкери</h3><p>ідеї, зйомки, стрічка</p></div>
+<div class="fac rv"><div class="crest">1</div><h3>Новачок</h3><p>Хаос у роботі? Підказки на кожному кроці, готовий приклад і жива підтримка</p></div>
+<div class="fac rv"><div class="crest">2</div><h3>Середній рівень</h3><p>Методологія, шаблони і AI-професори, щоб працювати швидше і сильніше</p></div>
+<div class="fac rv"><div class="crest">3</div><h3>Профі</h3><p>Усе для клієнтів: погодження, звіти PDF, години і юніт-економіка</p></div>
 </div>
 </div></section>
 
 <section class="paper sec" id="prices"><div class="wrap">
 <div class="sh rv"><h2>Навчальні <em>плани</em></h2><p>Зараз пілот, і все відкрито безкоштовно</p></div>
 <div class="plans">
-<div class="card plan rv"><h3>Starter</h3><span class="pr">299 грн/міс</span><ul><li>Кабінет і контент-план</li><li>Ідеї, тексти, задачі</li><li>Деканат протягом доби</li></ul><a class="btn wine sm" href="app/">Спробувати</a></div>
-<div class="card plan pro rv"><span class="tagp">найпопулярніший</span><h3>Professional</h3><span class="pr">690 грн/міс</span><ul><li>Усе зі Starter</li><li>AI-професори і стратегія</li><li>Деканат того ж дня</li></ul><a class="btn gold sm" href="app/">Спробувати</a></div>
-<div class="card plan rv"><h3>Studio</h3><span class="pr">від 1 290 грн/міс</span><ul><li>Для агенцій і команд</li><li>Ролі й задачі на людей</li><li>Особистий менеджер</li></ul><a class="btn wine sm" href="https://ig.me/m/aleneasolovejko">Написати мені</a></div>
+<div class="card plan rv"><h3>Starter</h3><span class="pr">$9/міс</span><ul><li>Кабінет і контент-план</li><li>Ідеї, тексти, задачі, шаблони</li><li>Деканат протягом доби</li></ul><a class="btn wine sm" href="app/">Спробувати</a></div>
+<div class="card plan pro rv"><span class="tagp">найпопулярніший</span><h3>Professional</h3><span class="pr">$19/міс</span><ul><li>Усе зі Starter</li><li>AI-професори і стратегія</li><li>Деканат того ж дня</li></ul><a class="btn gold sm" href="app/">Спробувати</a></div>
+<div class="card plan rv"><h3>Studio</h3><span class="pr">від $39/міс</span><ul><li>Для агенцій і команд</li><li>Ролі й задачі на людей</li><li>Особистий менеджер</li></ul><a class="btn wine sm" href="https://ig.me/m/aleneasolovejko">Написати мені</a></div>
 </div>
 </div></section>
 
@@ -434,23 +464,23 @@ details{border:1px solid rgba(201,164,106,.3)!important}
 
 <section class="paper sec" id="faq"><div class="wrap" style="max-width:820px">
 <div class="sh rv"><h2>Питання</h2></div>
-<details><summary>Скільки коштує?</summary><p>Під час пілоту безкоштовно. Потім від 299 грн на місяць.</p></details>
+<details><summary>Скільки коштує?</summary><p>Під час пілоту безкоштовно. Потім від $9 на місяць.</p></details>
 <details><summary>Що таке Деканат?</summary><p>Чат з живою людиною прямо в кабінеті. <a href="#" data-dean style="color:var(--wine);text-decoration:underline">Написати зараз</a></p></details>
 <details><summary>Чи можна з телефона?</summary><p>Так, кабінет додається на екран телефона і відкривається як застосунок.</p></details>
 <details><summary>Де мої дані?</summary><p>Поки у твоєму браузері. У профілі можна зробити копію.</p></details>
 </div></section>
 
-<section class="night final"><i class="sky"></i><div class="wrap">
+<section class="night final"><i class="sky"></i><i class="candle" style="--l:1.5%;--t:70px;--d:0s;--h:64px"><b></b></i><i class="candle" style="--l:5%;--t:170px;--d:-2s;--h:46px"><b></b></i><i class="candle" style="--l:93%;--t:60px;--d:-4s;--h:70px"><b></b></i><i class="candle" style="--l:97.5%;--t:150px;--d:-1s;--h:50px"><b></b></i><i class="spk" style="--l:12%;--t:22%;--d:0s"></i><i class="spk" style="--l:33%;--t:60%;--d:1.2s"></i><i class="spk" style="--l:47%;--t:18%;--d:2.1s"></i><i class="spk" style="--l:64%;--t:70%;--d:0.6s"></i><i class="spk" style="--l:78%;--t:40%;--d:1.7s"></i><i class="spk" style="--l:92%;--t:25%;--d:2.8s"></i><i class="spk" style="--l:20%;--t:82%;--d:3.3s"></i><i class="spk" style="--l:70%;--t:12%;--d:0.9s"></i><i class="spk" style="--l:52%;--t:88%;--d:2.4s"></i><div class="wrap">
 <img src="img/seal.svg" alt="">
-<h2>Печатку вже <em>поставлено</em></h2>
-<a class="btn gold" href="app/">Прийняти запрошення</a>
+<h2>Твій кабінет <em>уже чекає</em></h2>
+<a class="btn gold" href="app/">Спробувати безкоштовно</a>
 </div></section>
 
 <footer><div class="wrap"><div class="fb" style="margin:0;padding:0;border:0"><a class="logo" href="#"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a><span><a href="app/">Увійти</a> · <a href="#" data-dean>Деканат</a> · <a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a></span><span>© 2026 Alena Solovejko</span></div></div></footer>
 
 
 <script>
-const CH=[['I','Сенси','Розпаковка і портрет клієнта','img/shots/d-m-persona.jpg'],['II','Стратегія','Драбина Ханта, шлях клієнта, воронка','img/shots/d-m-strat.jpg'],['III','Контент','План, ідеї, сценарії і зйомки','img/shots/d-plan.jpg'],['IV','Гроші','Юніт-економіка і ціна послуг','img/shots/d-m-biz.jpg'],['V','Результат','Дашборд і звіт для клієнта','img/shots/d-m-dash.jpg']];
+const CH=[['I','Сенси','Розпаковка і портрет клієнта','img/shots/d-m-persona.jpg'],['II','Стратегія','Драбина Ханта, шлях клієнта, воронка','img/shots/d-m-strat.jpg'],['III','Контент','План, ідеї, сценарії, зйомки і шаблони сторіс','img/shots/d-plan.jpg'],['IV','Гроші','Юніт-економіка і ціна послуг','img/shots/d-m-biz.jpg'],['V','Результат','Дашборд і звіт для клієнта','img/shots/d-m-dash.jpg']];
 let ci=0;const toc=document.getElementById('toc'),sp=document.getElementById('spread');
 function drawB(){if(!sp.dataset.built){sp.dataset.built=1;sp.innerHTML=CH.map((c,i)=>`<div class="bpg" data-i="${i}"><div class="pg"><span class="ch">Глава ${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="chapdots">${CH.map(()=>'<i><b></b></i>').join('')}</div></div><div class="pg r"><img src="${c[3]}" alt="${c[1]}" decoding="async"></div></div>`).join('');toc.innerHTML=CH.map((c,i)=>`<li><button data-i="${i}"><i>${c[0]}</i><span><b>${c[1]}</b></span></button></li>`).join('')}
 sp.querySelectorAll('.bpg').forEach((e,i)=>e.classList.toggle('on',i===ci));toc.querySelectorAll('button').forEach((e,i)=>e.classList.toggle('on',i===ci))}
