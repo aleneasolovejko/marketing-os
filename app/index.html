@@ -1614,8 +1614,8 @@ WS.texts.unshift({id:wid('x'),pid:p.id,type:'Пост',status:'Погоджен�
 window.mosHook={setName:n=>{if(n&&!WS.prof.name){WS.prof.name=n;saveWS();if(location.hash!=='#x')renderApp()}},view:()=>S.view||''};
 
 /* Деканат: живий чат tawk.to (вставити Direct Chat Link у TAWK) */
-const TAWK='';
-function tawkOpen(){const m=TAWK.match(/tawk\.to\/chat\/([^/]+)\/([^/?#]+)/);if(!m)return false;const u=(()=>{try{return JSON.parse(localStorage.getItem('mos_user')||'{}')}catch(x){return {}}})();
+const TAWK='https://embed.tawk.to/6b15cffbe2258aa1a445a5cf/default';
+function tawkOpen(){const m=TAWK.match(/tawk\.to\/(?:chat\/)?([^/]+)\/([^/?#]+)/);if(!m)return false;const u=(()=>{try{return JSON.parse(localStorage.getItem('mos_user')||'{}')}catch(x){return {}}})();
 if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.showWidget&&Tawk_API.showWidget();Tawk_API.maximize();return true}
 window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();Tawk_API.visitor={name:u.name||WS.prof.name||'',email:u.email||''};
 Tawk_API.onLoad=function(){try{Tawk_API.setAttributes({instagram:u.instagram||'',project:(cur()||{}).name||''},function(){})}catch(e){}Tawk_API.maximize()};
