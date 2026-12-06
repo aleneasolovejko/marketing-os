@@ -1,4 +1,4 @@
-# Marketing OS
+# Marketing AS
 
 Робочий простір маркетолога від Alena Solovejko. Пілотна версія.
 
