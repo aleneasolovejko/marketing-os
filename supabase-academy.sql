@@ -1,0 +1,18 @@
+create table if not exists public.access (email text not null, product text not null, created_at timestamptz not null default now(), primary key (email, product));
+create table if not exists public.lessons (id uuid primary key default gen_random_uuid(), product text not null, module int not null default 0, ord int not null default 0, title text not null default '', video text not null default '', body text not null default '', files text not null default '', created_at timestamptz not null default now());
+alter table public.access enable row level security;
+alter table public.lessons enable row level security;
+create or replace function public.has_access(p text) returns boolean language sql stable security definer set search_path = public as $$ select public.is_admin() or exists (select 1 from public.access where lower(email) = public.my_email() and (product = p or (p in ('blogvarts','demo') and product in ('blogvarts','demo')))) $$;
+drop policy if exists "access read" on public.access; create policy "access read" on public.access for select to authenticated using (lower(email) = public.my_email() or public.is_admin());
+drop policy if exists "access manage" on public.access; create policy "access manage" on public.access for all to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "lessons read" on public.lessons; create policy "lessons read" on public.lessons for select to authenticated using (public.has_access(product));
+drop policy if exists "lessons manage" on public.lessons; create policy "lessons manage" on public.lessons for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select, insert, update, delete on public.access, public.lessons to authenticated;
+grant execute on function public.has_access(text) to authenticated;
+create table if not exists public.leads (id uuid primary key default gen_random_uuid(), kind text not null default 'request' check (kind in ('request','lead')), name text not null default '', business text not null default '', niche text not null default '', city text not null default '', budget text not null default '', need text not null default '', contact text not null default '', created_at timestamptz not null default now());
+alter table public.leads enable row level security;
+drop policy if exists "leads request" on public.leads; create policy "leads request" on public.leads for insert to anon, authenticated with check (kind = 'request' and length(contact) between 3 and 200 and length(need) < 2000);
+drop policy if exists "leads read" on public.leads; create policy "leads read" on public.leads for select to authenticated using (public.has_access('leads'));
+drop policy if exists "leads manage" on public.leads; create policy "leads manage" on public.leads for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant insert on public.leads to anon;
+grant select, insert, update, delete on public.leads to authenticated;
