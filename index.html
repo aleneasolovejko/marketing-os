@@ -12,6 +12,8 @@
 <meta property="og:image" content="img/shots/d-today.jpg">
 <script>(function(){var q=location.search,h=location.hash;if(/[?&](anketa|approve|approved|import)=/.test(q)||h==='#app'){location.replace('app/'+q+(h==='#app'?'':h))}})();</script>
 <style>
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -301,6 +303,29 @@ footer .fb span a{color:#e3c98f}
 #diff{padding-bottom:120px}
 .hero .wrap{transition:none}
 @media(prefers-reduced-motion:reduce){#pinfly,#book{height:auto}.pin .sticky{position:static;height:auto;padding:60px 0}}
+
+/* КОНТРАСТ: легко читати */
+:root{--soft:#3f3236;--ink:#120a0c;--cream:#fbf7f1}
+body{font-weight:400;font-size:18px;line-height:1.6}
+.paper{background:#fbf7f1!important;color:#120a0c}
+.night,.hero,.final,footer{background:#12050a!important;color:#fff}
+.night p,.hero p,.final p,.about p,.fac p{color:#f3e9e2!important}
+.sh p,.pg p,.dc p,details p,.plan li,.pfe{color:#3f3236!important}
+.kick{font-size:16px!important;color:#c79a4f!important;font-style:italic}
+.night .kick,.hero .kick{color:#f0cf8a!important}
+em{color:#f0cf8a}.paper em{color:#7a1a2c!important}
+.hero h1,.night h2,.final h2{color:#fff!important}.hero h1 em,.night h2 em,.final h2 em{color:#f0cf8a!important}
+.sh h2,.pft h2,.pg h3,.dc h3,.plan h3,details summary{color:#120a0c}
+.card{box-shadow:0 0 0 1px #e6dccf,0 10px 30px -20px rgba(18,10,12,.35)!important}
+.dc.dean,.plan.pro{background:#5b1521!important}.dc.dean h3,.dc.dean p,.plan.pro h3,.plan.pro li{color:#fff!important}.plan.pro .pr{color:#f0cf8a!important}
+.btn.gold{background:#f0cf8a!important;color:#12050a!important}.btn.wine{background:#7a1a2c!important;color:#fff!important}.btn.line{border-color:#f0cf8a!important;color:#fff!important}
+.fac{background:#1f0c12!important;border-color:rgba(240,207,138,.35)!important}.fac h3{color:#fff}
+.fp b{color:#7a1a2c}.fp small{color:#3f3236;font-size:14px}
+.toc button b{color:#120a0c}.toc button small{color:#3f3236}
+.letter p{color:#1d1215!important}.letter p.to{color:#7a1a2c!important}
+.top{background:#12050a!important}.top nav a{color:#f3e9e2}
+footer,footer a{color:#f3e9e2!important}
+details summary::after{color:#7a1a2c}
 </style>
 </head>
 <body>
