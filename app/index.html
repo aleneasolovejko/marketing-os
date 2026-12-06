@@ -676,6 +676,28 @@ body.dark .kpis .kc:nth-child(n){background:#2a2225!important}body.dark .kpis .k
 body.dark .pill:not(.g){background:transparent!important;border-color:#4a3c40!important}body.dark .pc.tip{background:#1f191b!important}body.dark .psel{background:#1f191b}body.dark .shb{background:#1f191b!important}
 </style>
 <style>
+/* анімація переходів у кабінеті */
+#main.enter>*{animation:secin .7s cubic-bezier(.2,.8,.2,1) both}
+#main.enter>*:nth-child(2){animation-delay:.05s}#main.enter>*:nth-child(3){animation-delay:.1s}#main.enter>*:nth-child(4){animation-delay:.15s}#main.enter>*:nth-child(5){animation-delay:.2s}#main.enter>*:nth-child(n+6){animation-delay:.25s}
+@keyframes secin{from{opacity:0;transform:perspective(1000px) translateY(28px) rotateX(8deg)}to{opacity:1;transform:none}}
+.hero2{animation:heroin .9s cubic-bezier(.2,.8,.2,1) both}@keyframes heroin{from{opacity:0;transform:perspective(1000px) rotateX(-12deg) translateY(-14px)}to{opacity:1;transform:none}}
+.chaps li{animation:chapin .6s cubic-bezier(.5,1.6,.5,1) both}.chaps li:nth-child(2){animation-delay:.08s}.chaps li:nth-child(3){animation-delay:.16s}.chaps li:nth-child(4){animation-delay:.24s}.chaps li:nth-child(5){animation-delay:.32s}
+@keyframes chapin{from{opacity:0;transform:scale(.4) translateY(10px)}to{opacity:1;transform:none}}
+.chaps .now .cn{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 0 6px rgba(227,201,143,.35)}}
+.tk.dn .tck{animation:stamp .45s cubic-bezier(.5,1.8,.5,1)}@keyframes stamp{from{transform:scale(1.8) rotate(-30deg);opacity:.3}to{transform:none;opacity:1}}
+.sheet:not([hidden]) .shb{animation:sheetup .45s cubic-bezier(.2,1.2,.3,1) both}@keyframes sheetup{from{transform:translateY(60%);opacity:.4}to{transform:none;opacity:1}}
+.sheet:not([hidden]){animation:fadein .25s both}@keyframes fadein{from{opacity:0}}
+.shgr button{animation:chapin .4s cubic-bezier(.5,1.6,.5,1) both}
+.tseal.on .seal{transform:rotate(-160deg) scale(1.08)!important;transition:transform .5s cubic-bezier(.5,1.6,.5,1)!important}
+.side button.it{transition:background .2s,transform .2s}.side button.it:hover{transform:translateX(3px)}
+.pc,.card,.txc,.idc,.prc,.shc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.txc:hover,.idc:hover,.prc:hover,.shc:hover{transform:perspective(900px) translateY(-4px) rotateX(2deg)!important;box-shadow:0 18px 36px -20px rgba(40,20,25,.35)!important}}
+.gate .gatef{animation:gatein 1s cubic-bezier(.2,.8,.2,1) both}.gate .gseal{animation:sealdrop .6s cubic-bezier(.5,1.8,.5,1) .7s both}
+@keyframes gatein{from{opacity:0;transform:perspective(1200px) rotateX(25deg) translateY(60px)}to{opacity:1;transform:none}}
+@keyframes sealdrop{from{transform:translateX(-50%) scale(2.5) rotate(-60deg);opacity:0}to{transform:translateX(-50%) rotate(-8deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){#main.enter>*,.hero2,.chaps li{animation:none!important}}
+</style>
+<style>
 .gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(80% 60% at 50% 0%,#6a1a29 0%,#2a080f 60%,#16050a 100%);overflow:auto}
 .gatef{position:relative;z-index:1;width:min(420px,100%);background:#fffaf1;border-radius:28px;padding:56px 26px 24px;text-align:center;box-shadow:inset 0 0 0 1px rgba(180,140,76,.35),inset 0 0 0 7px #fffaf1,inset 0 0 0 8px rgba(180,140,76,.25),0 30px 60px -20px rgba(0,0,0,.7)}
 .gseal{position:absolute;left:50%;top:-44px;transform:translateX(-50%) rotate(-8deg);width:88px;height:88px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
@@ -1658,7 +1680,7 @@ const sc=document.createElement('script');sc.async=true;sc.src=`https://embed.ta
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
 if(!S.view)S.view='today';if(S.view.startsWith('m:'))S.mod=S.view.slice(2);if(!S.scope)S.scope='all';
 const saveUI=()=>{try{localStorage.setItem('mos_view',S.view);localStorage.setItem('mos_scope',S.scope||'all')}catch(e){}};
-function go(v,keep){S.view=v;if(v.startsWith('m:'))S.mod=v.slice(2);S.sheet=false;S.qadd=false;if(!keep){S.edit=null;S.tedit=v==='texts'?S.tedit:null}if(v!=='shoots')S.shedit=null;if(v!=='projects'){S.form=false;S.pedit=null}saveUI();renderApp();scrollTo(0,0)}
+function go(v,keep){S.view=v;if(v.startsWith('m:'))S.mod=v.slice(2);S.sheet=false;S.qadd=false;if(!keep){S.edit=null;S.tedit=v==='texts'?S.tedit:null}if(v!=='shoots')S.shedit=null;if(v!=='projects'){S.form=false;S.pedit=null}saveUI();renderApp();scrollTo(0,0);const mn=$('#main');mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter');clearTimeout(S.ent);S.ent=setTimeout(()=>mn.classList.remove('enter'),1400)}
 function newText(){const x={id:wid('x'),pid:defPid(),type:'Пост',status:'Чернетка',title:'',body:'',tags:'',upd:Date.now()};WS.texts.unshift(x);saveWS();S.tedit=x.id;go('texts',true);setTimeout(()=>$('#tedit input')?.focus(),30)}
 const copyTxt=async(v,ok)=>{try{await navigator.clipboard.writeText(v);toast(ok)}catch(err){toast('Не вдалося скопіювати')}};
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.closest('#app'))return;const d=t.dataset;
