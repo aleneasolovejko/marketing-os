@@ -1004,5 +1004,49 @@ S.projects=[...map.values()].sort((a,b)=>(b.updated||0)-(a.updated||0));S.mode='
 for(const p of push){await remote(p);if(S.mode!=='db')break}if(location.hash==='#app')renderApp();else setStatus()}catch(e){}})();
 }
 </script>
+<div id="mosGate" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(33,22,26,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px">
+<form id="mosGateF" onsubmit="return false" style="background:var(--paper);border:1px solid var(--gold);border-radius:24px;padding:26px 22px;max-width:400px;width:100%;font-family:var(--sans)">
+<span style="display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Стартова версія</span>
+<h3 style="font:400 26px/1.25 var(--serif);margin:0 0 10px;color:var(--ink)">Вхід до <em style="color:var(--wine)">Marketing OS</em></h3>
+<p style="font-size:15px;color:var(--soft);margin:0 0 16px;line-height:1.6">Залиш контакти, щоб я знала, хто користується платформою, і могла написати тобі про оновлення. Твої проєкти зберігаються тільки в цьому браузері.</p>
+<input name="name" required placeholder="Ім'я" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:300 16px var(--sans);margin-bottom:8px;background:#fff">
+<input name="email" type="email" required placeholder="Email" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:300 16px var(--sans);margin-bottom:8px;background:#fff">
+<input name="instagram" required placeholder="Instagram, наприклад @alena" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:300 16px var(--sans);margin-bottom:12px;background:#fff">
+<button id="mosGateB" style="width:100%;border:none;border-radius:999px;padding:14px;background:var(--wine);color:#fff;font:400 16px var(--sans);cursor:pointer">Увійти</button>
+<p id="mosGateE" style="display:none;color:var(--wine);font-size:14px;margin:10px 0 0"></p>
+</form></div>
+<script>
+/* Стартовий доступ: реєстрація і входи пишуться в CRM (вкладка «Платформа») */
+(function(){
+var URL='https://script.google.com/macros/s/AKfycby4l4lFb8Kx6nAaI1gtL_7wlZMt9aUH4E2l4_PI6FtZC1uxc6t5I9H2OXniGjUb-VCA/exec';
+if(!/github\.io$/.test(location.hostname))return;
+function user(){try{return JSON.parse(localStorage.getItem('mos_user')||'null')}catch(e){return null}}
+function send(d){try{fetch(URL,{method:'POST',body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}}
+var src=/src=pro/.test(location.search)?'Гайд Pro':'Сайт платформи';
+var g=document.getElementById('mosGate'),f=document.getElementById('mosGateF');
+function check(){var u=user();if(location.hash==='#app'&&!u){g.style.display='flex'}else{g.style.display='none'}}
+document.getElementById('mosGateB').onclick=function(){
+ var d={name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),instagram:f.elements.instagram.value.trim()};
+ var e=document.getElementById('mosGateE');
+ if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)||!d.instagram){e.textContent="Заповни, будь ласка, ім'я, email та Instagram";e.style.display='block';return}
+ try{localStorage.setItem('mos_user',JSON.stringify(d))}catch(x){}
+ send({type:'platform',source:src,name:d.name,email:d.email,instagram:d.instagram});
+ g.style.display='none';ping(true);
+};
+var lastMod='';
+function ping(force){
+ var u=user();if(!u||location.hash!=='#app')return;
+ var m='';try{m=S.mod||''}catch(e){}
+ var key='mos_ping_'+m,now=Date.now(),prev=0;try{prev=+sessionStorage.getItem(key)||0}catch(e){}
+ if(!force&&m===lastMod)return;lastMod=m;
+ if(now-prev<30*60*1000)return;
+ try{sessionStorage.setItem(key,now)}catch(e){}
+ send({type:'platform_visit',source:src,name:u.name,email:u.email,instagram:u.instagram,module:m});
+}
+if(/src=pro/.test(location.search)&&user()){var u0=user();send({type:'platform',source:'Гайд Pro',name:u0.name,email:u0.email,instagram:u0.instagram})}
+window.addEventListener('hashchange',function(){check();ping(true)});
+check();ping(true);setInterval(function(){ping(false)},4000);
+})();
+</script>
 </body>
 </html>
