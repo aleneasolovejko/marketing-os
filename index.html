@@ -253,13 +253,38 @@ transform:translate(-50%,-50%) translate(calc(var(--x)*(1 - var(--p))),calc(var(
 /* смуга прогресу прокрутки */
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b08a52,#e3c98f);z-index:60}
 @media(prefers-reduced-motion:reduce){.letter,.lseal,.envflap{transition:none!important}.fp{--p:1!important}.rv{transform:none;opacity:1}}
+
+/* СПОКІЙНІ АНІМАЦІЇ (перекривають попередні) */
+.env{padding:30px 0 50px;min-height:0;perspective:1200px}
+.envb,.envf,.envflap{display:none}
+.letter{margin:0!important;padding:40px 34px 46px!important;opacity:0;transform:perspective(1200px) translateY(50px) rotateX(18deg)!important;transition:opacity 1.2s ease .2s,transform 1.4s cubic-bezier(.2,.8,.2,1) .2s!important;text-align:center}
+.env.open .letter{opacity:1;transform:rotate(-1.5deg)!important}
+.letter p{font-size:clamp(19px,2vw,22px)!important;line-height:1.5!important;color:#3a2a2e}.letter p.to{font-size:clamp(24px,2.6vw,30px)!important}
+.letter .sign{margin-top:24px}.letter .sign b{font-size:28px}
+.lseal{left:auto!important;right:6%;bottom:6px!important;width:100px!important;transform:scale(1.6) rotate(-30deg)!important;transition:transform .7s cubic-bezier(.5,1.6,.5,1) 1.4s,opacity .4s 1.4s!important}
+.env.open .lseal{transform:rotate(-12deg)!important;opacity:1}
+.hero h1{font-size:clamp(44px,6.6vw,88px)}
+.hero p.lead{font-size:clamp(18px,1.8vw,21px)}
+.rv{opacity:0;transform:translateY(30px)!important;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)!important}
+.rv.in{opacity:1;transform:none!important}
+.spread.flip .pg{animation:pf2 .9s cubic-bezier(.3,.1,.2,1)}.spread.flip .pg.r{animation:pr2 .9s cubic-bezier(.3,.1,.2,1)}
+@keyframes pf2{0%{transform:perspective(1600px) rotateY(35deg);transform-origin:100% 50%}100%{transform:none;transform-origin:100% 50%}}
+@keyframes pr2{0%{transform:perspective(1600px) rotateY(-45deg);transform-origin:0 50%}100%{transform:none;transform-origin:0 50%}}
+.spread{min-height:0}.pg h3{font-size:clamp(34px,4vw,48px)}.pg p{font-size:18px}
+.final img{transform:scale(1.4) rotate(-30deg);width:110px}
+.final h2{margin-bottom:28px}
+.facs{grid-template-columns:repeat(3,minmax(0,1fr))}.fac p{font-size:16px;margin:0}.fac h3{font-size:28px}
+.dc h3{font-size:26px}.dc p{font-size:16px}
+.crest{animation:none}
+footer .fb span a{color:#e3c98f}
+@media(max-width:900px){.facs{grid-template-columns:minmax(0,1fr)}.lseal{width:84px!important}}
 </style>
 </head>
 <body>
 <i class="prog" id="prog"></i>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a>
-<nav><a href="#book">Підручник</a><a href="#diff">Чим інша</a><a href="#facs">Факультети</a><a href="#prices">Навчальні плани</a><a href="#faq">Питання</a></nav>
+<nav><a href="#book">Глави</a><a href="#facs">Факультети</a><a href="#prices">Плани</a><a href="#faq">Питання</a></nav>
 <div class="tact"><a class="in" href="app/">Увійти</a><a class="btn gold sm" href="app/"><span class="bl">Прийняти запрошення</span><span class="bs">Увійти</span></a></div>
 </div></header>
 
@@ -267,127 +292,78 @@ transform:translate(-50%,-50%) translate(calc(var(--x)*(1 - var(--p))),calc(var(
 <div>
 <span class="kick">Школа маркетингу Alena Solovejko</span>
 <h1>Тебе прийнято <em>до школи маркетингу</em></h1>
-<p class="lead">Marketing AS це кабінет, де твої проєкти, контент-план, сценарії, AI-професори і юніт-економіка зібрані в одній книзі. А моя методологія веде тебе главами від брифу до продажів!</p>
-<div class="cta"><a class="btn gold" href="app/">Прийняти запрошення</a><a class="btn line" href="#book">Відкрити підручник</a></div>
-<div class="trust"><span><b>5 глав</b>від сенсів до результату</span><span><b>Деканат</b>жива підтримка</span><span><b>0 грн</b>під час пілоту</span></div>
+<p class="lead">Увесь твій маркетинг в одному кабінеті, а моя методологія веде від брифу до продажів!</p>
+<div class="cta"><a class="btn gold" href="app/">Прийняти запрошення</a></div>
 </div>
-<div class="env" id="env"><div class="envb"></div><div class="envflap"></div><div class="letter">
-<div class="lh"><b>Marketing AS</b><small>кабінет маркетолога · навчальний рік 2026–2027</small></div>
+<div class="env" id="env"><div class="letter">
 <p class="to">Шановна маркетологине!</p>
-<p>Раді повідомити, що для тебе відкрито місце в кабінеті Marketing AS. Твої проєкти, плани, ідеї і сценарії більше не загубляться у двадцяти вкладках.</p>
-<p>У кабінеті на тебе чекають професори, які пишуть чернетки, і Деканат, де відповідає жива людина.</p>
-<p>Навчальний рік починається, щойно ти відкриєш кабінет.</p>
-<div class="sign">З повагою, директорка школи<b>Alena Solovejko</b></div>
-
-</div><div class="envf"></div><img class="lseal" src="img/seal.svg" alt=""></div>
+<p>Для тебе відкрито місце в кабінеті Marketing AS</p>
+<div class="sign">Директорка школи<b>Alena Solovejko</b></div>
+</div><img class="lseal" src="img/seal.svg" alt=""></div>
 </div></section>
 
-<section class="paper sec"><div class="wrap pain">
-<div class="fly" id="fly" aria-hidden="true"><div class="fbook"><div class="fbc"><img src="img/seal.svg" alt=""><b>Marketing AS</b><small>одна книга для всього</small></div></div><div class="fp" style="--i:0"><b>Бриф</b><small>у переписці</small></div><div class="fp" style="--i:1"><b>Сценарії</b><small>в документах</small></div><div class="fp" style="--i:2"><b>Референси</b><small>47 скрінів</small></div><div class="fp" style="--i:3"><b>Контент-план</b><small>у таблиці</small></div><div class="fp" style="--i:4"><b>Правки</b><small>в голосових</small></div><div class="fp" style="--i:5"><b>Стратегія</b><small>в голові</small></div><div class="fp" style="--i:6"><b>Ідеї</b><small>в нотатках</small></div></div>
-<div class="txt rv">
-<span class="kick" style="color:var(--gold2)">Знайома картина?</span>
-<h2 style="font-size:clamp(38px,5.4vw,64px);margin-bottom:22px">Де той <em>самий хук?</em></h2>
-<p class="q">«Та я ж десь записувала! Чи в нотатках, чи в Телеграмі, чи на скріні?..»</p>
-<p>Бриф у переписці, контент-план у таблиці, сценарії в документах, правки клієнта в голосових, а стратегія взагалі в голові. І кожен новий клієнт додає ще десять вкладок!</p>
-<p>У Marketing AS усе лежить в одній книзі: від розпаковки і портрета клієнта до звіту за місяць. А платформа сама підказує, яка глава наступна.</p>
-</div>
-</div></section>
-
-<section class="paper sec" id="book" style="padding-top:0"><div class="wrap">
-<div class="sh rv"><span class="kick" style="color:var(--gold2)">Так виглядає кабінет зсередини</span><h2>Підручник <em>у п’яти главах</em></h2><p>Кожна глава це розділи платформи і моя методологія всередині. Гортай і дивись справжні екрани</p></div>
-<div class="book"><ol class="toc" id="toc"></ol><div class="spread rv" id="spread"></div></div>
+<section class="paper sec" id="book"><div class="wrap">
+<div class="sh rv"><span class="kick" style="color:var(--gold2)">Що всередині</span><h2>П’ять <em>глав</em></h2></div>
+<div class="book"><ol class="toc" id="toc"></ol><div class="spread" id="spread"></div></div>
 </div></section>
 
 <section class="paper sec" id="diff" style="padding-top:0"><div class="wrap">
-<div class="sh rv"><span class="kick" style="color:var(--gold2)">Не просто таблиця для постів</span><h2>Чим кабінет <em>інший</em></h2></div>
+<div class="sh rv"><h2>Чим кабінет <em>інший</em></h2></div>
 <div class="diffg">
-<div class="card dc rv"><span class="n">01</span><h3>Методологія всередині</h3><p>Розпаковка, портрет із ситуативками, драбина Ханта, «скелет і шкіра» і воронка в одному відео. Кожен розділ пояснює, як я це роблю на своїх проєктах</p></div>
-<div class="card dc rv"><span class="n">02</span><h3>AI-професори</h3><p>Агенти для сценаріїв, хуків, текстів, дизайну і монтажу. Вони вимагають якісних даних і не пишуть воду, а результат завжди перевіряєш ти</p></div>
-<div class="card dc dean rv"><span class="n">03</span><h3>Деканат</h3><p>Жива людина в чаті, яка допоможе розібратись з платформою, стратегією чи сценарієм. Не бот і не FAQ</p></div>
-<div class="card dc rv"><span class="n">04</span><h3>Гроші, а не лайки</h3><p>CAC, LTV, ROMI, точка беззбитковості і твоя реальна ставка з кожного клієнта, щоб бачити, чи окупається твій час</p></div>
+<div class="card dc rv"><span class="n">01</span><h3>Методологія</h3><p>Кожен розділ пояснює, що робити</p></div>
+<div class="card dc rv"><span class="n">02</span><h3>AI-професори</h3><p>Пишуть чернетки, а перевіряєш ти</p></div>
+<div class="card dc dean rv"><span class="n">03</span><h3>Деканат</h3><p>Жива людина в чаті, а не бот</p></div>
+<div class="card dc rv"><span class="n">04</span><h3>Гроші</h3><p>Юніт-економіка і твоя реальна ставка</p></div>
 </div>
 </div></section>
 
 <section class="night sec" id="facs"><i class="sky"></i><div class="wrap">
-<div class="sh rv"><span class="kick">Обираєш факультет, і кабінет підлаштовується під тебе</span><h2>Факультети</h2></div>
+<div class="sh rv"><h2>Обери свій <em>факультет</em></h2></div>
 <div class="facs">
-<div class="fac rv"><div class="crest">S</div><h3>Факультет SMM</h3><p>Кілька клієнтів, і в кожного свій план, бриф, правки й дедлайни. Ранковий пергамент показує, що горить по всіх одразу</p><div class="pills"><span>мапа публікацій</span><span>погодження</span><span>звіт</span></div></div>
-<div class="fac rv"><div class="crest">E</div><h3>Факультет експертів</h3><p>Свій блог, який має продавати. Стратегія, сценарії рілс, воронка і юніт-економіка запуску в одній книзі</p><div class="pills"><span>драбина Ханта</span><span>сценарії</span><span>скарбниця</span></div></div>
-<div class="fac rv"><div class="crest">K</div><h3>Факультет контент-мейкерів</h3><p>Записуєш ідею в скриню, дивишся, як вона ляже в стрічку, і плануєш під неї зйомку з шот-листом</p><div class="pills"><span>скриня ідей</span><span>дзеркало профілю</span><span>зйомки</span></div></div>
-<div class="fac rv"><div class="crest">C</div><h3>Факультет сценаристів</h3><p>Тексти, сценарії і брифи. Погоджені версії лежать у бібліотеці, а не в чатах з клієнтом</p><div class="pills"><span>книга сценаріїв</span><span>бібліотека текстів</span></div></div>
-<div class="fac rv"><div class="crest">Ф</div><h3>Факультет зйомки</h3><p>Зйомки з чеклістом кадрів, архів файлів по проєктах і пісочний годинник, який рахує твої години</p><div class="pills"><span>зйомки</span><span>файли</span><span>години</span></div></div>
-<div class="fac rv"><div class="crest">A</div><h3>Факультет агенцій</h3><p>Усе разом, плюс дашборд, який не соромно показати клієнту чи керівнику</p><div class="pills"><span>вежа огляду</span><span>обсерваторія</span><span>PDF</span></div></div>
+<div class="fac rv"><div class="crest">S</div><h3>SMM</h3><p>кілька клієнтів, план, звіти</p></div>
+<div class="fac rv"><div class="crest">E</div><h3>Експерти</h3><p>свій блог, воронка, продажі</p></div>
+<div class="fac rv"><div class="crest">K</div><h3>Контент-мейкери</h3><p>ідеї, зйомки, стрічка</p></div>
 </div>
 </div></section>
 
-<section class="paper sec"><div class="wrap">
-<div class="sh rv"><span class="kick" style="color:var(--gold2)">Почати можна вже сьогодні</span><h2>Три кроки <em>до зарахування</em></h2></div>
-<div class="steps">
-<div class="card st rv"><b>01</b><h3>Прийми запрошення</h3><p>Ім’я, пошта й Instagram. Під час пілоту відкрито все, без картки</p></div>
-<div class="card st rv"><b>02</b><h3>Обери факультет</h3><p>Кабінет сховає зайве. Додай проєкти, можна почати з шаблону ніші або з готового прикладу</p></div>
-<div class="card st rv"><b>03</b><h3>Пройди першу главу</h3><p>Розпаковка і портрет героя. Далі платформа сама підкаже наступну главу, а Деканат допоможе, якщо застрягнеш</p></div>
-</div>
-</div></section>
-
-<section class="paper sec" id="prices" style="padding-top:0"><div class="wrap">
-<div class="sh rv"><span class="kick" style="color:var(--gold2)">Плануємо після пілоту</span><h2>Навчальні <em>плани</em></h2><p>Зараз іде пілот: усі розділи відкриті безкоштовно. Твої дані залишаться на місці, коли запуститься оплата</p></div>
+<section class="paper sec" id="prices"><div class="wrap">
+<div class="sh rv"><h2>Навчальні <em>плани</em></h2><p>Зараз пілот, і все відкрито безкоштовно</p></div>
 <div class="plans">
-<div class="card plan rv"><h3>Starter</h3><span class="pr">290 грн/міс</span><ul><li>Ранковий пергамент, розклад, проєкти</li><li>Мапа публікацій і дзеркало профілю</li><li>Розпаковка, портрет, ціна послуг</li><li>Скриня ідей, бібліотека, архів</li><li>Деканат: відповідь протягом доби</li></ul><a class="btn wine sm" href="app/">Спробувати</a></div>
-<div class="card plan pro rv"><span class="tagp">найпопулярніший</span><h3>Professional</h3><span class="pr">690 грн/міс</span><ul><li>Усе зі Starter</li><li>AI-професори і свої агенти</li><li>Драбина Ханта, шлях героя, воронка</li><li>Скарбниця: юніт-економіка</li><li>Деканат: відповідь того ж дня</li></ul><a class="btn gold sm" href="app/">Спробувати</a></div>
-<div class="card plan rv"><h3>Studio</h3><span class="pr">від 1 290 грн/міс</span><ul><li>Усе з Professional</li><li>Команда і ролі</li><li>Задачі на конкретних людей</li><li>Деканат: особистий менеджер</li></ul><a class="btn wine sm" href="https://ig.me/m/aleneasolovejko">Написати мені</a></div>
+<div class="card plan rv"><h3>Starter</h3><span class="pr">290 грн/міс</span><ul><li>Кабінет і контент-план</li><li>Ідеї, тексти, задачі</li><li>Деканат протягом доби</li></ul><a class="btn wine sm" href="app/">Спробувати</a></div>
+<div class="card plan pro rv"><span class="tagp">найпопулярніший</span><h3>Professional</h3><span class="pr">690 грн/міс</span><ul><li>Усе зі Starter</li><li>AI-професори і стратегія</li><li>Деканат того ж дня</li></ul><a class="btn gold sm" href="app/">Спробувати</a></div>
+<div class="card plan rv"><h3>Studio</h3><span class="pr">від 1 290 грн/міс</span><ul><li>Для агенцій і команд</li><li>Ролі й задачі на людей</li><li>Особистий менеджер</li></ul><a class="btn wine sm" href="https://ig.me/m/aleneasolovejko">Написати мені</a></div>
 </div>
-<p class="pilot">AI-професори працюють через твою підписку Claude, вона оплачується окремо</p>
 </div></section>
 
 <section class="night sec"><i class="sky"></i><div class="wrap about">
 <img src="img/alena-about.jpg" alt="Alena Solovejko" class="rv">
 <div class="rv"><span class="kick">Директорка школи</span><h2>Alena <em>Solovejko</em></h2>
-<p>5+ років у SMM і маркетингу: агенції, in-house, власні проєкти і довгострокові клієнти. Стратегії, сценарії, контент-плани, запуски і бізнес-моделі, особливо в онлайн-освіті.</p>
-<p>Marketing AS це моя система роботи, перенесена в кабінет. Те, що я роблю для клієнтів руками, тепер можеш робити ти, главу за главою!</p>
+<p>5+ років у SMM і маркетингу. Тепер моя система роботи живе в цьому кабінеті!</p>
 <a class="btn line" href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">@aleneasolovejko</a></div>
 </div></section>
 
-<section class="paper sec" id="faq"><div class="wrap" style="max-width:860px">
-<div class="sh rv"><h2>Часті <em>питання</em></h2></div>
-<details><summary>Що саме вміє кабінет?</summary><p>Ранковий пергамент по всіх проєктах, розклад задач з таймером, мапа публікацій (календар, дошка, стрічка), зйомки з шот-листом, скриня ідей, бібліотека текстів, архів файлів, пісочний годинник і звіт за місяць. Плюс методологія главами: розпаковка, портрет героя, драбина Ханта, шлях героя, рубрики, сценарії, воронка, скарбниця, ціна послуг, аналітика і AI-професори.</p></details>
-<details><summary>Що таке Деканат?</summary><p>Жива підтримка в чаті. Пишеш питання про платформу, стратегію чи сценарій, і тобі відповідає людина, а не бот. Під час пілоту відповідаю я сама. <a href="#" data-dean style="color:var(--wine);text-decoration:underline">Написати в Деканат зараз</a></p></details>
-<details><summary>Як кабінет працює з клієнтом?</summary><p>Ти надсилаєш клієнту посилання на анкету-бриф або на погодження плану на місяць. Він відкриває його з телефона, відповідає, і відповіді повертаються у твій проєкт. Звіт і стратегію можна зберегти в PDF.</p></details>
-<details><summary>Чи можна працювати з телефона?</summary><p>Так. Кабінет можна додати на екран телефона, і він відкривається як застосунок, з печаткою AS посередині нижньої панелі, яка відкриває книгу розділів.</p></details>
-<details><summary>Де зберігаються мої дані?</summary><p>Під час пілоту проєкти зберігаються у твоєму браузері. Зроби копію в профілі, щоб перенести дані на інший пристрій. Акаунти з синхронізацією з’являться разом з оплатою.</p></details>
-<details><summary>Скільки коштує?</summary><p>Під час пілоту безкоштовно. Після пілоту плануємо три навчальні плани, від 290 грн на місяць, без прихованих платежів.</p></details>
+<section class="paper sec" id="faq"><div class="wrap" style="max-width:820px">
+<div class="sh rv"><h2>Питання</h2></div>
+<details><summary>Скільки коштує?</summary><p>Під час пілоту безкоштовно. Потім від 290 грн на місяць.</p></details>
+<details><summary>Що таке Деканат?</summary><p>Чат з живою людиною прямо в кабінеті. <a href="#" data-dean style="color:var(--wine);text-decoration:underline">Написати зараз</a></p></details>
+<details><summary>Чи можна з телефона?</summary><p>Так, кабінет додається на екран телефона і відкривається як застосунок.</p></details>
+<details><summary>Де мої дані?</summary><p>Поки у твоєму браузері. У профілі можна зробити копію.</p></details>
 </div></section>
 
 <section class="night final"><i class="sky"></i><div class="wrap">
 <img src="img/seal.svg" alt="">
 <h2>Печатку вже <em>поставлено</em></h2>
-<p>Залишилось прийняти запрошення. Відкрий кабінет, обери факультет і пройди першу главу вже сьогодні</p>
 <a class="btn gold" href="app/">Прийняти запрошення</a>
 </div></section>
 
-<footer><div class="wrap">
-<div class="fg">
-<div><a class="logo" href="#" style="margin-bottom:12px"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a><p>Кабінет маркетолога за методологією Alena Solovejko</p></div>
-<div><h4>Школа</h4><a href="#book">Підручник</a><a href="#facs">Факультети</a><a href="#prices">Навчальні плани</a><a href="#faq">Питання</a></div>
-<div><h4>Кабінет</h4><a href="app/">Увійти</a><a href="app/">Прийняти запрошення</a><a href="#" data-dean>Деканат: живий чат</a></div>
-<div><h4>Соцмережі</h4><a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a><h4 style="margin-top:14px">Документи</h4><span>Оферта і політика конфіденційності з’являться разом з оплатою</span></div>
-</div>
-<div class="fb"><span>© 2026 Alena Solovejko · Marketing AS, пілотна версія</span><a class="btn line sm" href="#">Нагору ↑</a></div>
-</div></footer>
+<footer><div class="wrap"><div class="fb" style="margin:0;padding:0;border:0"><a class="logo" href="#"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a><span><a href="app/">Увійти</a> · <a href="#" data-dean>Деканат</a> · <a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a></span><span>© 2026 Alena Solovejko</span></div></div></footer>
+
 
 <script>
-const CH=[['I','Сенси','розпаковка і портрет героя','Глава I · Сенси','Спершу правда про продукт і людину',
-'Бриф і розпаковка у трьох шарах, портрет клієнта з ситуативками До, Зараз і Потім. Клієнт може заповнити анкету-бриф з телефона за твоїм посиланням',[['Розпаковка','продукт, ціль і людина за брендом'],['Портрет героя','болі, бажання, ситуативки'],['Анкета для клієнта','посилання без реєстрації']],'img/shots/d-m-persona.jpg'],
-['II','Стратегія','Хант, шлях героя, воронка','Глава II · Стратегія','Кожна сходинка закрита контентом',
-'Позиціонування, широка й експертна теми і драбина Ханта. Шлях героя показує, де людина може піти, а воронка рахує конверсію між етапами',[['Драбина Ханта','від «проблеми немає» до покупки'],['Шлях героя','CJM з кривою емоцій'],['Воронка продажів','лід-магніт, трипваєр, продукт']],'img/shots/d-m-strat.jpg'],
-['III','Контент','мапа, скриня, сценарії','Глава III · Контент','Від ідеї до публікації',
-'Скриня ідей, книга сценаріїв за схемою «воронка в одному відео», бібліотека текстів, зйомки з чеклістом і мапа публікацій календарем, дошкою чи стрічкою',[['Мапа публікацій','календар, дошка, погодження'],['Дзеркало профілю','стрічка до публікації'],['Книга сценаріїв','від хука до CTA'],['AI-професори','чернетки, які ти перевіряєш']],'img/shots/d-plan.jpg'],
-['IV','Гроші','скарбниця і ціна послуг','Глава IV · Гроші','Рахуємо гроші, а не лайки',
-'Юніт-економіка онлайн-бізнесу, ціна твоїх послуг і пісочний годинник, який показує реальну ставку з кожного клієнта',[['Скарбниця','CAC, LTV, ROMI, беззбитковість'],['Ціна послуг','скільки коштує твоя година'],['Пісочний годинник','таймер у задачах']],'img/shots/d-m-biz.jpg'],
-['V','Результат','вежа, обсерваторія, звіт','Глава V · Результат','Звіт, який не соромно показати',
-'Вежа огляду з усіма цифрами проєкту, обсерваторія з показниками по тижнях і сувій звіту за місяць у PDF для клієнта',[['Вежа огляду','дашборд проєкту'],['Обсерваторія','охоплення, заявки, продажі'],['Сувій звіту','PDF і текст для акту']],'img/shots/d-m-dash.jpg']];
+const CH=[['I','Сенси','Розпаковка і портрет клієнта','img/shots/d-m-persona.jpg'],['II','Стратегія','Драбина Ханта, шлях клієнта, воронка','img/shots/d-m-strat.jpg'],['III','Контент','План, ідеї, сценарії і зйомки','img/shots/d-plan.jpg'],['IV','Гроші','Юніт-економіка і ціна послуг','img/shots/d-m-biz.jpg'],['V','Результат','Дашборд і звіт для клієнта','img/shots/d-m-dash.jpg']];
 let ci=0;const toc=document.getElementById('toc'),sp=document.getElementById('spread');
-function drawB(){toc.innerHTML=CH.map((c,i)=>`<li><button class="${i===ci?'on':''}" data-i="${i}"><i>${c[0]}</i><span><b>${c[1]}</b><small>${c[2]}</small></span></button></li>`).join('');const c=CH[ci];
-sp.innerHTML=`<div class="pg"><span class="ch">${c[3]}</span><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(x=>`<li><b>${x[0]}</b> · ${x[1]}</li>`).join('')}</ul></div><div class="pg r"><img src="${c[7]}" alt="${c[3]}" class="${c[8]?'ph':''}" loading="lazy"></div>`}
+function drawB(){toc.innerHTML=CH.map((c,i)=>`<li><button class="${i===ci?'on':''}" data-i="${i}"><i>${c[0]}</i><span><b>${c[1]}</b></span></button></li>`).join('');const c=CH[ci];
+sp.innerHTML=`<div class="pg"><span class="ch">Глава ${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><a class="btn wine sm" href="app/">Відкрити в кабінеті</a></div><div class="pg r"><img src="${c[3]}" alt="${c[1]}" loading="lazy"></div>`}
 toc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.i;drawB()});drawB();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
@@ -396,18 +372,9 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.addEventListener('click',function(e){var a=e.target.closest('[data-dean]');if(!a)return;e.preventDefault();if(window.Tawk_API&&Tawk_API.maximize)Tawk_API.maximize()});</script>
 <script>
 /* анімації */
-(function(){var env=document.getElementById('env');setTimeout(function(){env&&env.classList.add('open')},350);
-var fly=document.getElementById('fly'),fps=fly?fly.querySelectorAll('.fp'):[],prog=document.getElementById('prog'),hero=document.querySelector('.hero');
-function onScroll(){var h=document.documentElement;prog.style.transform='scaleX('+(scrollY/(h.scrollHeight-innerHeight))+')';
-if(fly){var r=fly.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.7)));fps.forEach(function(e,i){var k=Math.min(1,Math.max(0,t*1.3-i*.05));e.style.setProperty('--p',k.toFixed(3))})}
-if(hero){var y=Math.min(scrollY,800);env&&(env.style.transform='translateY('+(y*.12)+'px)')}}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-document.querySelectorAll('.fac').forEach(function(c){function mv(x,y){var r=c.getBoundingClientRect(),dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(dx*16)+'deg) rotateX('+(-dy*16)+'deg) translateY(-4px)'}
-c.addEventListener('mousemove',function(e){mv(e.clientX,e.clientY)});c.addEventListener('touchmove',function(e){var t=e.touches[0];mv(t.clientX,t.clientY)},{passive:true});
-['mouseleave','touchend'].forEach(function(ev){c.addEventListener(ev,function(){c.style.transform=''})})});
-if(env&&matchMedia('(pointer:fine)').matches){var L=env.querySelector('.letter');hero.addEventListener('mousemove',function(e){var dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;L.style.setProperty('transform','translateY(-40px) rotate(-2deg) rotateY('+(dx*10)+'deg) rotateX('+(-dy*8)+'deg)','important')})}
-var fin=document.querySelector('.final');new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)fin.classList.add('in')})},{threshold:.35}).observe(fin);
-document.querySelectorAll('.trust b').forEach(function(b){var m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],rest=m[2],t0=null;b.textContent='0'+rest;setTimeout(function(){function st(ts){t0=t0||ts;var k=Math.min(1,(ts-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+rest;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)},900)});
+(function(){var env=document.getElementById('env');setTimeout(function(){env&&env.classList.add('open')},300);
+var prog=document.getElementById('prog');addEventListener('scroll',function(){var h=document.documentElement;prog.style.transform='scaleX('+(scrollY/(h.scrollHeight-innerHeight))+')'},{passive:true});
+var fin=document.querySelector('.final');new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)fin.classList.add('in')})},{threshold:.3}).observe(fin);
 var sp=document.getElementById('spread'),tc=document.getElementById('toc');tc&&tc.addEventListener('click',function(){sp.classList.remove('flip');void sp.offsetWidth;sp.classList.add('flip')});
 })();
 </script>
