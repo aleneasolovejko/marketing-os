@@ -148,6 +148,18 @@ details.faq p{color:var(--soft);padding:0 0 20px;max-width:46em;font-size:16px}
 footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--soft);font-size:14px}
 footer .logo{justify-content:center;color:var(--ink);font-size:24px;margin-bottom:8px}
 </style>
+<section class="sec" id="diff"><div class="wrap">
+<h2>Чим платформа <em>інша</em></h2>
+<p class="lead">В інших сервісах для SMM ти отримуєш зручну таблицю для постів. Тут теж є все щоденне, але головне інше: платформа підказує, що в ці пости писати, як з них продавати і чи заробляє проєкт</p>
+<div class="dif">
+<div><b>Методологія всередині</b><p>Драбина Ханта, ситуативки, «воронка в одному відео», банк ідей і «скелет і шкіра» прямо в робочих розділах</p></div>
+<div><b>AI-агенти, які не працюють без тебе</b><p>Сценарії, хуки, тексти, дизайн, сторіс, монтаж. Агент вимагає конкретики і показує результат тільки після твоєї перевірки</p></div>
+<div><b>Гроші проєкту</b><p>Юніт-економіка, ціна послуг, облік годин і твоя реальна ставка на кожному клієнті</p></div>
+<div><b>Клієнт у процесі</b><p>Анкета-бриф, погодження постів за посиланням, PDF стратегії і звіт за місяць</p></div>
+<div><b>Усе щоденне</b><p>«Сьогодні» по всіх проєктах, календар, дошка, стрічка Instagram, зйомки, задачі і файли</p></div>
+<div><b>Твій стиль</b><p>Голос бренду, кольори і шрифти, які агенти враховують щоразу</p></div>
+</div></div></section>
+
 <section class="sec" id="price"><div class="wrap">
 <h2>Тарифи <em>після пілоту</em></h2>
 <p class="lead">Зараз іде пілот, і всі розділи відкриті. Ціни я назву після того, як перші користувачі попрацюють у платформі місяць і я побачу, що для них найцінніше</p>
@@ -321,6 +333,19 @@ body.anketa .top nav{display:none}.aq{max-width:720px}.aqm{width:56px;margin-bot
 .agdb{overflow:auto;padding:16px 18px 40px;flex:1}.agdb .agl{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 body:not(.inapp) .agfab,body:not(.inapp) .agdrawer{display:none}
 @media print{.agfab,.agdrawer{display:none!important}}
+
+.cvs{display:flex;gap:6px;margin:0 0 10px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bcol{background:var(--tint);border-radius:16px;padding:10px;min-height:120px}.bcol h4{font:400 14px var(--sans);color:var(--soft);margin:2px 4px 8px;display:flex;justify-content:space-between}
+.bcard{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:8px 10px;margin-bottom:8px}.bcard .bt{all:unset;cursor:pointer;display:block;font-size:14.5px;line-height:1.35}.bcard small{font-size:12.5px;color:var(--soft)}.bmv{display:flex;justify-content:space-between;margin-top:2px}.bmv .x{width:36px;height:36px}
+@media(max-width:800px){.board{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.bcol{scroll-snap-align:start}}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:520px}.ft{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:4/5;background:color-mix(in srgb,var(--c) 22%,#fff);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center}.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ft span{font:400 13px/1.3 var(--serif);color:var(--ink)}.ft em{position:absolute;left:6px;bottom:5px;font:300 11px var(--sans);color:var(--soft);font-style:normal;background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px}.ft .apb{position:absolute;top:6px;right:6px}
+.apb{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font:400 10px var(--sans);font-style:normal;margin-right:4px;vertical-align:1px}.apb.ok{background:#5f7a45;color:#fff}.apb.fix{background:var(--wine);color:#fff}
+.pimg{display:flex;align-items:flex-start;gap:6px}.pimg img{width:90px;border-radius:10px}.apnote{font-size:14px;color:var(--soft);margin-top:10px}
+.today{font-family:var(--serif)!important;font-size:17px!important}.pchip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:4px}
+.tdl{list-style:none}.tdl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;width:100%;padding:9px 0;border-bottom:1px solid var(--line)}.tdl .td{font-family:var(--serif);color:var(--wine)}.tdl b{font-weight:300;display:block;font-size:15px}.tdl small{font-size:13px;color:var(--soft)}
+.apl{display:grid;gap:12px;margin-top:22px}.apc{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper)}.apc.ok{border-color:#5f7a45}.apc small{font-size:13px;color:var(--soft)}.apc b{display:block;font:400 19px var(--serif);margin:4px 0}.apc p{font-size:15px;color:var(--soft);margin-bottom:8px}.apc textarea{margin-top:8px}.fchip.on{border-color:var(--wine);color:var(--wine)}
+.dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}.dif div{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}.dif b{font:400 22px var(--serif);display:block;margin-bottom:6px}.dif p{font-size:15.5px;color:var(--soft)}
+@media(max-width:860px){.dif{grid-template-columns:minmax(0,1fr)}}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini .kc{background:var(--bg)}.mini .kc b{font-size:24px}
 .risk{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.risk ul{list-style:none}.risk li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:6px 0;font-size:14.5px}.risk b{font-weight:400;font-family:var(--serif);color:var(--wine)}
 .cjl b{font-weight:300}.cjl .st{display:none}@media(max-width:560px){.cjl .lf{display:none}.cjl .st{display:inline}}
@@ -352,6 +377,7 @@ table.cjm textarea{min-height:84px;font-size:14px}.emos{display:grid;grid-templa
 </style>
 <section id="app"><div class="ws">
 <aside class="side">
+<button class="it today" id="todayBtn" data-act="today">Сьогодні</button>
 <h4>Проєкти</h4><div class="plist" id="plist"></div>
 <button class="pill" id="newP">+ Новий проєкт</button>
 <h4 id="mhead">Розділи</h4><div class="mlist" id="mlist"></div>
@@ -402,6 +428,9 @@ const MODS=[
 {id:'content',n:'Контент-система',tier:'Professional',d:'Контент-календар, рубрики, банк ідей і розбір референсів методом «скелет і шкіра»',
  m:['У контенті три типи: експертний для широкої аудиторії (підписки і продажі), експертний прогрів для тих, хто дивиться, але не купує, і особистий сторітелінг для підписки на тебе як людину. Плюс розважальні відео для охоплення','«Кради як художник»: беремо скелет вірусного відео, тобто його суть, яка часто не на поверхні і може бути з будь-якої ніші, і одягаємо в свою шкіру — подачу, формат, свої слова і приклади','Після сильного хука не відповідай одразу. Постав інформаційний розрив, підкидай масло у вогонь прикладами і розкривай відповідь тільки в інсайті наприкінці'],
  b:[{t:'Контент-календар',hint:'Натисни на число, щоб додати пост, або на пост, щоб його змінити',sp:'cal'},
+    {t:'Погодження клієнтом',viz:'approve'},
+    {t:'Зйомки',hint:'Шот-лист, референси, хто, де і коли. Найближчі зйомки з’являються в розділі «Сьогодні»',tb:'shoot',cols:[['date','Дата','date'],['place','Де'],['who','Хто'],['shots','Шот-лист'],['refs','Референси']]},
+    {t:'Файли і посилання',hint:'Брендбук, логотипи, папки з фото і відео, доступи',tb:'files',cols:[['name','Що це'],['url','Посилання']]},
     {t:'Рубрики',tb:'rub',cols:[['r','Рубрика'],['type','Тип контенту'],['why','Навіщо вона'],['freq','Як часто']]},
     {t:'Скелет і шкіра: банк референсів',hint:'Зберігай відео, які стали вірусними, з нішею і тегами, щоб потім швидко знайти потрібне',tb:'refs',search:true,cols:[['link','Посилання'],['niche','Ніша'],['tags','Теги'],['views','Перегляди'],['skel','Скелет: суть'],['skin','Шкіра: подача'],['mine','Як забрати собі']]},
     {t:'Банк ідей',tb:'ideas',cols:[['broad','Широка тема'],['hook','Підтема і хук'],['thought','Експертна думка'],['bridge','Тригер і біль аудиторії'],['insight','Інсайт трьома словами'],['cta','CTA'],['fmt','Формат і подача']]}]},
@@ -439,7 +468,7 @@ const MODS=[
     {t:'Мінімальна ціна кожної послуги',viz:'svc'}]},
 {id:'an',n:'Аналітика і звіт',tier:'Professional',d:'Показники по тижнях з графіками, цілі план і факт, висновки і наступна гіпотеза',
  m:['Метрики ставимо від цілі, а не навпаки. Якщо ціль — впізнаваність, дивимось охоплення і повернення людей. Якщо продажі — заявки і конверсію в оплату','Після кожного звіту записуй одну наступну гіпотезу. Так аналітика стає рішенням, а не таблицею для галочки'],
- b:[{t:'Огляд по тижнях',viz:'an'},{t:'Цілі: план і факт',viz:'goals'},
+ b:[{t:'Звіт для клієнта',viz:'reportbtn'},{t:'Огляд по тижнях',viz:'an'},{t:'Цілі: план і факт',viz:'goals'},
     {t:'Показники по тижнях',tb:'wk',cols:[['w','Тиждень'],['reach','Охоплення','num'],['subs','Нові підписники','num'],['leads','Заявки','num'],['sales','Продажі','num'],['rev','Дохід, грн','num']]},
     {t:'Цілі',tb:'kpi',calc:true,cols:[['k','Метрика'],['plan','План','num'],['fact','Факт','num']]},
     {t:'Звіт тижня',f:[['good','Що спрацювало і чому',''],['bad','Що не спрацювало і чому',''],['next','Наступна гіпотеза',''],['date','Дата наступного звіту','']]}]},
@@ -447,6 +476,7 @@ const MODS=[
  m:['Проєкт тримається на ритмі: бриф, стратегія, контент, воронка, звіт. Чекліст нижче — мінімум, без якого я не запускаю жоден проєкт'],
  b:[{t:'Огляд задач',viz:'pm'},
     {t:'Задачі',tb:'tasks',cols:[['task','Задача'],['who','Хто'],['due','Дедлайн','date'],['st','Статус','sel',TST.map(x=>x[0])]]},
+    {t:'Облік годин',hint:'Скільки часу реально йде на цей проєкт. Так видно твою справжню ставку',short:true,below:true,viz:'hours',f:[['pm_fee','Скільки клієнт платить на місяць','']],tb:'hours',cols:[['date','Дата','date'],['task','Що робила'],['h','Годин','num']]},
     {t:'Чекліст запуску',ck:'launch',items:['Бриф погоджено з клієнтом','Розпаковку проведено у трьох шарах','Сегменти і ситуативки описані','Кожна сходинка Ханта закрита контентом','Банк ідей на 2 тижні вперед','Лід-магніт і кодове слово готові','Скрипт відповіді на «скільки коштує?» готовий','KPI і дата першого звіту визначені']}]}
 ];
 const WORK=MODS.filter(m=>!m.dash);
@@ -516,15 +546,16 @@ SP.cal=p=>{const y=S.cy,m=S.cm,start=(new Date(y,m,1).getDay()+6)%7,days=new Dat
 const posts=p.cal.filter(x=>S.pf==='all'||x.plat===S.pf),by={};posts.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
 const mp=posts.filter(x=>(x.date||'').startsWith(mk)).sort((a,b)=>a.date<b.date?-1:1);
 let cells='';for(let i=0;i<start;i++)cells+='<div class="cd off"></div>';
-for(let d=1;d<=days;d++){const ds=ymd(y,m,d);cells+=`<div class="cd ${ds===td?'td':''}"><button class="dn" data-newpost="${ds}" aria-label="Додати пост на ${d} число">${d}</button>${(by[ds]||[]).map(x=>`<button class="chip" data-post="${esc(x.id)}" style="--c:${tcol(x.type)}" title="${esc(x.plat)} · ${esc(x.status)}">${esc(x.title||'Без назви')}</button>`).join('')}</div>`}
+for(let d=1;d<=days;d++){const ds=ymd(y,m,d);cells+=`<div class="cd ${ds===td?'td':''}"><button class="dn" data-newpost="${ds}" aria-label="Додати пост на ${d} число">${d}</button>${(by[ds]||[]).map(x=>`<button class="chip" data-post="${esc(x.id)}" style="--c:${tcol(x.type)}" title="${esc(x.plat)} · ${esc(x.status)}">${apB(x)}${esc(x.title||'Без назви')}</button>`).join('')}</div>`}
 const cnt=PST.map(s=>mp.filter(x=>x.status===s).length);
 return `<div class="calh"><div class="row"><button class="x" data-calnav="-1" aria-label="Попередній місяць">‹</button><b class="mn">${MN[m]} ${y}</b><button class="x" data-calnav="1" aria-label="Наступний місяць">›</button><button class="fchip" data-calnav="0">Сьогодні</button></div><div class="row">${['all',...PLAT].map(f=>`<button class="fchip ${S.pf===f?'on':''}" data-pf="${f}">${f==='all'?'Усі':f}</button>`).join('')}<button class="pill g sm" data-newpost="${mk===td.slice(0,7)?td:ymd(y,m,1)}">+ Пост</button></div></div>
 <p class="calsum">${mp.length} постів цього місяця · ${PST.map((s,i)=>`${s.toLowerCase()}: ${cnt[i]}`).join(' · ')}</p>
-<div class="calg">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
-<ul class="call">${mp.length?mp.map(x=>`<li><button data-post="${esc(x.id)}"><span class="cdte">${dfmt(x.date)}</span><span><i style="background:${tcol(x.type)}"></i>${esc(x.title||'Без назви')}<small>${esc(x.plat)} · ${esc(x.type)} · ${esc(x.status)}</small></span></button></li>`).join(''):'<li class="vnote">Цього місяця постів ще немає</li>'}</ul>
+<div class="cvs">${[['cal','Календар'],['board','Дошка'],['feed','Стрічка']].map(([k,l])=>`<button class="fchip ${(S.cv||'cal')===k?'on':''}" data-cv="${k}">${l}</button>`).join('')}</div>
+${S.cv==='board'?boardHTML(p,mp):S.cv==='feed'?feedHTML(p,posts):`<div class="calg">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<div class="wd">${d}</div>`).join('')}${cells}</div>
+<ul class="call">${mp.length?mp.map(x=>`<li><button data-post="${esc(x.id)}"><span class="cdte">${dfmt(x.date)}</span><span><i style="background:${tcol(x.type)}"></i>${esc(x.title||'Без назви')}<small>${esc(x.plat)} · ${esc(x.type)} · ${esc(x.status)}</small></span></button></li>`).join(''):'<li class="vnote">Цього місяця постів ще немає</li>'}</ul>`}
 <div class="legend">${TYPES.map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>${S.edit?editor(p):''}`};
 function editor(p){const x=S.edit.id?p.cal.find(q=>q.id===S.edit.id):null;const v=x||{date:S.edit.date,plat:'Instagram',type:TYPES[0][0],status:'Ідея',title:'',note:''};const opt=(arr,cur)=>arr.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('');
-return `<form id="postf" class="pedit"><h3>${x?'Редагувати пост':'Новий пост'}</h3><div class="fgrid"><label class="f">Тема або хук<input type="text" name="title" value="${esc(v.title)}" required></label><label class="f">Дата<input type="date" name="date" value="${esc(v.date)}" required></label><label class="f">Платформа<select name="plat">${opt(PLAT,v.plat)}</select></label><label class="f">Тип контенту<select name="type">${opt(TYPES.map(t=>t[0]),v.type)}</select></label><label class="f">Статус<select name="status">${opt(PST,v.status)}</select></label><label class="f">Нотатка<input type="text" name="note" value="${esc(v.note)}" placeholder="Сценарій, референс, CTA"></label></div><div class="row" style="margin-top:14px"><button class="pill g" type="submit">Зберегти</button><button class="pill" type="button" data-act="cancelpost">Скасувати</button>${x?'<button class="pill" type="button" data-act="delpost">Видалити</button>':''}</div></form>`}
+return `<form id="postf" class="pedit"><h3>${x?'Редагувати пост':'Новий пост'}</h3><div class="fgrid"><label class="f">Тема або хук<input type="text" name="title" value="${esc(v.title)}" required></label><label class="f">Дата<input type="date" name="date" value="${esc(v.date)}" required></label><label class="f">Платформа<select name="plat">${opt(PLAT,v.plat)}</select></label><label class="f">Тип контенту<select name="type">${opt(TYPES.map(t=>t[0]),v.type)}</select></label><label class="f">Статус<select name="status">${opt(PST,v.status)}</select></label><label class="f">Нотатка<input type="text" name="note" value="${esc(v.note)}" placeholder="Сценарій, референс, CTA"></label><label class="f">Візуал для стрічки<input type="file" id="postimg" accept="image/*"></label><div class="pimg" id="pimgv">${imgPrev(S.edit.img!==undefined?S.edit.img:v.img)}</div></div>${x&&x.appr?`<p class="apnote">${apB(x)} ${x.appr==='ok'?'Клієнт погодив':'Клієнт просить правки'}${x.apc?`: «${esc(x.apc)}»`:''}</p>`:''}<div class="row" style="margin-top:14px"><button class="pill g" type="submit">Зберегти</button><button class="pill" type="button" data-act="cancelpost">Скасувати</button>${x?'<button class="pill" type="button" data-act="delpost">Видалити</button>':''}</div></form>`}
 
 /* ---------- landing ---------- */
 const steps=['Проблеми немає','Проблема є','Шукає рішення','Рішення знайдено','Сумніви','Покупка'];
@@ -567,9 +598,12 @@ p.t.kpi=[{k:'Нові записи за 2 місяці',plan:'60',fact:'54'},{k:
 p.t.tasks=[['Погодити бриф і розпаковку','Алена',-20,'Готово'],['Зібрати 20 референсів «скелет і шкіра»','Алена',-14,'Готово'],['Написати 12 сценаріїв на місяць','Алена',-6,'Готово'],['Зйомка контенту на 2 тижні','Майстриня',-2,'В роботі'],['Запустити тест «Яка форма тобі пасує»','Алена',2,'На перевірці'],['Налаштувати кодове слово ФОРМА в директі','Алена',3,'В роботі'],['Скрипт відповіді на «скільки коштує?»','Алена',5,'Заплановано'],['Монтаж 6 Reels','Монтажер',6,'Заплановано'],['Щотижневий звіт клієнтці','Алена',7,'Заплановано'],['План акції на абонемент','Алена',12,'Заплановано']].map(([task,who,d,st])=>({task,who,due:addDays(d),st}));
 const posts=[['Як ми звикаємо себе не помічати','Сторітелінг','Instagram'],['Яка форма брів пасує саме тобі','Експертний широкий','Instagram'],['3 помилки після ламінування','Прогрів','Instagram'],['Будні студії о 7:40','Розважальний','TikTok'],['Як зробити так, щоб брови трималися 6 тижнів?','Експертний широкий','Instagram'],['До і після: чому саме ця форма','Прогрів','Instagram'],['Чому я відмовляю клієнткам','Сторітелінг','Instagram'],['Брови за 15 хвилин: міф чи правда','Експертний широкий','YouTube'],['Розбір форм на клієнтках','Експертний широкий','TikTok'],['Тест: яка форма твоя','Прогрів','Telegram'],['Що я пообіцяла собі після декрету','Сторітелінг','Instagram'],['Як обрати майстра і не переплатити','Прогрів','Instagram'],['Кому пасують пухнасті брови, а кому ні','Розважальний','TikTok'],['Абонемент на 3 візити: що всередині','Прогрів','Instagram']];
 const dd=[2,4,6,8,9,11,13,15,16,18,20,22,24,27],y=now.getFullYear(),mo=now.getMonth(),dim=new Date(y,mo+1,0).getDate(),td=today();
-p.cal=posts.map(([title,type,plat],i)=>{const date=ymd(y,mo,Math.min(dd[i],dim));return {id:'c'+i,date,title,type,plat,status:date<td?'Опубліковано':date<=addDays(4)?'Знято':i%2?'Сценарій':'Ідея',note:''}});
+p.cal=posts.map(([title,type,plat],i)=>{const date=ymd(y,mo,Math.min(dd[i],dim));return {id:'c'+i,date,title,type,plat,status:date<td?'Опубліковано':date<=addDays(4)?'Знято':i%2?'Сценарій':'Ідея',note:'',appr:i<6?'ok':i===7?'fix':'',apc:i===7?'Давайте замість 15 хвилин скажемо «щоранку»':''}});
 [0,1,2,3,4].forEach(i=>p.c['launch'+i]=true);
-p.f.author='Алена';Object.assign(p.f,{brand_voice:'Тепло і по-дружньому, на «ти», з легким гумором. Часто кажу «форма важливіша за фарбу» і «подобатись собі»',brand_ban:'«Брови як у зірки», «ідеальні брови», знижки-дожими',brand_colors:'Пудровий рожевий, теплий бежевий, шоколад',brand_fonts:'Playfair Display, IBM Plex Sans',brand_refs:'Спокійні естетичні б’юті-акаунти з живими фото без фільтрів'});
+p.f.author='Алена';p.f.pm_fee='12000';
+p.t.shoot=[{date:addDays(2),place:'Студія, денне світло',who:'Майстриня і клієнтка-модель',shots:'Ранок 7:40 біля дзеркала; процес корекції; до і після при денному світлі',refs:'Reels іншої майстрині про ранок'},{date:addDays(9),place:'Кав’ярня поруч зі студією',who:'Майстриня',shots:'Сторітелінг «чому я відмовляю клієнткам», 3 дублі',refs:'Спокійні розмовні відео'}];
+p.t.files=[{name:'Брендбук і шрифти',url:'Посилання на папку в Google Drive'},{name:'Фото робіт до і після',url:'Посилання на папку з фото'}];
+p.t.hours=[{date:addDays(-12),task:'Стратегія і розпаковка',h:'6'},{date:addDays(-8),task:'Сценарії',h:'5'},{date:addDays(-5),task:'Зйомка',h:'4'},{date:addDays(-3),task:'Монтаж',h:'6'},{date:addDays(-1),task:'Звіт і переписка',h:'2'}];Object.assign(p.f,{brand_voice:'Тепло і по-дружньому, на «ти», з легким гумором. Часто кажу «форма важливіша за фарбу» і «подобатись собі»',brand_ban:'«Брови як у зірки», «ідеальні брови», знижки-дожими',brand_colors:'Пудровий рожевий, теплий бежевий, шоколад',brand_fonts:'Playfair Display, IBM Plex Sans',brand_refs:'Спокійні естетичні б’юті-акаунти з живими фото без фільтрів'});
 p.aga={script:{topic:'Чому після дешевого ламінування брови стирчать, як щітка',who:'Жінки 25–40, які вже раз обпеклися в дешевого майстра і тепер бояться ламінування',step:'4 · Сумніви',example:'Минулого місяця прийшла клієнтка після ламінування за 300 грн: волосся ламке, стирчить в усі боки. Я два місяці відновлювала її брови олією і корекцією форми, і тепер вона ходить на комплекс кожні 6 тижнів',after:'Перестати боятися ламінування і зрозуміти, на що дивитися при виборі майстра',cta:'Корекція форми за 450 грн, кодове слово ФОРМА'}};
 p.runs=[{id:'r1',agent:'hook',date:addDays(-3),result:'1. Як зробити так, щоб зранку взагалі не малювати брови? (табори: ті, хто малює щодня, і ті, хто вже ні; сходинка 0)\n2. Як зробити так, щоб ламінування не перетворило брови на щітку? (ті, хто боїться, і ті, хто вже обпікся; сходинка 4)\n3. Брови за 300 гривень коштують дорожче, ніж за 900 (ті, хто економить, і ті, хто вже переплатив; сходинка 2)'}];p.f.l_date=addDays(16);
 Object.assign(p.f,{pr_income:'60000',pr_exp:'8000',pr_tax:'6',pr_hours:'40',pr_nb:'25',pr_cur:'грн'});
@@ -861,6 +895,46 @@ ${ag.mode==='chat'?`<p class="vnote">${i===0?'Відкрий новий чат �
 function renderDrawer(p){const d=$('#agdrawer');if(!d)return;d.classList.toggle('on',!!S.drawer);$('#agfab').style.display=S.drawer?'none':'';if(!S.drawer){d.querySelector('.agdb').innerHTML='';return}
 d.querySelector('.agdb').innerHTML=!p?note('Спершу створи або відкрий проєкт'):S.mod==='agents'?note('Ти вже в розділі «AI-агенти», працюй у ньому'):agentsHTML(p);if(p&&S.mod!=='agents'){d.querySelectorAll('[data-viz]').forEach(el=>{el.innerHTML=VIZ[el.dataset.viz](p)})}}
 
+/* ---------- board, feed, approvals, today, hours, report ---------- */
+const apB=x=>x.appr==='ok'?'<i class="apb ok" title="Погоджено">✓</i>':x.appr==='fix'?'<i class="apb fix" title="Потрібні правки">!</i>':'';
+const imgPrev=src=>src&&/^data:image\//.test(src)?`<img src="${src}" alt=""><button type="button" class="x" data-act="rmimg" aria-label="Прибрати візуал">✕</button>`:'';
+function boardHTML(p,mp){return `<div class="board">${PST.map((st,si)=>{const L=mp.filter(x=>x.status===st);return `<div class="bcol"><h4>${st} <span>${L.length}</span></h4>${L.map(x=>`<div class="bcard" style="--c:${tcol(x.type)}"><button class="bt" data-post="${esc(x.id)}">${apB(x)}${esc(x.title||'Без назви')}</button><small>${dfmt(x.date)} · ${esc(x.plat)}</small><div class="bmv">${si>0?`<button class="x" data-mv="${esc(x.id)}|-1" aria-label="Назад">‹</button>`:'<span></span>'}${si<PST.length-1?`<button class="x" data-mv="${esc(x.id)}|1" aria-label="Далі">›</button>`:''}</div></div>`).join('')||'<p class="vnote">Порожньо</p>'}</div>`}).join('')}</div>`}
+function feedHTML(p,posts){const L=[...posts].filter(x=>S.pf==='all'?x.plat==='Instagram':true).sort((a,b)=>a.date<b.date?1:-1).slice(0,30);
+return L.length?`<p class="vnote">Так виглядатиме сітка профілю: нові пости зверху. Додай візуал у пості, щоб побачити справжню стрічку</p><div class="feed">${L.map(x=>`<button class="ft" data-post="${esc(x.id)}" style="--c:${tcol(x.type)}">${x.img&&/^data:image\//.test(x.img)?`<img src="${x.img}" alt="">`:`<span>${esc(x.title||'Без назви')}</span>`}<em>${dfmt(x.date)}</em>${apB(x)}</button>`).join('')}</div>`:note('Постів для стрічки ще немає')}
+function compressImg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+VIZ.approve=p=>{const mk=ymd(S.cy,S.cm,1).slice(0,7),L=(p.cal||[]).filter(x=>(x.date||'').startsWith(mk)),ok=L.filter(x=>x.appr==='ok').length,fx=L.filter(x=>x.appr==='fix').length;
+return `<p class="hint" style="margin:0 0 12px">Клієнт відкриває посилання з телефона і бачить тільки план на ${MN[S.cm].toLowerCase()}: без твоїх інших проєктів, нотаток і цифр. Він погоджує пости або пише правки, а потім пересилає тобі посилання з відповідями, і статуси самі з’являються в календарі</p><div class="row"><button class="pill g sm" data-act="copyapprove" ${L.length?'':'disabled'}>Скопіювати посилання для клієнта</button><span class="vnote">${L.length} постів у місяці · погоджено ${ok} · правки ${fx}</span></div>`};
+VIZ.reportbtn=()=>`<p class="hint" style="margin:0 0 12px">PDF за поточний місяць: цілі і факт, показники по тижнях, опубліковані пости, години роботи, висновки і наступна гіпотеза</p><button class="pill g sm" data-act="report">Зібрати звіт PDF</button>`;
+const hoursM=(p,mk)=>(p.t.hours||[]).filter(r=>(r.date||'').startsWith(mk)&&num(r.h)>0);
+VIZ.hours=p=>{const mk=today().slice(0,7),L=hoursM(p,mk),tot=L.reduce((a,r)=>a+num(r.h),0),fee=num(p.f.pm_fee),rt=rate(p).rate,cur=(p.f.pr_cur||'').trim()||'грн';if(!L.length)return note('Додай записи в таблицю нижче, і тут з’явиться, скільки часу йде на проєкт цього місяця');
+const real=fee>0&&tot>0?fee/tot:NaN,by={};L.forEach(r=>{const k=(r.task||'Інше').trim();by[k]=(by[k]||0)+num(r.h)});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4);
+return `<div class="kpis">${kc('Годин цього місяця',fmt(tot),'')}${kc('Твоя реальна ставка',money(real,cur),fee>0?'оплата клієнта ÷ години':'впиши оплату клієнта')}${kc('Мінімальна ставка',money(rt,cur),'з розділу «Ціна послуг»',!isNaN(real)&&!isNaN(rt)?`<div class="kr"><span class="ch ${real>=rt?'up':'dn'}">${real>=rt?'проєкт окупає твій час':'проєкт у мінус по часу'}</span></div>`:'')}${kc('Найбільше часу йде на',esc(top[0][0]),fmt(top[0][1])+' год')}</div>`};
+function reportHTML(p){const mk=today().slice(0,7),[y,m]=mk.split('-').map(Number),f=p.f,wk=wkRows(p),posts=(p.cal||[]).filter(x=>(x.date||'').startsWith(mk)).sort((a,b)=>a.date<b.date?-1:1),hrs=hoursM(p,mk),tot=hrs.reduce((a,r)=>a+num(r.h),0);
+const tbl=(cols,rows)=>rows.length?`<table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';const sec=(t,b)=>b?`<section class="ps"><h2>${t}</h2>${b}</section>`:'';const para=(l,v)=>String(v||'').trim()?`<p><span>${l}</span>${esc(v)}</p>`:'';
+const kp=(p.t.kpi||[]).filter(r=>r.k).map(r=>({...r,pc:pctCell(r)}));
+return `<div class="pcover"><img src="img/ladybug.svg" alt=""><p class="pk">Звіт за ${MN[m-1].toLowerCase()} ${y}</p><h1>${esc(p.client||p.name)}</h1>${p.niche?`<p>${esc(p.niche)}</p>`:''}<p class="pd">${f.author?`Підготувала ${esc(f.author)}`:''}</p></div>
+${sec('Цілі і факт',tbl([['k','Метрика'],['plan','План'],['fact','Факт'],['pc','Виконання']],kp))}
+${sec('Показники по тижнях',tbl([['w','Тиждень'],['reach','Охоплення'],['subs','Нові підписники'],['leads','Заявки'],['sales','Продажі']],wk))}
+${sec('Контент місяця',tbl([['date','Дата'],['plat','Платформа'],['type','Тип'],['title','Тема'],['status','Статус']],posts.map(x=>({...x,date:dfmt(x.date)}))))}
+${sec('Висновки',para('Що спрацювало',f.good)+para('Що не спрацювало',f.bad)+para('Наступна гіпотеза',f.next))}
+${tot?sec('Години роботи',`<p>${fmt(tot)} годин цього місяця</p>`+tbl([['date','Дата'],['task','Що зроблено'],['h','Годин']],hrs.map(r=>({...r,date:dfmt(r.date)})))):''}
+<p class="pfoot">Зроблено в Marketing AS</p>`}
+function approveView(d){document.body.classList.add('anketa');const el=document.createElement('section');el.id='anketa';el.className='band';const st={};
+el.innerHTML=`<div class="wrap aq"><img src="img/ladybug.svg" alt="" class="aqm"><p class="crumb">Погодження контенту${d.n?` · <b>${esc(d.n)}</b>`:''}</p><h1>План на <em>${esc(d.m||'')}</em></h1><p class="lead">Подивіться кожен пост. Натисніть «Погоджую» або напишіть, що змінити. Наприкінці надішліть посилання з відповідями своїй SMM-спеціалістці</p>
+<div class="apl">${(d.posts||[]).map(x=>`<div class="apc" data-i="${esc(x.i)}"><small>${esc(x.d)} · ${esc(x.p)} · ${esc(x.ty)}</small><b>${esc(x.t)}</b>${x.n?`<p>${esc(x.n)}</p>`:''}<div class="row"><button class="fchip" data-s="ok">Погоджую</button><button class="fchip" data-s="fix">Потрібні правки</button></div><textarea rows="2" placeholder="Що змінити" style="display:none"></textarea></div>`).join('')}</div>
+<button class="pill g" id="apdone" style="margin-top:20px">Готово, надіслати відповіді</button><div id="aqdone"></div></div>`;
+document.querySelector('header.top').after(el);$('#home').style.display='none';$('#app').style.display='none';
+el.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const c=b.closest('.apc'),i=c.dataset.i;st[i]=b.dataset.s;c.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));c.querySelector('textarea').style.display=b.dataset.s==='fix'?'':'none';c.classList.toggle('ok',b.dataset.s==='ok')}
+if(e.target.id==='apdone'){const r=[...el.querySelectorAll('.apc')].filter(c=>st[c.dataset.i]).map(c=>({i:c.dataset.i,s:st[c.dataset.i],c:c.querySelector('textarea').value.trim()}));if(!r.length){toast('Оцініть хоча б один пост');return}const link=baseURL()+'?approved='+b64e(JSON.stringify({pid:d.pid,r}));e.target.style.display='none';
+$('#aqdone').innerHTML=`<div class="card"><h2>Дякую! Залишився один крок</h2><p>Скопіюйте це посилання і надішліть його своїй SMM-спеціалістці</p><textarea readonly class="cp" style="min-height:90px">${esc(link)}</textarea><div class="row" style="margin-top:10px"><button class="pill g" id="apcopy">Копіювати посилання</button><a class="pill" href="https://t.me/share/url?url=${encodeURIComponent(link)}" target="_blank" rel="noopener">Надіслати в Telegram</a></div></div>`;$('#apcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link);toast('Скопійовано')}catch(err){toast('Виділи посилання і скопіюй вручну')}})}})}
+function todayHTML(){const td=today(),wk=addDays(7),rows={posts:[],tasks:[],shoots:[],fix:[]};
+S.projects.forEach(p=>{(p.cal||[]).forEach(x=>{if(x.date<=td&&x.status!=='Опубліковано')rows.posts.push({p,x});if(x.appr==='fix')rows.fix.push({p,x})});(p.t.tasks||[]).forEach(t=>{if(t.task&&t.due&&t.due<=td&&t.st!=='Готово')rows.tasks.push({p,t})});(p.t.shoot||[]).forEach(s=>{if(s.date&&s.date>=td&&s.date<=wk)rows.shoots.push({p,s})})});
+const pn=p=>`<span class="pchip">${esc(p.name)}</span>`,item=(go,date,title,sub,p)=>`<li><button data-goto="${esc(p.id)}|${go}"><span class="td">${date}</span><span><b>${title}</b><small>${pn(p)} ${sub}</small></span></button></li>`;
+const blk=(t,L,f)=>`<div class="pc"><h3>${t} <span class="big">${L.length}</span></h3>${L.length?`<ul class="tdl">${L.map(f).join('')}</ul>`:note('Нічого немає')}</div>`;
+return `<div class="mh"><div><h1>Сьогодні</h1><p class="hint" style="margin:6px 0 0">${new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})} · усі проєкти разом</p></div></div>
+<div class="g2">${blk('Пости на сьогодні і прострочені',rows.posts.sort((a,b)=>a.x.date<b.x.date?-1:1),({p,x})=>item('content',dfmt(x.date),esc(x.title||'Без назви'),`· ${esc(x.plat)} · ${esc(x.status)}`,p))}${blk('Задачі з дедлайном',rows.tasks,({p,t})=>item('pm',dfmt(t.due),esc(t.task),`· ${esc(t.who||'')} · ${esc(t.st||'Заплановано')}`,p))}</div>
+<div class="g2">${blk('Зйомки на тиждень',rows.shoots.sort((a,b)=>a.s.date<b.s.date?-1:1),({p,s})=>item('content',dfmt(s.date),esc(s.place||'Зйомка'),`· ${esc(s.who||'')}`,p))}${blk('Клієнт просить правки',rows.fix,({p,x})=>item('content',dfmt(x.date),esc(x.title||'Без назви'),x.apc?`· «${esc(x.apc)}»`:'',p))}</div>`}
+
 /* ---------- dashboard ---------- */
 function risk(p){const r=(p.cjm||[]).map((c,i)=>({c,i})).filter(x=>num(x.c.emo)>0&&num(x.c.emo)<=2);if(!r.length)return '';return `<div class="risk"><h4>Де людина може піти</h4><ul>${r.map(x=>`<li><b>${CJS[x.i]}</b>${esc(x.c.goal||x.c.act||'')}</li>`).join('')}</ul></div>`}
 function bizDash(p){const u=ue(p),c=u.cur;if(!u.R&&!u.spend)return '';return `<div class="g2"><div class="pc"><h3>Юніт-економіка</h3><div class="mini">${kc('CAC',money(u.cac,c))}${kc('LTV',money(u.ltv,c))}${kc('LTV : CAC',isNaN(u.ratio)?'—':fmt(u.ratio)+' : 1','',`<div class="kr">${ratioTag(u.ratio)}</div>`)}${kc('Чистий прибуток',money(u.profit,c),'за місяць')}</div></div><div class="pc"><h3>Звідки гроші</h3>${VIZ.ladder(p)}</div></div>`}
@@ -886,7 +960,7 @@ $('#mlist').innerHTML=p?MODS.map(m=>`<button class="it ${S.mod===m.id?'on':''}" 
 function autosize(){document.querySelectorAll('#main td textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px'})}
 function refreshViz(p){document.querySelectorAll('#main [data-viz]').forEach(el=>{el.innerHTML=VIZ[el.dataset.viz](p)})}
 function renderApp(){renderApp0();renderDrawer(cur())}
-function renderApp0(){renderSide();const p=cur(),mn=$('#main');
+function renderApp0(){renderSide();const p=cur(),mn=$('#main');$('#todayBtn').classList.toggle('on',!!S.today);if(S.today&&!S.imp&&!S.form){mn.innerHTML=todayHTML();return}
 if(S.imp){mn.innerHTML=importHTML();return}
 if(S.form){mn.innerHTML=`<div class="card" style="max-width:560px"><h2>Новий проєкт</h2><p class="hint">Один клієнт або один твій продукт = один проєкт</p><form id="pf" class="fgrid" style="grid-template-columns:minmax(0,1fr)"><label class="f">Назва проєкту<input type="text" name="name" required placeholder="Напр. Запуск курсу Марини"></label><label class="f">Клієнт<input type="text" name="client" placeholder="Ім’я або бренд"></label><label class="f">Ніша<input type="text" name="niche" placeholder="Б’юті, освіта, ресторан"></label><label class="f">Хто готує стратегію<input type="text" name="author" placeholder="Твоє ім’я, буде в PDF для клієнта"></label><label class="f">Почати з<select name="tpl" class="sel"><option value="">Порожнього проєкту</option>${Object.entries(TPL).map(([k,t])=>`<option value="${k}">Шаблону: ${t.n}</option>`).join('')}</select></label><div class="row"><button class="pill g" type="submit">Створити</button><button class="pill" type="button" id="cancelF">Скасувати</button></div></form></div>`;setTimeout(()=>mn.querySelector('input')?.focus(),0);return}
 if(!p){mn.innerHTML=`<div class="empty"><img src="img/ladybug.svg" alt=""><h1>Почни з <em>першого проєкту</em></h1><p class="lead">Створи проєкт клієнта або відкрий готовий приклад, щоб побачити, як усе працює</p><div class="row" style="justify-content:center"><button class="pill g" data-act="new">Створити проєкт</button><button class="pill" data-act="sample">Відкрити приклад</button></div></div>`;return}
@@ -911,8 +985,15 @@ function docText(p){let s=`${p.name}\n${[p.client,p.niche].filter(Boolean).join(
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||!t.closest('#app'))return;const p=cur(),d=t.dataset;
-if(d.p!==undefined){S.cur=d.p;S.mod='dash';S.form=false;S.edit=null;saveLocal();renderApp();scrollTo(0,0)}
-else if(d.m!==undefined){S.mod=d.m;S.edit=null;S.pi=0;renderApp();scrollTo(0,0)}
+if(d.p!==undefined){S.today=false;S.cur=d.p;S.mod='dash';S.form=false;S.edit=null;saveLocal();renderApp();scrollTo(0,0)}
+else if(d.m!==undefined){S.today=false;S.mod=d.m;S.edit=null;S.pi=0;renderApp();scrollTo(0,0)}
+else if(d.act==='today'){S.today=true;S.form=false;renderApp();scrollTo(0,0)}
+else if(d.goto){const [pid,mod]=d.goto.split('|');S.today=false;S.cur=pid;S.mod=mod;saveLocal();renderApp();scrollTo(0,0)}
+else if(d.cv){S.cv=d.cv;renderApp()}
+else if(d.mv){const [id,dir]=d.mv.split('|'),x=p.cal.find(q=>q.id===id);if(x){const i=Math.max(0,Math.min(PST.length-1,PST.indexOf(x.status)+(+dir)));x.status=PST[i];save(p);renderApp()}}
+else if(d.act==='rmimg'){S.edit.img='';$('#pimgv').innerHTML=''}
+else if(d.act==='copyapprove'){const mk=ymd(S.cy,S.cm,1).slice(0,7),L=p.cal.filter(x=>(x.date||'').startsWith(mk)).sort((a,b)=>a.date<b.date?-1:1);const link=baseURL()+'?approve='+b64e(JSON.stringify({n:p.client||p.name,pid:p.id,m:MN[S.cm].toLowerCase()+' '+S.cy,posts:L.map(x=>({i:x.id,d:dfmt(x.date),p:x.plat,ty:x.type,t:x.title||'',n:x.note||''}))}));try{await navigator.clipboard.writeText(link);toast('Посилання для клієнта скопійовано')}catch(err){toast('Не вдалося скопіювати')}}
+else if(d.act==='report'){$('#print').innerHTML=reportHTML(p);setTimeout(()=>{try{window.print()}catch(err){toast('Друк недоступний у цьому вікні')}},300)}
 else if(d.ag){S.ag=d.ag;S.agst={};S.build=null;renderApp();document.querySelector(S.drawer&&S.mod!=='agents'?'#agdrawer #agw':'#agw')?.scrollIntoView({block:'start'})}
 else if(d.act==='drawer'){S.drawer=!S.drawer;renderApp()}
 else if(d.act==='newagent'){S.build={id:'',name:'',kind:'Монтаж',mode:'chat',desc:'',instr:'',q:'',st:'',rv:''};S.ag=null;renderApp();document.querySelector('#agw')?.scrollIntoView({block:'start'})}
@@ -946,7 +1027,7 @@ else if(d.act==='print'){$('#print').innerHTML=printHTML(p);setTimeout(()=>{try{
 else if(d.act==='copybrief'){const link=baseURL()+'?anketa=1&for='+encodeURIComponent(p.client||p.name);try{await navigator.clipboard.writeText(link);toast('Посилання на анкету скопійовано')}catch(err){toast(link)}}
 else if(d.act==='cancelimport'){S.imp=null;renderApp()}
 else if(d.act==='doimport'){const to=$('#impTo').value;let q=to==='new'?null:S.projects.find(x=>x.id===to);if(!q){q=newProj(S.imp.n||'Новий клієнт',S.imp.n||'','');S.projects.unshift(q)}Object.assign(q.f,S.imp.f);S.cur=q.id;S.mod='brief';S.imp=null;save(q);renderApp();toast('Відповіді додано в бриф і портрет клієнта')}
-else if(t.id==='newP'||d.act==='new'){S.form=true;renderApp()}
+else if(t.id==='newP'||d.act==='new'){S.today=false;S.form=true;renderApp()}
 else if(t.id==='cancelF'){S.form=false;renderApp()}
 else if(d.act==='sample')sample();
 else if(d.addrow){(p.t[d.addrow]=p.t[d.addrow]||[]).push({});save(p);renderApp()}
@@ -962,7 +1043,7 @@ else if(d.act==='del'){if(d.sure){removeP(p)}else{d.sure=1;t.textContent='Точ
 });
 document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();const fd=new FormData(e.target),name=String(fd.get('name')||'').trim();if(!name)return;const p=newProj(name,String(fd.get('client')||'').trim(),String(fd.get('niche')||'').trim());p.f.author=String(fd.get('author')||'').trim();applyTpl(p,String(fd.get('tpl')||''));S.projects.unshift(p);S.cur=p.id;S.mod='brief';S.form=false;save(p);renderApp()}
 else if(e.target.id==='postf'){e.preventDefault();const p=cur(),fd=new FormData(e.target),o={};['title','date','plat','type','status','note'].forEach(k=>o[k]=String(fd.get(k)||'').trim());if(!o.title||!o.date)return;
-if(S.edit.id){Object.assign(p.cal.find(x=>x.id===S.edit.id),o)}else{p.cal.push({id:'c'+Date.now().toString(36),...o})}const [y,m]=o.date.split('-').map(Number);S.cy=y;S.cm=m-1;S.edit=null;save(p);renderApp();toast('Пост збережено')}});
+if(S.edit.img!==undefined)o.img=S.edit.img;if(S.edit.id){Object.assign(p.cal.find(x=>x.id===S.edit.id),o)}else{p.cal.push({id:'c'+Date.now().toString(36),...o})}const [y,m]=o.date.split('-').map(Number);S.cy=y;S.cm=m-1;S.edit=null;save(p);renderApp();toast('Пост збережено')}});
 function onEdit(e){const el=e.target,p=cur();if(!p||!el.closest('#main,#agdrawer')||el.closest('#postf'))return;
 if(el.dataset.f){p.f[el.dataset.f]=el.value}
 else if(el.dataset.t){const r=p.t[el.dataset.t][+el.dataset.r];r[el.dataset.k]=el.value;const pc=el.closest('tr').querySelector('[data-pc]');if(pc)pc.textContent=pctCell(r);const rv=el.closest('tr').querySelector('[data-rv]');if(rv)rv.textContent=revCell(r)}
@@ -977,7 +1058,7 @@ else if(el.dataset.c){p.c[el.dataset.c]=el.checked}else return;
 if(el.tagName==='TEXTAREA'&&el.closest('td')){el.style.height='auto';el.style.height=Math.max(64,el.scrollHeight+2)+'px'}
 save(p);const m=MODS.find(x=>x.id===S.mod);const b=$('#mbar');if(b&&m)b.style.width=units(p,m)+'%';refreshViz(p);renderSide()}
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.search!==undefined){const q=el.value.trim().toLowerCase();document.querySelectorAll(`table[data-tbl="${el.dataset.search}"] tbody tr`).forEach(tr=>{const txt=[...tr.querySelectorAll('textarea,input')].map(x=>x.value).join(' ').toLowerCase();tr.style.display=!q||txt.includes(q)?'':'none'});return}onEdit(e)});
-document.addEventListener('change',e=>{const el=e.target;if(el.id==='fromIdea'){const p=cur(),r=(p.t.ideas||[]).filter(q=>(q.hook||'').trim())[+el.value];if(r){const ty=TYPES.find(t=>(r.fmt||'').toLowerCase().startsWith(t[0].split(' ')[0].toLowerCase()));newScr(p,{title:r.broad||'',hook:r.hook||'',thoughts:r.thought||'',scene:r.bridge||'',insight:r.insight||'',cta:r.cta||'',type:ty?ty[0]:TYPES[0][0]});renderApp();$('#sce')?.scrollIntoView({block:'start'})}return}if(el.matches('select,input[type=date],input[type=checkbox]'))onEdit(e)});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='postimg'&&el.files&&el.files[0]){compressImg(el.files[0]).then(src=>{S.edit.img=src;$('#pimgv').innerHTML=imgPrev(src)}).catch(()=>toast('Не вдалося відкрити зображення'));return}if(el.id==='fromIdea'){const p=cur(),r=(p.t.ideas||[]).filter(q=>(q.hook||'').trim())[+el.value];if(r){const ty=TYPES.find(t=>(r.fmt||'').toLowerCase().startsWith(t[0].split(' ')[0].toLowerCase()));newScr(p,{title:r.broad||'',hook:r.hook||'',thoughts:r.thought||'',scene:r.bridge||'',insight:r.insight||'',cta:r.cta||'',type:ty?ty[0]:TYPES[0][0]});renderApp();$('#sce')?.scrollIntoView({block:'start'})}return}if(el.matches('select,input[type=date],input[type=checkbox]'))onEdit(e)});
 
 /* ---------- agent run (Claude version) ---------- */
 async function agRun(p){const ag=allAg().find(a=>a.id===S.ag);if(!S.sample||!ag)return;S.agctl=new AbortController();S.agst={busy:true,result:''};$('#agrun').innerHTML=agRunHTML(p,ag,true);
@@ -993,7 +1074,9 @@ catch(e){S.agst={result:(e&&e.text)||''};if(e&&e.code!=='cancelled')toast('Аг�
 function route(){const app=location.hash==='#app';$('#home').style.display=app?'none':'';$('#app').style.display=app?'block':'none';document.body.classList.toggle('inapp',app);document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(app?'app':'home')));if(app)renderApp()}
 const QS=new URLSearchParams(location.search);
 if(QS.has('anketa')){anketaView(QS.get('for')||'')}
-else{if(QS.has('import')){try{const d=JSON.parse(b64d(QS.get('import')));if(d&&d.f){S.imp=d}}catch(e){}history.replaceState(null,'',baseURL()+'#app')}
+else if(QS.has('approve')){try{approveView(JSON.parse(b64d(QS.get('approve'))))}catch(e){toast('Посилання пошкоджене')}}
+else{if(QS.has('approved')){try{const d=JSON.parse(b64d(QS.get('approved'))),p=S.projects.find(x=>x.id===d.pid);if(p){let n=0;(d.r||[]).forEach(r=>{const x=(p.cal||[]).find(q=>q.id===r.i);if(x){x.appr=r.s==='ok'?'ok':'fix';x.apc=String(r.c||'').slice(0,500);n++}});S.cur=p.id;S.mod='content';save(p);setTimeout(()=>toast(`Відповіді клієнта додано: ${n} постів`),400)}else{setTimeout(()=>toast('Проєкт не знайдено. Відкрий посилання на пристрої, де ти ведеш цей проєкт'),400)}}catch(e){}history.replaceState(null,'',baseURL()+'#app')}
+if(QS.has('import')){try{const d=JSON.parse(b64d(QS.get('import')));if(d&&d.f){S.imp=d}}catch(e){}history.replaceState(null,'',baseURL()+'#app')}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route()}
 
 /* ---------- account storage (only inside Claude) ---------- */
