@@ -290,7 +290,7 @@ function showCommunity(){ov(true,`<span class="k">Вітальня</span><h2>Б�
 function showNotices(){ov(true,`<span class="k">Дошка оголошень</span><h2>Новини <em>замку</em></h2><ul class="ls"><li><button><i>✦</i><span><b>Демо-навчання стартує в січні</b><small>Живі дзвінки з Аленою</small></span></button></li><li><button><i>✦</i><span><b>Знайди всі 7 артефактів</b><small>Хто збере першим, отримає подарунок</small></span></button></li><li><button onclick="location.href='../app/#club'"><i>✦</i><span><b>Питання до колег</b><small>У спільноті застосунку</small></span></button></li></ul>`)}
 function toast(a,b){const t=$('#toast');t.innerHTML=(b?`<small>${b}</small>`:'')+a;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
 function hudArts(){$('#artn').textContent=ST.arts.length+'/'+ARTS.length}
-$('#arts').onclick=showArts;$('#map').onclick=()=>ov(true,`<span class="k">Карта замку</span><h2>Куди <em>йдемо?</em></h2><ul class="ls">${[['hall','Велика зала','Головний хол'],['dorm','Твоя кімната','Підручники і скриня'],['lib','Бібліотека','Матеріали'],['common','Вітальня','Спільнота'],...MODS.map((m,i)=>['m'+i,'Клас '+m[0]+' · '+m[1],m[2]])].map(([k,a,b])=>`<li><button data-go="${k}"><i>${k===P.room?'●':'✦'}</i><span><b>${a}</b><small>${b}</small></span></button></li>`).join('')}</ul>`);
+$('#arts').onclick=showArts;$('#map').onclick=()=>ov(true,`<span class="k">Карта замку</span><h2>Куди <em>йдемо?</em></h2><ul class="ls">${[['hall','Велика зала','Головний хол'],['dorm','Твоя кімната','Підручники і скриня'],['lib','Бібліотека','Матеріали'],['common','Вітальня','Спільнота'],['forest','Зачарований ліс','Подарунки і світлячки'],...MODS.map((m,i)=>['m'+i,'Клас '+m[0]+' · '+m[1],m[2]])].map(([k,a,b])=>`<li><button data-go="${k}"><i>${k===P.room?'●':'✦'}</i><span><b>${a}</b><small>${b}</small></span></button></li>`).join('')}</ul>`);
 $('#ov').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&g.dataset.go!==P.room)go(g.dataset.go,{from:P.room})});
 $('#back').onclick=()=>{location.href='../app/'};
 const sb2=$('#snd');const paintS=()=>sb2.textContent=sndOn()?'🔊':'🔈';paintS();sb2.onclick=()=>{try{localStorage.setItem('mg_sound',sndOn()?'off':'on')}catch(e){}paintS();if(MG)MG.gain.value=sndOn()?.8:0;ac();ambient()};
@@ -319,11 +319,60 @@ async function boot(){const bar=$('#lbar'),msg=$('#lmsg');bar.style.width='15%';
  try{await Promise.all(['400 40px "Playfair Display"','italic 400 30px "Playfair Display"','300 30px "IBM Plex Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
  bar.style.width='35%';mats();scene.add(new THREE.AmbientLight(0x6a3a40,1.5));scene.add(new THREE.HemisphereLight(0x8090d0,0x3a1418,.8));
  hall();bar.style.width='55%';msg.textContent='Запалюю свічки';await new Promise(r=>setTimeout(r,30));
- for(let i=0;i<6;i++)classroom(i);dorm();library();common();bar.style.width='85%';msg.textContent='Розкладаю підручники';
- ROOMS.hall.g.visible=true;P.x=0;P.z=2;P.yaw=0;P.pitch=.25;hudArts();
+ for(let i=0;i<6;i++)classroom(i);dorm();library();common();forest();bar.style.width='85%';msg.textContent='Розкладаю підручники';
+ ROOMS.hall.g.visible=true;P.x=0;P.z=2;P.yaw=0;P.pitch=.25;hudArts();if(location.hash==='#forest')setTimeout(()=>go('forest'),300);
  R.compile(scene,cam);frame();bar.style.width='100%';msg.textContent='Замок готовий';$('#load').classList.add('ready');
  if(!MOBILE)$('#hint').innerHTML='Тягни мишкою, щоб роззирнутися.<br>W A S D — іти, Shift — швидше.<br>Натисни на предмет або E, щоб відкрити';
  setTimeout(()=>$('#hint').style.opacity=0,14000);data()}
 $('#go').onclick=()=>{ac();ambient();S.door();$('#load').classList.add('off');introT=4.5;if(window.Magic){const r=$('#go').getBoundingClientRect();Magic.burst(r.left+r.width/2,r.top+r.height/2,40,true)}};
+/* ---------- Зачарований ліс ---------- */
+const GIFTS=[['g1','Карта афірмацій','Мої ідеї варті того, щоб їх побачили. Сьогодні я знімаю одне відео без страху'],['g2','Сувій хуків','Почни відео з дивного питання: «А ви б віддали…?» Цікавість тримає людей перші 3 секунди'],['g3','Компас клієнтів','Напиши сьогодні 3 брендам, яким щиро подобається твоя робота. Один лист = один крок до клієнта']];
+ST.gifts=ST.gifts||[];
+function forest(){const x=220,g=new THREE.Group();g.position.set(x,0,0);scene.add(g);
+ const gm=new THREE.MeshStandardMaterial({color:0x0f2416,roughness:1});const ground=new THREE.Mesh(new THREE.CircleGeometry(40,64),gm);ground.rotation.x=-Math.PI/2;g.add(ground);
+ // стежка з каменів
+ for(let z=14;z>-16;z-=1.3){const s=new THREE.Mesh(new THREE.CylinderGeometry(rnd(.35,.5),rnd(.4,.55),.08,9),new THREE.MeshStandardMaterial({color:0x5a5048,roughness:.9}));s.position.set(Math.sin(z*.35)*1.6+rnd(-.2,.2),.04,z);g.add(s)}
+ // дерева
+ const N=MOBILE?90:160,trunkG=new THREE.CylinderGeometry(.12,.22,2,7),coneG=new THREE.ConeGeometry(1.3,2.6,8);const TI=new THREE.InstancedMesh(trunkG,new THREE.MeshStandardMaterial({color:0x2a1a10,roughness:1}),N),CI=new THREE.InstancedMesh(coneG,new THREE.MeshStandardMaterial({color:0x123a22,roughness:.95}),N*3);
+ const mm=new THREE.Matrix4();let ci=0;for(let i=0;i<N;i++){let px,pz;do{px=rnd(-30,30);pz=rnd(-30,30)}while(Math.abs(px-Math.sin(pz*.35)*1.6)<4.2&&pz<16&&pz>-18||Math.hypot(px,pz)<3.5);const sc=rnd(.8,1.7);mm.compose(new THREE.Vector3(px,sc,pz),new THREE.Quaternion(),new THREE.Vector3(sc,sc,sc));TI.setMatrixAt(i,mm);for(let k=0;k<3;k++){const s2=sc*(1.15-k*.25);mm.compose(new THREE.Vector3(px,sc*(2+k*1.1),pz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rnd(0,6)),new THREE.Vector3(s2,s2,s2));CI.setMatrixAt(ci++,mm)}}
+ g.add(TI);g.add(CI);
+ // гриби, що світяться
+ for(let i=0;i<26;i++){const px=rnd(-12,12),pz=rnd(-14,12);if(Math.abs(px-Math.sin(pz*.35)*1.6)<1.4)continue;const m=new THREE.Group();m.position.set(px,0,pz);const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,.25,6),new THREE.MeshStandardMaterial({color:0xf3e2c0}));st.position.y=.12;m.add(st);const cap=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:i%3?0xff6a8a:0x8ad8ff,emissive:i%3?0xb3173f:0x2a8cff,emissiveIntensity:1.8}));cap.position.y=.24;m.add(cap);g.add(m)}
+ // місяць і світло
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(3,32,24),new THREE.MeshBasicMaterial({color:0xfff2d0,fog:false}));moon.position.set(-14,22,-40);g.add(moon);
+ const dl=new THREE.DirectionalLight(0x9ab0ff,1.1);dl.position.set(-14,22,-40);g.add(dl);g.add(new THREE.HemisphereLight(0x405a90,0x0a1a10,.9));
+ const pl=new THREE.PointLight(0xffd890,3,14,1.6);pl.position.set(0,3,-6);g.add(pl);
+ // світлячки
+ const FN=MOBILE?120:240,fg=new THREE.BufferGeometry(),fp=new Float32Array(FN*3),ph=[];for(let i=0;i<FN;i++){fp[i*3]=rnd(-16,16);fp[i*3+1]=rnd(.4,4);fp[i*3+2]=rnd(-18,14);ph.push(rnd(0,6))}fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+ const ff=new THREE.Points(fg,new THREE.PointsMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,250,210,1)');g.addColorStop(.3,'rgba(255,220,120,.8)');g.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})(),color:0xffe27a,size:.15,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));g.add(ff);FOREST.ff={pts:ff,base:fp.slice(),ph};
+ // скрині з подарунками
+ [[-3.5,.0,-3],[3.6,0,-9],[-2.8,0,-14]].forEach(([cx,cy,cz],i)=>{const id=GIFTS[i][0];const c=new THREE.Group();c.position.set(cx,0,cz);g.add(c);const open=ST.gifts.includes(id);
+  B(.9,.55,.6,M.wood,0,.28,0,c);B(.94,.08,.64,M.gold,0,.56,0,c);const lid=new THREE.Group();lid.position.set(0,.6,-.3);c.add(lid);B(.94,.22,.64,M.wood,0,.11,.3,lid);if(open)lid.rotation.x=-1.1;
+  const gl=new THREE.PointLight(0xffc870,open?0:2.4,3.5,2);gl.position.set(0,.9,0);c.add(gl);const sp=new THREE.Mesh(new THREE.OctahedronGeometry(.12),new THREE.MeshBasicMaterial({color:0xffe6a0}));sp.position.y=1.1;sp.visible=!open;c.add(sp);FOREST.spark.push(sp);
+  INTER.push({g:c,name:GIFTS[i][1],label:open?'Подарунок уже відкрито':'Відкрити скриню',r:2.6,room:'forest',act:()=>{if(!ST.gifts.includes(id)){ST.gifts.push(id);save();lid.rotation.x=-1.1;gl.intensity=0;sp.visible=false;S.pick();const v=c.getWorldPosition(new THREE.Vector3()).project(cam);window.Magic&&Magic.burst((v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,46,true)}ov(true,`<span class="k">Подарунок із лісу · ${ST.gifts.length} з ${GIFTS.length}</span><h2>${GIFTS[i][1]}</h2><p class="lead">${GIFTS[i][2]}</p>`)}})});
+ // портал назад
+ const door=doorMesh(g,0,15.5,Math.PI,'Замок','повернутися');INTER.push({g:door,name:'',label:'Повернутися в замок',r:3,room:'forest',act:()=>go('hall',{from:'forest'})});
+ ROOMS.forest={g,bounds:[x-16,x+16,-18,15],spawn:[x,1.65,13,0],name:'Зачарований ліс',kick:'Прогулянка',sub:'Знайди три скрині з\u00a0подарунками'};g.visible=false}
+const FOREST={spark:[],ff:null};
+/* двері з Великої зали в ліс */
+{const hg=ROOMS.hall?ROOMS.hall.g:null;}
+const _hallB=hall;hall=function(){const g=_hallB();const d=doorMesh(g,-5.6,3.9,Math.PI,'Ліс','прогулянка');INTER.push({g:d,name:'Зачарований ліс',label:'Вийти в ліс',r:3,hall:1,door:{to:'forest',x:-5.6,z:2.6},act:()=>go('forest')});return g};
+/* туман у лісі */
+const _goB=go;go=function(to,opt){if(to!=='hall'){P.locked=false;introT=0}_goB(to,opt);setTimeout(()=>{scene.fog=to==='forest'?new THREE.FogExp2(0x0a1a14,.045):new THREE.FogExp2(0x14050a,.02)},540)};
+/* ходьба дотиком */
+let TGT=null;window.__tgt=()=>TGT;const MK=new THREE.Mesh(new THREE.RingGeometry(.22,.32,36),new THREE.MeshBasicMaterial({color:0xffd890,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));MK.rotation.x=-Math.PI/2;MK.visible=false;scene.add(MK);
+const GP=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+tapAt=function(x,y){RC.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,-(y/innerHeight)*2+1),cam);const cand=INTER.filter(t=>t.g.visible!==false&&inRoom(t));const objs=cand.map(t=>t.g);const hits=RC.intersectObjects(objs,true);
+ if(hits.length){let o=hits[0].object;while(o&&!objs.includes(o))o=o.parent;const t=cand.find(c=>c.g===o);if(t){const wp=t.g.getWorldPosition(new THREE.Vector3());if(Math.hypot(wp.x-P.x,wp.z-P.z)<=t.r+.5){S.tap();t.act();return}TGT={x:wp.x,z:wp.z,stop:Math.max(1.2,t.r-.6),it:t};S.tap();return}}
+ const pt=new THREE.Vector3();if(!RC.ray.intersectPlane(GP,pt))return;const b=ROOMS[P.room].bounds;TGT={x:Math.max(b[0],Math.min(b[1],pt.x)),z:Math.max(b[2],Math.min(b[3],pt.z)),stop:.2};MK.position.set(TGT.x,.03,TGT.z);MK.visible=true;MK.scale.setScalar(1);S.tap()};
+let lastT=performance.now();
+const _frameB=frame;frame=function(){const now=performance.now(),dt=Math.min((now-lastT)/1000,.05),t=now/1000;lastT=now;
+ const manual=keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight||Math.abs(joy.x)+Math.abs(joy.y)>.05;
+ if(TGT&&(manual||busy)){TGT=null;MK.visible=false}
+ if(TGT&&!P.locked){const dx=TGT.x-P.x,dz=TGT.z-P.z,d=Math.hypot(dx,dz);if(d<=TGT.stop){const it=TGT.it;TGT=null;MK.visible=false;if(it){S.tap();it.act()}}else{const want=Math.atan2(-dx,-dz);let da=want-P.yaw;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;P.yaw+=da*Math.min(1,dt*6);const sp=3.4*Math.min(1,d);P.x+=dx/d*sp*dt;P.z+=dz/d*sp*dt;P.bob+=dt*sp*2.4;P.stepT+=dt*sp;if(P.stepT>1.55){P.stepT=0;S.step()}}}
+ if(MK.visible){MK.scale.setScalar(1+Math.sin(t*6)*.12);MK.material.opacity=.6+Math.sin(t*6)*.3}
+ if(FOREST.ff&&P.room==='forest'){const a=FOREST.ff.pts.geometry.attributes.position,B0=FOREST.ff.base,ph=FOREST.ff.ph;for(let i=0;i<ph.length;i++){a.array[i*3]=B0[i*3]+Math.sin(t*.6+ph[i])*.8;a.array[i*3+1]=B0[i*3+1]+Math.sin(t*1.3+ph[i]*2)*.4;a.array[i*3+2]=B0[i*3+2]+Math.cos(t*.5+ph[i])*.8}a.needsUpdate=true;FOREST.ff.pts.material.opacity=.7+Math.sin(t*3)*.25;FOREST.spark.forEach((s,i)=>{s.rotation.y=t*2+i;s.position.y=1.1+Math.sin(t*2+i)*.12})}
+ return _frameB()};
+
 boot();
 window.__castle={P,go,ROOMS,INTER,near};
