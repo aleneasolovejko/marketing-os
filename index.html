@@ -169,10 +169,56 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .btn::after{left:0!important;transform:translateX(-120%) skewX(-20deg);animation:shine2 7s ease-in-out infinite!important}
 @keyframes shine2{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
 .btn:active{transform:scale(.96)}
+
+/* ====== v3: шрифт, день і ніч, магія ====== */
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/onest-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format("woff2")}
+:root{--sans:"Onest",system-ui,sans-serif}
+body{font-family:"Onest",system-ui,sans-serif;font-weight:400;font-size:16.5px}
+.lead,p,li,small,.btn,.chip.dk{font-family:"Onest",system-ui,sans-serif}
+.bx h3,.st b,.prb b,.lv b,.plan h3,.feat b,.house b,.teach b,.wid b{font-family:"Onest",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.015em}
+.bx h3 em,.prb em,.st span{font-family:"Playfair Display",Georgia,serif}
+.chip{font:500 13px "Onest",sans-serif!important;letter-spacing:.02em}
+.btn{font-weight:600}
+.mgslot{display:flex;gap:8px;align-items:center;margin-left:8px}
+@media(max-width:900px){.mgslot{margin-left:auto}.nav .btn{margin-left:0}}
+.hero h1 em{animation:gf 7s ease-in-out infinite}
+/* дорожчий бордо */
+body::before{background:radial-gradient(90% 60% at 15% -10%,rgba(150,20,55,.35),transparent 60%),radial-gradient(70% 50% at 100% 35%,rgba(110,14,40,.28),transparent 65%),#0c0306!important}
+.bx,.st,.prc,.lv div,.plan,.faq details{background:linear-gradient(165deg,#330918 0%,#1e0610 58%,#160409 100%)!important;box-shadow:inset 0 0 0 1px rgba(233,200,138,.13),inset 0 1px 0 rgba(255,228,200,.07),0 22px 44px -26px rgba(0,0,0,.95)!important}
+.st:last-child,.plan.pro{background:linear-gradient(150deg,#8c1430 0%,#4d0a1d 55%,#2a0510 100%)!important}
+.btn.gd,.btn.dk{background:linear-gradient(135deg,#fff7ec 0%,#f3dfbf 55%,#e4c07c 100%)!important;color:#2a0812!important}
+/* ДЕНЬ: перлинний */
+html.mg-day{--ink:#2a0b12;--muted:#6f5d61;--wine:#8c1430;--gl:rgba(255,255,255,.75);--glb:rgba(140,20,48,.12)}
+html.mg-day body{background:#fbf6f0!important;color:#2a0b12}
+html.mg-day body::before{background:radial-gradient(70% 50% at 10% 0%,rgba(255,214,232,.6),transparent 60%),radial-gradient(60% 45% at 100% 25%,rgba(214,228,255,.55),transparent 60%),radial-gradient(70% 50% at 50% 100%,rgba(255,236,206,.65),transparent 65%),#fbf6f0!important}
+html.mg-day .bx:not(.dk),html.mg-day .st:not(:last-child),html.mg-day .prc,html.mg-day .lv div,html.mg-day .plan:not(.pro),html.mg-day .faq details{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,250,246,.8))!important;box-shadow:inset 0 0 0 1px rgba(140,20,48,.08),inset 0 1px 0 #fff,0 18px 40px -26px rgba(90,10,30,.35)!important;color:#2a0b12}
+html.mg-day .bx:not(.dk) p,html.mg-day .st:not(:last-child) p,html.mg-day .lv p,html.mg-day .prb small,html.mg-day .lead,html.mg-day .plan:not(.pro) li{color:#5e4a4e!important}
+html.mg-day .h2,html.mg-day .sh .h2{color:#2a0b12}html.mg-day .h2 em,html.mg-day .bx:not(.dk) h3 em,html.mg-day .prb em{color:#8c1430!important}
+html.mg-day .chip{color:#8c1430;background:rgba(255,255,255,.8)}
+html.mg-day .marq span{color:#8c1430;background:rgba(255,255,255,.8)}
+html.mg-day .bx.tall .txt{background:rgba(255,255,255,.9)}
+html.mg-day .btn.lt{color:#2a0b12}
+html.mg-day .dark .lead,html.mg-day .fin p{color:#ecd9cf!important}
+html.mg-day footer{color:#6f5d61}
+html.mg-day .faq summary{color:#2a0b12}
+
+@media(max-width:480px){.logo{font-size:0!important;gap:0}.logo img{width:34px;height:34px}}
+.dark,.fin{background:#0b0205 url(img/art/night-rise.jpg) center top/cover!important}
+@media(max-width:900px){.bx .orb{width:62px!important;right:14px!important;top:14px!important}.bx:has(.orb){padding-top:86px}.fin .orb{display:none}.prim .orb{width:26%!important;right:6%!important;top:auto!important;bottom:8%}}
+.lv img{width:84px!important}
+
+.horb.o2{display:none!important}
+.bx .orb{width:84px}
+.fin .orb{left:3%!important;top:10%!important;width:96px!important}.fin .orb.b{left:auto!important;right:4%!important;top:auto!important;bottom:8%!important;width:60px!important}
 </style>
 </head>
 <body>
-<header class="nav"><a class="logo" href="./"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a><nav><a href="#features">Можливості</a><a href="#academy">Академія</a><a href="#community">Спільнота</a><a href="experts/">Експерти</a><a href="#plans">Плани</a></nav><a class="btn gd" href="app/">Увійти</a></header>
+<header class="nav"><a class="logo" href="./"><img src="img/seal.svg" alt="">Marketing <em>AS</em></a><nav><a href="#features">Можливості</a><a href="#academy">Академія</a><a href="#community">Спільнота</a><a href="experts/">Експерти</a><a href="#plans">Плани</a></nav><span class="mgslot"></span><a class="btn gd" href="app/">Увійти</a></header>
 
 <section class="hero"><img class="horb o1" src="img/art/orb-gold.png" alt=""><img class="horb o2" src="img/art/orb-pearl.png" alt="">
 <div class="w"><div><span class="chip dk">Для SMM і маркетологів</span><h1>Працюй, вчись <em>і заробляй</em> на блозі</h1><p>Робочий кабінет, Академія з Блогвартсом і спільнота колег в одному застосунку. Твій маркетинг нарешті в одному місці</p><div class="row"><a class="btn gd" href="app/">Почати безкоштовно</a><a class="btn gs" href="#academy">Академія</a></div></div>
@@ -228,5 +274,9 @@ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(f)}},{pa
 <script>/* не лишати коротке слово в кінці рядка */(function(){var re=/(^|[\s\u00a0(«])(і|й|в|у|з|а|та|на|до|не|що|за|про|від|по|як|це|чи|ти|я|о)\s+/gi;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode&&/SCRIPT|STYLE/.test(n.parentNode.nodeName)?2:1}});var n;while(n=w.nextNode()){var t=n.nodeValue;if(/\s/.test(t)){var u=t;for(var k=0;k<3;k++)u=u.replace(re,function(m,a,b){return a+b+'\u00a0'});if(u!==t)n.nodeValue=u}}})();</script>
 <script>/* Деканат: живий чат */setTimeout(function(){window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();var s1=document.createElement("script");s1.async=true;s1.src='https://embed.tawk.to/6b15cffbe2258aa1a445a5cf/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');document.head.appendChild(s1)},2500);
 document.addEventListener('click',function(e){var a=e.target.closest('[data-dean]');if(!a)return;e.preventDefault();if(window.Tawk_API&&Tawk_API.maximize)Tawk_API.maximize()});</script>
+<script src="magic.js"></script>
+<script>(function(){if(!window.Magic)return;var sl=document.querySelector('.mgslot');if(sl){sl.appendChild(Magic.soundButton());sl.appendChild(Magic.themeButton())}
+Magic.tilt('.bx,.prc,.plan,.st,.lv div,.house,.phone');Magic.ambient({first:9000,gap:[40000,75000]});Magic.portals();
+var h=document.querySelector('.hero');if(h)Magic.train(h,{bottom:18,dur:26});var f=document.querySelector('.fin');if(f)Magic.train(f,{bottom:10,dur:30,cars:2});})();</script>
 </body>
 </html>
