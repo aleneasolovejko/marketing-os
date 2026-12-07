@@ -125,7 +125,7 @@ function trail(x,y){if(RM)return;ensure();P.push({x:x+(Math.random()-.5)*6,y:y+(
 
 /* ---------- дотики і паличка ---------- */
 var lastT=0;
-D.addEventListener('pointerdown',function(e){if(e.button>0)return;var el=e.target.closest&&e.target.closest('a,button,[role=button],label,summary,.mg-tap,input[type=checkbox],select');burst(e.clientX,e.clientY,el?16:9,false);var n=performance.now();if(el&&n-lastTap>60&&!el.closest('.mg-tbtn,.mg-sbtn')){lastTap=n;sound(el.matches('a[href]')?'soft':'tap')}},{passive:true});
+D.addEventListener('pointerdown',function(e){if(e.button>0)return;if(e.target.closest&&e.target.closest('[data-notap]'))return;var el=e.target.closest&&e.target.closest('a,button,[role=button],label,summary,.mg-tap,input[type=checkbox],select');burst(e.clientX,e.clientY,el?16:9,false);var n=performance.now();if(el&&n-lastTap>60&&!el.closest('.mg-tbtn,.mg-sbtn')){lastTap=n;sound(el.matches('a[href]')?'soft':'tap')}},{passive:true});
 if(FINE)D.addEventListener('pointermove',function(e){var n=performance.now();if(n-lastT<28)return;lastT=n;trail(e.clientX,e.clientY)},{passive:true});
 
 /* ---------- сова з листом і снич ---------- */
