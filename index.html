@@ -133,6 +133,33 @@ footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:14p
 /* поява */
 .rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1),filter 1s ease}.rv.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}*{animation:none!important}}
+
+/* ====== НІЧ І МАГІЯ ====== */
+:root{--ink:#f6ece4;--muted:#b9a4a6;--wine:#f0a7b4;--gl:rgba(255,240,235,.06);--glb:rgba(255,225,215,.13)}
+body{background:#0b0205 url(img/art/night-bg.jpg) center top/cover fixed;color:var(--ink)}
+.hero{background:#0b0205 url(img/art/night-eclipse.jpg) center 30%/cover}
+.hero::after{display:none}
+@media(max-width:900px){.hero{background-image:url(img/art/night-eclipse-m.jpg)}}
+.h2 em,.bx h3 em,.prb em,.wid b em{color:#f0a7b4}
+.chip{color:#e8c98a}
+.btn.lt{color:#f6ece4}
+.btn.dk{background:linear-gradient(135deg,#fff6ef,#f1d9c8);color:#2a0b12;box-shadow:0 14px 34px -14px rgba(240,167,180,.6)}
+.wid{background:rgba(20,5,9,.62);color:#f6ece4;box-shadow:inset 0 0 0 1px rgba(255,225,215,.16),0 24px 40px -20px rgba(0,0,0,.8)}
+.bx,.st,.prc,.lv div,.plan,.faq details{background:linear-gradient(160deg,rgba(255,240,235,.075),rgba(255,240,235,.025));box-shadow:inset 0 0 0 1px rgba(255,225,215,.12),0 30px 60px -40px rgba(0,0,0,.9)}
+.bx.tall .txt{background:rgba(20,5,9,.7)}
+.bx .ic{background:linear-gradient(135deg,rgba(240,167,180,.35),rgba(122,26,46,.7));color:#fff3df}
+.st:last-child,.plan.pro{background:linear-gradient(150deg,rgba(160,40,70,.6),rgba(40,8,16,.85));box-shadow:inset 0 0 0 1px rgba(232,201,138,.35),0 40px 80px -40px rgba(0,0,0,.9)}
+.acad{background:#14040a url(img/art/night-rise.jpg) center/cover;box-shadow:inset 0 0 0 1px rgba(232,201,138,.25),0 50px 90px -50px rgba(0,0,0,.9)}
+.house{position:relative;text-align:center;background:linear-gradient(160deg,#3d0a14,#14040a);box-shadow:inset 0 0 0 1px rgba(232,201,138,.45);padding:28px 10px 16px}
+.house::before{content:"";position:absolute;inset:5px;border-radius:17px;border:1px solid rgba(232,201,138,.25);pointer-events:none}
+.house::after{content:"✦";position:absolute;top:9px;left:50%;transform:translateX(-50%);color:#e8c98a;font-size:12px}
+.houses .house:nth-child(1){background:linear-gradient(160deg,#4a3410,#1a1005)}.houses .house:nth-child(2){background:linear-gradient(160deg,#16213a,#0a0e1a)}.houses .house:nth-child(4){background:linear-gradient(160deg,#10301f,#06140c)}
+.dark,.fin{background:#0b0205 url(img/art/night-eclipse.jpg) center/cover;box-shadow:inset 0 0 0 1px rgba(255,225,215,.1)}
+.marq span{color:#f0c9cf}
+.faq summary::after{color:#f0a7b4}
+footer a{color:#f0a7b4}
+.plan li::before{background:linear-gradient(135deg,#f6e7bf,#e8a0b0)}
+@media(max-width:900px){.fin .orb{width:64px;left:6%;top:6%}.fin .orb.b{width:50px;right:6%;bottom:5%;left:auto;top:auto}.fin{padding:120px 22px 100px}}
 </style>
 </head>
 <body>
