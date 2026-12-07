@@ -224,6 +224,12 @@ small{font-weight:400}
 .btn,.chip,.nav nav a,.marq span,.plan .pr small,.prim i{font-family:"Onest",system-ui,sans-serif!important;font-weight:500!important}
 .marq span{font-style:normal!important}
 .nav{background:rgba(20,4,10,.86)!important}
+
+html{text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.h2{text-wrap:balance;font-synthesis:none;font-weight:400}
+p,li,.lead{text-wrap:pretty}
+.lead{line-height:1.65}
+.chip{letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -287,5 +293,6 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-dean
 <script>(function(){if(!window.Magic)return;var sl=document.querySelector('.mgslot');if(sl){sl.appendChild(Magic.soundButton());sl.appendChild(Magic.themeButton())}
 Magic.tilt('.bx,.prc,.plan,.st,.lv div,.house,.phone');Magic.ambient({first:9000,gap:[40000,75000]});Magic.portals();
 var h=document.querySelector('.hero');if(h)Magic.train(h,{bottom:18,dur:26});var f=document.querySelector('.fin');if(f)Magic.train(f,{bottom:10,dur:30,cars:2});})();</script>
+<script>/*NBX*/(function(){var RX=/(^|[\s(«„])([А-ЯҐЄІЇа-яґєіїA-Za-z0-9]{1,2}|та|що|як|до|на|за|по|від|без|для|при)\s+/g;function fix(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /SCRIPT|STYLE|TEXTAREA|INPUT/.test(n.parentNode&&n.parentNode.nodeName)?2:1}}),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(RX,function(m,a,b){return a+b+'\u00a0'});if(u!==t)n.nodeValue=u}}fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)fix(x)})})}).observe(document.body,{childList:true,subtree:true})})();</script>
 </body>
 </html>

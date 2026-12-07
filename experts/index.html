@@ -104,6 +104,12 @@ body{font-family:"IBM Plex Sans",system-ui,sans-serif!important;font-weight:300}
 .ex b,.w .bd b{font-family:"Playfair Display",Georgia,serif!important;font-weight:400!important;font-size:18px!important}
 .btn,.chip,.search input,.search button,input,textarea,select,button{font-family:"Onest",system-ui,sans-serif!important;font-weight:500}
 input,textarea{font-weight:400!important}
+
+html{text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.h2{text-wrap:balance;font-synthesis:none;font-weight:400}
+p,li,.lead{text-wrap:pretty}
+.lead{line-height:1.65}
+.chip{letter-spacing:.04em}
 </style></head>
 <body>
 <header class="top"><div class="in"><a class="logo" href="../"><img src="../img/seal.svg" alt="">Marketing <em>AS</em></a><span class="sp"></span><span class="mgslot"></span><a class="btn ghost hide" style="color:#f6e7bf;box-shadow:inset 0 0 0 1px rgba(232,210,162,.4)" href="../">Про платформу</a><a class="btn gold" href="../app/">Я експерт</a></div></header>
@@ -143,4 +149,5 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='reqf')return;e.pr
 </script>
 <script src="../magic.js"></script>
 <script>(function(){if(!window.Magic)return;var sl=document.querySelector('.mgslot');if(sl){sl.appendChild(Magic.soundButton());sl.appendChild(Magic.themeButton())}Magic.tilt('.w,.ex');Magic.ambient({first:12000,gap:[50000,90000]});Magic.portals();var h=document.querySelector('.hero');if(h)Magic.train(h,{bottom:6,dur:28});var q=document.querySelector('.search input');if(q)Magic.type(q,['SMM для кав’ярні','Таргет для салону краси','Стратегія для експерта','Зйомка рілс у Києві'])})();</script>
+<script>/*NBX*/(function(){var RX=/(^|[\s(«„])([А-ЯҐЄІЇа-яґєіїA-Za-z0-9]{1,2}|та|що|як|до|на|за|по|від|без|для|при)\s+/g;function fix(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /SCRIPT|STYLE|TEXTAREA|INPUT/.test(n.parentNode&&n.parentNode.nodeName)?2:1}}),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(RX,function(m,a,b){return a+b+'\u00a0'});if(u!==t)n.nodeValue=u}}fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)fix(x)})})}).observe(document.body,{childList:true,subtree:true})})();</script>
 </body></html>
