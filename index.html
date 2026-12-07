@@ -268,6 +268,10 @@ p,li,.lead{text-wrap:pretty}
 <section id="for"><div class="w"><div class="sh rv"><span class="chip">Для кого</span><h2 class="h2">На будь-якому <em>рівні</em></h2></div>
 <div class="lv"><div class="rv"><img src="img/art/orb-pearl.png" alt=""><b>Новачок</b><p>Покроковий шлях, методологія поруч і підтримка, коли щось незрозуміло</p></div><div class="rv"><img src="img/art/orb-rose.png" alt=""><b>Середній рівень</b><p>Порядок замість хаосу: клієнти, плани і задачі в одній системі</p></div><div class="rv"><img src="img/art/orb-gold.png" alt=""><b>Профі</b><p>Команда, звіти, презентації і портфоліо, яке приводить клієнтів</p></div></div></div></section>
 
+<section id="draw"><div class="w"><div class="sh rv"><span class="chip">Твоя карта</span><h2 class="h2">Витягни <em>свою карту</em></h2><p class="lead">Скажи, хто ти зараз, і карти підкажуть, з якого плану тобі почати</p></div>
+<div class="drq rv"><button type="button" data-dq="0">Тільки починаю</button><button type="button" data-dq="0">Веду 1–2 клієнтів</button><button type="button" data-dq="1">Багато клієнтів і хаос</button><button type="button" data-dq="1">Хочу стратегію і AI</button><button type="button" data-dq="2">У мене команда чи агенція</button></div>
+<div class="drdeck" aria-live="polite"><button type="button" class="drc" data-dc="0" aria-label="Карта 1"><span class="drin"><span class="drb"><i>☾</i></span><span class="drf"></span></span></button><button type="button" class="drc" data-dc="1" aria-label="Карта 2"><span class="drin"><span class="drb"><i>✦</i></span><span class="drf"></span></span></button><button type="button" class="drc" data-dc="2" aria-label="Карта 3"><span class="drin"><span class="drb"><i>☀</i></span><span class="drf"></span></span></button></div>
+<p class="drhint">Спершу обери відповідь вище, потім торкнись будь-якої карти</p></div></section>
 <section id="plans"><div class="w"><div class="sh rv"><span class="chip">Плани</span><h2 class="h2">Зараз пілот, <em>усе відкрито</em></h2><p class="lead">Коли запуститься оплата, твої дані залишаться на місці</p></div>
 <div class="plans"><div class="plan rv"><h3>Starter</h3><span class="pr">$9<small> / міс</small></span><ul><li>Кабінет і контент-план</li><li>Задачі, ідеї, тексти, шаблони</li><li>Спільнота і портфоліо</li></ul><a class="btn lt" href="app/">Спробувати</a></div>
 <div class="plan pro rv"><h3>Professional</h3><span class="pr">$19<small> / міс</small></span><ul><li>Усе зі Starter</li><li>AI-професори і стратегія</li><li>Деканат того ж дня</li></ul><a class="btn gd" href="app/">Спробувати</a></div>
@@ -294,5 +298,38 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-dean
 Magic.tilt('.bx,.prc,.plan,.st,.lv div,.house,.phone');Magic.ambient({first:9000,gap:[40000,75000]});Magic.portals();
 var h=document.querySelector('.hero');if(h)Magic.train(h,{bottom:18,dur:26});var f=document.querySelector('.fin');if(f)Magic.train(f,{bottom:10,dur:30,cars:2});})();</script>
 <script>/*NBX*/(function(){var RX=/(^|[\s(«„])([А-ЯҐЄІЇа-яґєіїA-Za-z0-9]{1,2}|та|що|як|до|на|за|по|від|без|для|при)\s+/g;function fix(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /SCRIPT|STYLE|TEXTAREA|INPUT/.test(n.parentNode&&n.parentNode.nodeName)?2:1}}),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(RX,function(m,a,b){return a+b+'\u00a0'});if(u!==t)n.nodeValue=u}}fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)fix(x)})})}).observe(document.body,{childList:true,subtree:true})})();</script>
-</body>
+<style id="draw-css">
+#draw{padding:90px 0 40px}#draw .h2 em{color:#e4c07c}#draw .sh{text-align:center;display:flex;flex-direction:column;align-items:center}#draw .sh .lead{max-width:520px;margin-left:auto;margin-right:auto}#draw .chip{align-self:center;width:auto}html.mg-day #draw .h2 em{color:#a0233f}
+.drq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px auto 34px;max-width:760px}
+.drq button{font:500 15px Onest,system-ui;padding:12px 18px;border-radius:999px;border:1px solid rgba(201,164,106,.5);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;transition:all .25s}
+.drq button:hover,.drq button.on{background:linear-gradient(135deg,#f6e2b4,#d7ab5c);color:#3d0a14;border-color:transparent;box-shadow:0 0 24px rgba(228,192,124,.45)}
+.drq button:active{transform:scale(.95)}
+.drdeck{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);perspective:1200px;min-height:330px}
+.drc{all:unset;cursor:pointer;width:clamp(96px,26vw,210px);aspect-ratio:.62;position:relative;transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.drc:nth-child(1){transform:rotate(-8deg) translateY(16px)}.drc:nth-child(3){transform:rotate(8deg) translateY(16px)}
+.drdeck.ready .drc{animation:drshake 2.4s ease-in-out infinite}.drdeck.ready .drc:nth-child(2){animation-delay:.3s}.drdeck.ready .drc:nth-child(3){animation-delay:.6s}
+@keyframes drshake{50%{translate:0 -10px}}
+.drc:hover{transform:translateY(-14px) scale(1.04)!important}
+.drin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.3,.4,1)}
+.drc.flip .drin{transform:rotateY(180deg)}
+.drb,.drf{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box}
+.drb{background:radial-gradient(circle at 50% 40%,#8c1430,#3d0a14 72%);border:1.5px solid rgba(228,192,124,.7);outline:1px solid rgba(228,192,124,.35);outline-offset:-9px;box-shadow:0 30px 50px -30px rgba(42,6,16,.9)}
+.drb i{font-style:normal;font-size:clamp(30px,6vw,52px);color:#f6e2b4;filter:drop-shadow(0 0 14px #e4c07c)}
+.drf{transform:rotateY(180deg);background:linear-gradient(160deg,#fffaf0,#f1e1c2);border:1.5px solid #d7ab5c;color:#3d0a14;box-shadow:0 0 50px rgba(228,192,124,.55)}
+.drf small{font:500 11px Onest,system-ui;letter-spacing:.08em;text-transform:uppercase;color:#a0233f}
+.drf b{font:400 clamp(14px,3.5vw,30px)/1.1 "Playfair Display",serif;margin:8px 0}
+.drf span{font:300 clamp(12px,1.8vw,15px)/1.4 "IBM Plex Sans",system-ui}
+.drf a{margin-top:10px;font:500 13px Onest,system-ui;color:#fff;background:linear-gradient(135deg,#7a1a2e,#3d0a14);padding:9px 14px;border-radius:999px;text-decoration:none}
+.drc.gone{opacity:.25;filter:grayscale(.7);pointer-events:none}
+.drhint{text-align:center;opacity:.75;margin-top:22px;font:300 15px "IBM Plex Sans",system-ui}
+.plan.hl{box-shadow:0 0 0 2px #e4c07c,0 0 50px rgba(228,192,124,.5)!important;transform:translateY(-6px)}
+.drdeck{min-height:0;padding:20px 0}@media(max-width:560px){.drc{width:31vw}.drf{padding:10px 6px}.drf a{font-size:12px;padding:8px 10px}.drf span{display:none}}
+</style><script>
+(function(){var P=[["Starter","$9 / міс","Кабінет, контент-план, задачі і спільнота. Ідеальний старт"],["Professional","$19 / міс","AI-професори, стратегія і Деканат. Для тих, хто веде клієнтів"],["Studio","від $39 / міс","Команда, ролі й доступи, особистий менеджер"]];
+var pick=-1,deck=document.querySelector('.drdeck'),S=function(n){try{Magic.sound(n)}catch(e){}};
+document.querySelectorAll('[data-dq]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-dq]').forEach(function(x){x.classList.toggle('on',x===b)});pick=+b.dataset.dq;deck.classList.add('ready');document.querySelectorAll('.drc').forEach(function(c){c.classList.remove('flip','gone')});S('tap');document.querySelector('.drhint').textContent='Тепер торкнись будь-якої карти'})});
+document.querySelectorAll('.drc').forEach(function(c){c.addEventListener('click',function(){if(pick<0){S('error');var q=document.querySelector('.drq');q.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:350});return}
+ var p=P[pick];c.querySelector('.drf').innerHTML='<small>Твоя карта</small><b>'+p[0]+'</b><span>'+p[2]+'</span><a href="#plans">'+p[1]+' →</a>';deck.classList.remove('ready');S('whoosh');c.classList.add('flip');document.querySelectorAll('.drc').forEach(function(x){if(x!==c)x.classList.add('gone')});
+ setTimeout(function(){S('chime');var r=c.getBoundingClientRect();try{Magic.burst(r.left+r.width/2,r.top+r.height/2)}catch(e){}document.querySelector('.drhint').textContent='Карти не брешуть! Твій план підсвічено нижче';var pl=document.querySelectorAll('#plans .plan');pl.forEach(function(x,i){x.classList.toggle('hl',i===pick)})},700)})})})();
+</script></body>
 </html>
