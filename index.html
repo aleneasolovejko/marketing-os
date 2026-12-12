@@ -371,6 +371,9 @@ html.dark .glass{border-color:rgba(255,255,255,.1)}
 @keyframes swirl{to{transform:rotate(360deg)}}
 .job,.tm3,.bx,.wc,.pl,.sn{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -8px 18px rgba(22,20,31,.06),0 20px 40px -28px rgba(115,80,192,.6)}
 
+@media(max-width:640px){#inside .rib{display:none}}
+@media(max-width:1000px){.mods{gap:12px}.mods:not(.open) .mview{display:none}.mods.open .mb:not(.on){display:none}.mods.open .mb.on{scroll-margin-top:96px}.mods.open .mview{animation:pop .45s}.mb .sw{order:0}}
+
 @media(max-width:1000px){
 .hero .w,.chaos .w,.mods{grid-template-columns:1fr}
 .nav nav{display:none}.nav .in-btn{margin-left:auto}
@@ -811,7 +814,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="sec" id="inside">
  <div class="rib" data-s="-0.2" data-r="-10" style="right:-160px;top:60px;width:380px"><img src="img/rk/rib-crimson.svg" alt=""></div>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>05</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>При реєстрації ти сама налаштовуєш платформу під себе. Клацай перемикачі і дивись, що в кожній частині</p></div>
+  <div class="sh rv"><span class="ch"><b>05</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>При реєстрації ти сама налаштовуєш платформу під себе. Увімкни перемикач, і відкриється, що всередині. Вимкни, щоб повернутися до списку</p></div>
   <div class="mods">
    <div class="mlist" id="mlist"></div>
    <div class="mview rv" id="mview"><img class="mbg" id="mbg" src="" alt="" aria-hidden="true"><span class="cnt" id="mcnt">01 / 06</span><h3 id="mh"></h3><ul id="mul"></ul><div class="mc bob" id="mc"></div></div>
@@ -1046,7 +1049,11 @@ var M=[
 var ml=document.getElementById('mlist'),mv=document.getElementById('mview');
 ml.innerHTML=M.map(function(m,i){return '<button class="mb'+(i?'':' on')+'" data-i="'+i+'"><span class="sw"></span><span><b>'+m[0]+'</b><small>'+m[1]+'</small></span></button>'}).join('');
 function show(i){var m=M[i];document.getElementById('mcnt').textContent='0'+(i+1)+' / 06';document.getElementById('mh').textContent=m[0];document.getElementById('mul').innerHTML=m[2].map(function(x){return '<li>'+x+'</li>'}).join('');mv.style.background=m[3];document.getElementById('mbg').src=m[4];var c=document.getElementById('mc');c.innerHTML=CH[m[5]];c.style.animation='none';c.offsetWidth;c.style.animation='';ml.querySelectorAll('.mb').forEach(function(b,k){b.classList.toggle('on',k===i)})}
-ml.addEventListener('click',function(e){var b=e.target.closest('.mb');if(b)show(+b.dataset.i)});show(0);
+var mods=ml.parentElement,mob=function(){return matchMedia('(max-width:1000px)').matches};
+ml.addEventListener('click',function(e){var b=e.target.closest('.mb');if(!b)return;
+ if(mob()){if(mods.classList.contains('open')&&b.classList.contains('on')){b.classList.remove('on');mods.classList.remove('open');b.scrollIntoView({block:'center',behavior:'smooth'});return}
+  show(+b.dataset.i);mods.classList.add('open');setTimeout(function(){b.scrollIntoView({block:'start',behavior:'smooth'})},30);return}
+ show(+b.dataset.i)});show(0);if(mob())ml.querySelectorAll('.mb').forEach(function(x){x.classList.remove('on')});
 var F=[['Це застосунок чи сайт?','Застосунок, який відкривається в браузері. Додай його на екран телефона, і він працюватиме як звичайна програма'],
 ['Я не розбираюсь у маркетингу. Мені сюди?','Так, саме тобі. Короткі уроки пояснюють усе простими словами, а помічники роблять стратегію і контент-план за тебе'],
 ['Як працюють AI-помічники?','На старті ти коротко розповідаєш про себе і свій проєкт. Потім просто кажеш, що треба, і персонаж складає стратегію, розпаковку, контент-план чи сценарій'],
