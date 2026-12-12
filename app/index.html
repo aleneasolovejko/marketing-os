@@ -5283,11 +5283,28 @@ function obSitesHTML(){const L=[['masterclass','Майстер-клас','Без
 (function(){
 const TR_CH={ronbi:{n:'Ронбі',g:'вона'},konbi:{n:'Конбі',g:'він'},iskra:{n:'Іскра',g:'вона'}};
 const TOP=['Як я знаходжу ідеї для контенту, коли зовсім немає натхнення','Помилка, яку робить кожен новачок у своїй справі','Що я зрозуміла за перший рік у своїй творчості','Чому я перестала чекати ідеального моменту','Мій ранок, коли все йде не за планом','Як я ціную свою роботу і не соромлюсь називати ціну','Річ, яку я б сказала собі на початку шляху','Як не кинути блог через тиждень','Що найбільше дратує мене в моїй ніші','Як я планую день, коли в голові сто справ'];
-const STG=[['hook','Хук','Перші 3 секунди: питання, інтрига, конфлікт','«Знаєш, чому…», «Стоп! Якщо ти…», «Ніхто не каже, що…»'],
- ['sit','Ситуація','Сцена, в якій глядач впізнає себе','«Коли ти сидиш…», «Буває таке, що…», «Знайомо?»'],
- ['val','Цінність','Порада, кроки, твій спосіб','«По-перше…», «Ось що я роблю…», «Секрет у тому…»'],
- ['end','Висновок','Коротко підсумуй або пожартуй','«Тому…», «Головне…», «І все!»'],
- ['cta','Заклик','Скажи, що зробити далі','«Напиши в коментарях…», «Збережи, щоб не загубити»']];
+const SD={
+ hook:['Хук','Перші 3 секунди: питання, інтрига, конфлікт','«Як продати…», «Знаєш, чому…», «Стоп! Якщо ти…»',/(^| )(чому|навіщо|скільки|як продати|як я|знаєш|уяви|стоп|секрет|помилк|ніхто|ніколи|правда|а що як|хочеш|ти теж|ти досі|перестань|не роби|мені \d+|я виставила|я зробила|why|stop|secret|never|nobody|mistake|imagine)/],
+ intro:['Вступ','Що глядач отримає і для кого це відео','«Покажу, як…», «Якщо ти…, з тобою працює те саме»',/(^| )(покажу|розповім|поясню|зараз розберу|в цьому відео|якщо ти|i'll show|let me show)/],
+ gap:['Розрив + сцена','Що всі думають, і сцена, в якій глядач впізнає себе','«Здавалося б…», «Але ні», «Більшість…», «Ти відкриваєш…»',/(^| )(здавалося б|здається|але ні|більшість|всі думають|усі думають|всі кажуть|усі кажуть|зазвичай|ти відкриваєш|коли ти|буває|знайомо|сидиш|most people|everyone thinks|when you)/],
+ answer:['Відповідь','Твій погляд або рішення, приклад з життя','«Насправді…», «Він купує не…, а…», «Річ у тім, що…»',/(^| )(насправді|річ у тім|справа в|секрет у|купує не|купують не|відповідь|ось що|я роблю|я не обираю|тому що|бо |actually|the truth|the answer)/],
+ gap2:['Розрив 2','Ще одне «але», яке тримає увагу','«Але навіть…, якщо…»',/(^| )(але навіть|навіть ідеальн|але є одне|але якщо|проте|та навіть|but even|but if)/],
+ answer2:['Відповідь 2','Головна думка, до якої все вело','«…ти не знаєш, про що мріє твоя людина»',/(^| )(це і є|головне|ти не знаєш|насправді|тобто|саме тому|that's why|this is)/],
+ noexp:['Без ролі експерта','Покажи, що сама через це проходила','«Я теж колись…», «Я сама так думала»',/(^| )(я теж|я сама|колись я|я раніше|я так само|i used to|me too)/],
+ tips:['Як я це роблю','Конкретні кроки з твого життя','«Головне правило…», «Щоб почати, я…»',/(^| |-)(головне правило|по-перше|перше|друге|щоб почати|я відкриваю|я сідаю|спершу|спочатку|крок|first|step)/],
+ comment:['Коментар','Питання, на яке легко відповісти в коментарях','«А яке… у тебе? Пиши…», «Пиши так чи ні»',/(^| )(а в тебе|а ти|а яке|а який|а скільки|пиши так|пиши цифру|напиши в коментар|в коментарях|постав|what about you|comment)/],
+ bridge:['Місток','Звʼязок з тим, що ти пропонуєш','«Ось що робить правильна стратегія», «З блогом так само»',/(^| )(ось що робить|це один із|ти так можеш|так само|з блогом|це принцип|саме цьому|this is what|same with)/],
+ offer:['Пропозиція','Що саме ти пропонуєш і коли','«Цю систему я показую на…»',/(^| )(майстер-клас|майстер клас|курс|консультац|навчанн|ефір|запрошую|покажу на|показую на|розповідаю на|безкоштовн|застосунк|masterclass|course|free)/],
+ cta:['Заклик','Скажи, що зробити далі','«Пиши СИСТЕМА в директ», «Збережи, щоб не загубити»',/(^| )(в директ|у директ|кодове слово|збережи|збережіть|підпишись|підписуйся|посилання|пиши [а-яіїєґ]{3,}|напиши [а-яіїєґ]{3,}|поділись|save|follow|link|dm)/],
+ sit:['Ситуація','Сцена, в якій глядач впізнає себе','«Коли ти сидиш…», «Буває таке, що…», «Знайомо?»',/(^| )(коли ти|коли я|буває|знайомо|сидиш|ситуаці|кожного разу|постійно|в тебе|у тебе|when you|every time)/],
+ val:['Цінність','Порада, кроки, твій спосіб','«По-перше…», «Ось що я роблю…», «Секрет у тому…»',/(^| |-)(по-перше|перше|друге|третє|секрет|фішк|лайфхак|спосіб|крок|порад|ось що|спробуй|замість|first|tip|try|instead)/],
+ end:['Висновок','Коротко підсумуй або пожартуй','«Тому…», «Головне…», «І все!»',/(^| )(тому|отже|в результаті|висновок|головне|і все|от і все|так що|so |that's it)/]};
+const STRS=[
+ {id:'wide',n:'Широка тема',d:'Історія з іншого світу, яка звужується до твоєї теми. До 60 с',st:['hook','intro','gap','answer','gap2','answer2','comment','bridge','offer','cta']},
+ {id:'mine',n:'Мій підхід',d:'Твій досвід, приклад з цифрами і без ролі експерта. 30–40 с',st:['hook','intro','gap','answer','noexp','comment','bridge','offer','cta']},
+ {id:'life',n:'Особиста історія',d:'Від себе: як ти це робиш у житті. 30–40 с',st:['hook','intro','gap','answer','tips','comment','bridge','cta']},
+ {id:'fast',n:'Швидка користь',d:'Коротка порада без продажу. 15–30 с',st:['hook','sit','val','end','cta']}];
+function curS(){return STRS.find(x=>x.id===st.sk)||STRS[0]}
 const KW={
  hook:/(^| )(чому|навіщо|скільки|знаєш|уяви|уявіть|стоп|секрет|помилк|ніхто|ніколи|правда|чесно кажучи|а що як|а що якщо|хочеш|ти теж|ти досі|перестань|не роби|why|stop|secret|never|nobody|mistake|imagine|do you)/,
  sit:/(^| )(коли ти|коли я|буває|знайомо|сидиш|сидите|ситуаці|кожного разу|постійно|в тебе|у тебе|о третій|вранці|ввечері|прокидаєш|відкриваєш|when you|every time|you know that feeling)/,
@@ -5298,7 +5315,7 @@ const KW={
  emo:/(^| )(уявляєш|капець|вау|обожнюю|ненавиджу|боже|жах|кайф|неймовірн|шок|wow|crazy|love|hate)/,
  you:/(^| )(ти|тебе|тобі|твій|твоя|твоє|твої|тобою|you|your)( |$)/g};
 const BUB={hook:['О, і що?','Так-так, цікаво!','Ну давай, я слухаю'],sit:['Блін, це ж про мене…','Знайомо!','Ага, було таке'],val:['О, корисно!','Записую!','А це я спробую'],end:['Логічно','Ну все ясно'],cta:['Окей, напишу!','Зберігаю!'],
- fill:['Еееее… нудно','Ну-ну…','Ммм, і?'],pause:['Ти тут?','Алло?','Гортаю далі?'],late:['Ну і?..','Ну, і до чого це?','Я вже гортаю…'],emo:['Ого!','Ахаха!','Серйозно?'],long:['Довгувато…','Я вже засинаю'],rep:['Це вже було']};
+ fill:['Еееее… нудно','Ну-ну…','Ммм, і?'],pause:['Ти тут?','Алло?','Гортаю далі?'],late:['Ну і?..','Ну, і до чого це?','Я вже гортаю…'],emo:['Ого!','Ахаха!','Серйозно?'],long:['Довгувато…','Я вже засинаю'],rep:['Це вже було'],intro:['Ну давай, показуй','Окей, слухаю'],gap:['О, це ж я!','Ага, знайоме'],answer:['Ого, не думала про це','Логічно!'],gap2:['І що ж тоді?','Ну-ну, і?'],answer2:['Ааа, ось воно що!','Вау'],noexp:['О, ти теж?','Приємно, що ти така ж'],tips:['Записую!','Спробую'],comment:['Зараз напишу!','Хм, а в мене…'],bridge:['Ага, зрозуміло','І як це зробити?'],offer:['О, а де?','Цікаво…'],sit:['Блін, це ж про мене…','Знайомо!']};
 let st=null;
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function emoOf(a){return a>=80?'yay':a>=60?'happy':a>=42?'think':a>=26?'calm':a>=12?'sly':'worry'}
@@ -5311,7 +5328,7 @@ function css(){if(document.getElementById('obtrcss'))return;const s=document.cre
 .obtr p.l{margin:0;font-size:15px;line-height:1.45;color:#f4f2fa}
 .obtr .tr-card{color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px}
 .obtr .tr-chs{display:flex;gap:10px}.obtr .tr-chs button{flex:1;border:2px solid transparent;background:rgba(255,255,255,.07);border-radius:18px;padding:8px 4px;color:#fff;font:600 13px Onest}.obtr .tr-chs button img{width:64px;height:64px;display:block;margin:0 auto 2px}.obtr .tr-chs button.on{border-color:#ffb020;background:rgba(255,176,32,.14)}
-.obtr .tr-stl{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.obtr .tr-stl li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}.obtr .tr-stl li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px Onest;font-style:normal;background:#7350c0}.obtr .tr-stl li small{display:block;color:#bdb4dd;font-size:12.5px;margin-top:2px}
+.obtr .tr-strs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.obtr .tr-strs button{text-align:left;border:2px solid transparent;background:rgba(255,255,255,.07);border-radius:16px;padding:10px 12px;color:#fff;font-family:Onest}.obtr .tr-strs button b{display:block;font-size:14px}.obtr .tr-strs button small{display:block;font-size:11.5px;line-height:1.3;color:#cfc7ea;margin-top:3px}.obtr .tr-strs button.on{border-color:#ffb020;background:rgba(255,176,32,.14)}.obtr .tr-stl{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.obtr .tr-stl li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}.obtr .tr-stl li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px Onest;font-style:normal;background:#7350c0}.obtr .tr-stl li small{display:block;color:#bdb4dd;font-size:12.5px;margin-top:2px}
 .obtr .tr-topic{display:flex;gap:10px;align-items:center}.obtr .tr-topic span{flex:1;font-size:15px;font-weight:600;line-height:1.3}.obtr .tr-topic button{flex:none;border:0;border-radius:30px;padding:10px 14px;background:rgba(255,255,255,.12);color:#fff;font:600 13px Onest}
 .obtr .tr-go{border:0;border-radius:40px;padding:18px;font:700 18px Onest;color:#fff;background:linear-gradient(90deg,#7350c0,#df0371 70%,#df0371);box-shadow:0 14px 30px -12px rgba(223,3,113,.6)}
 .obtr .tr-sec{border:0;border-radius:40px;padding:14px;font:600 15px Onest;color:#fff;background:rgba(255,255,255,.1)}
@@ -5334,7 +5351,7 @@ function css(){if(document.getElementById('obtrcss'))return;const s=document.cre
 function img(n,e){return `${ROOT}img/ob/emo/${n}-${e}.svg`}
 function E(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
 function rk(){WS.rk=WS.rk||{};WS.rk.trainer=WS.rk.trainer||{runs:[],ch:'konbi'};return WS.rk.trainer}
-function open(){css();close();const T=rk();st={ch:T.ch||'konbi',topic:pick(TOP)};const o=E('<div class="obtr" role="dialog" aria-label="Тренажер"></div>');document.body.appendChild(o);st.el=o;intro()}
+function open(){css();close();const T=rk();st={ch:T.ch||'konbi',sk:T.sk||'wide',topic:pick(TOP)};const o=E('<div class="obtr" role="dialog" aria-label="Тренажер"></div>');document.body.appendChild(o);st.el=o;intro()}
 function close(){if(st){stopRec();clearInterval(st.iv)}document.querySelectorAll('.obtr').forEach(e=>e.remove())}
 function head(t){return `<div class="tr-th"><b>${t}</b><button data-trx aria-label="Закрити">✕</button></div>`}
 function intro(){const T=rk(),best=T.runs.length?Math.max(...T.runs.map(r=>r.score)):0;
@@ -5342,12 +5359,13 @@ function intro(){const T=rk(),best=T.runs.length?Math.max(...T.runs.map(r=>r.sco
  <p class="l">Твій персонаж грає глядача, якому зовсім не цікаво. Він позіхає, дивиться в телефон і от-от прогорне. Розкажи йому тему за структурою рілса, і побачиш, як він оживає. Так ти вчишся говорити в кадрі без готового сценарію, як жива людина.</p>
  <div class="tr-card"><div class="tr-mrow"><span>Хто буде слухати</span>${best?`<span>Твій рекорд: <b>${best}</b></span>`:''}</div><div class="tr-chs">${Object.keys(TR_CH).map(k=>`<button data-trch="${k}" class="${k===st.ch?'on':''}"><img src="${img(k,'sly')}" alt="">${TR_CH[k].n}</button>`).join('')}</div></div>
  <div class="tr-card"><div class="tr-mrow"><span>Тема для розминки</span></div><div class="tr-topic"><span id="trtop">${esc(st.topic)}</span><button data-trtop>Інша</button></div></div>
- <div class="tr-card"><div class="tr-mrow"><span>Структура рілса</span><span>30–60 секунд</span></div><ol class="tr-stl">${STG.map((s,i)=>`<li><i>${i+1}</i><span><b>${s[1]}.</b> ${s[2]}<small>${s[3]}</small></span></li>`).join('')}</ol></div>
+ <div class="tr-card"><div class="tr-mrow"><span>Структура сценарію</span></div><div class="tr-strs">${STRS.map(x=>`<button data-trs="${x.id}" class="${x.id===st.sk?'on':''}"><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div>
+ <ol class="tr-stl">${curS().st.map((k,i)=>`<li><i>${i+1}</i><span><b>${SD[k][0]}.</b> ${SD[k][1]}<small>${SD[k][2]}</small></span></li>`).join('')}</ol></div>
  <button class="tr-go" data-trgo>Почати говорити</button><p class="tr-hint">Потрібен доступ до мікрофона. Якщо його немає, можна написати текст</p></div>`}
 function run(){st.a=45;st.t0=Date.now();st.last=Date.now();st.words=[];st.text='';st.fin='';st.stg={};st.fill=0;st.youN=0;st.emoN=0;st.valN=0;st.maxPause=0;st.peak=45;st.sum=0;st.n=0;st.bubT=0;st.lateSaid=0;st.seen={};st.over=false;st.minA=45;
  st.el.innerHTML=head(`Слухає ${TR_CH[st.ch].n}`)+`<div class="tr-tw"><div class="tr-stage"><div class="tr-bub" id="trb"></div><div class="tr-ch" id="trc"><img src="${img(st.ch,'calm')}" alt=""></div><div class="tr-ph" id="trp">📱</div></div>
  <div><div class="tr-mrow"><span>Увага глядача</span><b id="tra">45%</b></div><div class="tr-meter"><i id="trm" style="width:45%"></i></div></div>
- <div class="tr-chips">${STG.map(s=>`<span data-s="${s[0]}">${s[1]}</span>`).join('')}</div>
+ <div class="tr-chips">${curS().st.map(k=>`<span data-s="${k}">${SD[k][0]}</span>`).join('')}</div>
  <div class="tr-card"><div class="tr-mrow"><span>Тема: ${esc(st.topic)}</span><span id="trtm">0:00</span></div><div class="tr-cap" id="trcap"><span class="ph2">Почни з хука: перші 3 секунди вирішують усе</span></div></div>
  <div id="trin"></div><button class="tr-sec" data-trstop>Завершити</button></div>`;
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -5370,21 +5388,21 @@ function feed(text,typed){if(!st||st.over)return;text=text||'';if(text.trim()===
  const fresh=' '+ws.slice(Math.max(0,pw-3)).join(' ')+' ';
  // stages
  const head=' '+ws.slice(0,14).join(' ')+' ';
- if(st.stg.hook==null&&KW.hook.test(head)){st.stg.hook=el;bump(el<6?28:16,'hook')}
- const vn=(N.match(new RegExp(KW.val.source,'g'))||[]).length;if(vn>st.valN){bump(9*Math.min(2,vn-st.valN),st.valN===0?'val':null);st.valN=vn}if(st.valN>=2&&st.stg.val==null)st.stg.val=el;
- ['sit','end','cta'].forEach(k=>{if(KW[k].test(fresh)&&st.stg[k]==null){st.stg[k]=el;bump(k==='sit'?16:12,k)}});
+ const order=curS().st;
+ if(st.stg.hook==null&&SD.hook[3].test(head)){st.stg.hook=el;bump(el<6?26:14,'hook')}
+ if(st.stg.hook!=null){let c=fresh;for(let g=0;g<3;g++){const nx=order.find(k=>k!=='hook'&&st.stg[k]==null&&SD[k][3].test(c));if(!nx)break;st.stg[nx]=el;bump(nx==='offer'||nx==='cta'?10:14,nx);c=c.replace(SD[nx][3],' ')}}
  const fl=(fresh.match(KW.fill)||[]).length,fla=(N.match(KW.fill)||[]).length;if(fla>st.fill){st.fill=fla;if(fl)bump(-8,'fill')}
  const yn=(N.match(KW.you)||[]).length;if(yn>st.youN){bump(Math.min(3,yn-st.youN)*2);st.youN=yn}
  const en=(N.match(new RegExp(KW.emo.source,'g'))||[]).length;if(en>st.emoN){st.emoN=en;bump(8,'emo')}
  const last=ws.slice(-8),cnt={};last.forEach(w=>{if(w.length>3)cnt[w]=(cnt[w]||0)+1});if(Object.values(cnt).some(v=>v>=3)&&!st.seen['r'+ws.length]){st.seen['r'+ws.length]=1;bump(-5,'rep')}
  st.words=ws;caption();paint()}
-function caption(){const c=$i('trcap');if(!c)return;const ws=st.text.split(/\s+/).filter(Boolean).slice(-60);c.innerHTML=ws.map(w=>{const n=' '+w.toLowerCase().replace(/[^a-zа-яіїєґ'’\-]/gi,'')+' ';return new RegExp(KW.fill.source).test(n)?`<span class="f">${esc(w)}</span>`:(KW.hook.test(n)||KW.val.test(n)||KW.cta.test(n)||KW.sit.test(n))?`<span class="k">${esc(w)}</span>`:esc(w)}).join(' ');c.scrollTop=c.scrollHeight}
+function caption(){const c=$i('trcap');if(!c)return;const ws=st.text.split(/\s+/).filter(Boolean).slice(-60);c.innerHTML=ws.map(w=>{const n=' '+w.toLowerCase().replace(/[^a-zа-яіїєґ'’\-]/gi,'')+' ';return new RegExp(KW.fill.source).test(n)?`<span class="f">${esc(w)}</span>`:Object.values(SD).some(x=>x[3].test(n))?`<span class="k">${esc(w)}</span>`:esc(w)}).join(' ');c.scrollTop=c.scrollHeight}
 function tick(){if(!st||st.over)return;const now=Date.now(),el=(now-st.t0)/1000,idle=(now-st.last)/1000;
- let d=-.9;if(!st.stg.hook&&el>2)d=-1.6;if(idle>2.5)d-=1.4;const done=Object.keys(st.stg).length;if(el>25&&done<3)d-=.6;
+ let d=-.9;if(!st.stg.hook&&el>2)d=-1.6;if(idle>2.5)d-=1.4;const done=Object.keys(st.stg).length;if(el>25&&done<Math.ceil(curS().st.length/2))d-=.6;
  st.a=Math.max(0,Math.min(100,st.a+d*.25*4/4));
  if(idle>2.6&&!st.seen['p'+Math.floor(st.last/1000)]){st.seen['p'+Math.floor(st.last/1000)]=1;say('pause')}
  if(!st.stg.hook&&el>5&&!st.lateSaid){st.lateSaid=1;say('late')}
- if(el>45&&!st.seen.long&&!st.stg.cta){st.seen.long=1;say('long')}
+ if(el>55&&!st.seen.long&&st.stg.cta==null){st.seen.long=1;say('long')}
  st.sum+=st.a;st.n++;st.peak=Math.max(st.peak,st.a);const tm=$i('trtm');if(tm)tm.textContent=Math.floor(el/60)+':'+String(Math.floor(el%60)).padStart(2,'0');
  paint();if(st.a<=0)finish('swipe');if(el>=90)finish('time')}
 function paint(){const a=Math.round(st.a),m=$i('trm'),c=$i('trc'),p=$i('trp');if(!m)return;$i('tra').textContent=a+'%';m.style.width=a+'%';m.style.background=a>=60?'linear-gradient(90deg,#01c6fc,#7350c0)':a>=30?'linear-gradient(90deg,#ffb020,#df0371)':'linear-gradient(90deg,#df0371,#df0371)';
@@ -5392,24 +5410,25 @@ function paint(){const a=Math.round(st.a),m=$i('trm'),c=$i('trc'),p=$i('trp');if
  const away=a<26,lean=a>=70;c.style.transform=`translateY(${lean?-6:0}px) scale(${lean?1.08:a<12?.92:1}) rotate(${away?(a<12?-14:-7):0}deg) scaleX(${a<12?-1:1})`;
  p.style.opacity=away?1:0;p.style.transform=away?'translateY(0) rotate(-8deg)':'translateY(20px) rotate(10deg)';
  document.querySelectorAll('.obtr .tr-chips span').forEach(s=>s.classList.toggle('on',!!st.stg[s.dataset.s]))}
-function finish(why){if(!st||st.over)return;st.over=true;stopRec();clearInterval(st.iv);const el=Math.max(1,(Date.now()-st.t0)/1000),wpm=Math.round(st.words.length/el*60),avg=st.n?st.sum/st.n:st.a,nst=Object.keys(st.stg).length;
- const score=Math.max(0,Math.min(100,Math.round(avg*.55+nst*8-st.fill*2+(why==='swipe'?-10:0))));const T=rk();T.runs.push({d:Date.now(),score,st:nst,fill:st.fill,sec:Math.round(el)});T.runs=T.runs.slice(-30);T.ch=st.ch;try{saveWS()}catch(e){}
+function finish(why){if(!st||st.over)return;st.over=true;stopRec();clearInterval(st.iv);const el=Math.max(1,(Date.now()-st.t0)/1000),wpm=Math.round(st.words.length/el*60),avg=st.n?st.sum/st.n:st.a,nst=curS().st.filter(k=>st.stg[k]!=null).length,tot=curS().st.length;
+ const score=Math.max(0,Math.min(100,Math.round(avg*.55+nst/tot*42-st.fill*2+(why==='swipe'?-10:0))));const T=rk();T.sk=st.sk;T.runs.push({d:Date.now(),sk:st.sk,score,st:nst,fill:st.fill,sec:Math.round(el)});T.runs=T.runs.slice(-30);T.ch=st.ch;try{saveWS()}catch(e){}
  const best=Math.max(...T.runs.map(r=>r.score)),fe=score>=75?'yay':score>=55?'happy':score>=35?'think':'worry';
  const verdict=why==='swipe'?`${TR_CH[st.ch].n} прогорнув далі. Нічого страшного, це тренування!`.replace('прогорнув',TR_CH[st.ch].g==='вона'?'прогорнула':'прогорнув'):score>=75?'Ти втримала увагу до кінця! Так і знімай!':score>=55?'Дуже непогано! Ще трішки структури, і буде вогонь':'Глядач нудьгував. Спробуй ще раз з сильним хуком';
- const adv=STG.map(s=>st.stg[s[0]]!=null?`<div class="ok">✓ <b>${s[1]}</b> на ${Math.round(st.stg[s[0]])} сек</div>`:`<div>✗ <b>${s[1]}</b> не прозвучав. Спробуй: ${s[3]}</div>`).join('')
+ const adv=curS().st.map(k=>st.stg[k]!=null?`<div class="ok">✓ <b>${SD[k][0]}</b> на ${Math.round(st.stg[k])} сек</div>`:`<div>✗ <b>${SD[k][0]}</b> не прозвучав. Спробуй: ${SD[k][2]}</div>`).join('')
   +(st.stg.hook>4?`<div>Хук прозвучав пізно, на ${Math.round(st.stg.hook)} сек. Починай з нього одразу, без «привіт, мене звати…»</div>`:'')
   +(st.fill?`<div>Слова-паразити: ${st.fill}. Замість «ну», «типу», «короче» краще зробити паузу</div>`:'<div class="ok">✓ Жодного слова-паразита!</div>')
   +(st.maxPause>3?`<div>Найдовша пауза ${st.maxPause.toFixed(1)} сек. У рілсах глядач іде вже після 2–3 секунд тиші</div>`:'')
   +(wpm&&wpm<95?`<div>Темп ${wpm} слів за хвилину. Говори трохи жвавіше, для рілса добре 130–170</div>`:wpm>190?`<div>Темп ${wpm} слів за хвилину, це швидко. Додай паузу після хука</div>`:'');
  st.el.innerHTML=head('Результат')+`<div class="tr-tw tr-res"><div class="tr-stage" style="height:240px"><div class="tr-ch" style="transform:scale(1.05)"><img src="${img(st.ch,fe)}" alt=""></div></div>
  <div class="tr-card" style="text-align:center"><div class="tr-big">${score}</div><h3>${verdict}</h3>${best===score&&T.runs.length>1?'<p class="l">Це твій новий рекорд!</p>':`<p class="l">Рекорд: ${best}</p>`}</div>
- <div class="tr-rs"><div><b>${nst}/5</b><small>частин структури</small></div><div><b>${Math.round(st.peak)}%</b><small>пік уваги</small></div><div><b>${Math.round(el)} с</b><small>тривалість</small></div></div>
+ <div class="tr-rs"><div><b>${nst}/${tot}</b><small>частин структури</small></div><div><b>${Math.round(st.peak)}%</b><small>пік уваги</small></div><div><b>${Math.round(el)} с</b><small>тривалість</small></div></div>
  <div class="tr-adv">${adv}</div><button class="tr-go" data-trgo>Ще раз</button><button class="tr-sec" data-trnew>Нова тема</button></div>`}
 window.obTrain={open,close,feed:(t)=>feed(t,true),_st:()=>st};
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-obtrain]')){e.preventDefault();open();return}
  if(!t.closest('.obtr'))return;
  if(t.closest('[data-trx]')){if(st&&!st.over&&st.words&&st.words.length>3)finish('stop');else close();if(t.closest('.th')&&st&&st.over&&!t.closest('[data-trgo]'))close();return}
+ const sb=t.closest('[data-trs]');if(sb){st.sk=sb.dataset.trs;rk().sk=st.sk;intro();return}
  const c=t.closest('[data-trch]');if(c){st.ch=c.dataset.trch;rk().ch=st.ch;intro();return}
  if(t.closest('[data-trtop]')){let n;do{n=pick(TOP)}while(n===st.topic);st.topic=n;$i('trtop').textContent=n;return}
  if(t.closest('[data-trnew]')){let n;do{n=pick(TOP)}while(n===st.topic);st.topic=n;intro();return}
