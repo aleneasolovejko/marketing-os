@@ -635,6 +635,119 @@ body.night .mcanvas{background:#141224 radial-gradient(circle,rgba(255,255,255,.
 .c-p{background:hsl(258 70% 88%)}.c-m{background:hsl(338 100% 88%)}.c-y{background:hsl(44 100% 80%)}.c-c{background:hsl(193 100% 84%)}.c-o{background:hsl(22 100% 84%)}.c-b{background:hsl(205 85% 84%)}.c-r{background:hsl(355 100% 88%)}
 .mhint{position:absolute;left:16px;bottom:14px;font:400 12px Onest,sans-serif;opacity:.55}
 </style>
+<style id="ob2">
+/* профіль */
+.obme{max-width:560px;margin:0 auto;display:grid;gap:16px;padding-bottom:60px}
+.mecov{position:relative;border-radius:36px;overflow:hidden;padding:18px 18px 22px;color:#fff;text-align:center;background:#16141f}
+.mebg{position:absolute;inset:0;background:url(../img/rk/bg/bg5.jpg) center/cover;filter:saturate(1.2)}
+.mebg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,31,.15),rgba(22,20,31,.55) 45%,#16141f 78%)}
+.mecov>*:not(.mebg){position:relative}
+.mebar{display:flex;align-items:center;justify-content:space-between}.mebar b{font:600 16px Onest,sans-serif}
+.cb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:22px;cursor:pointer}
+.meav{position:relative;width:150px;margin:26px auto 12px}
+.meav .ring{width:150px;height:150px;border-radius:50%;padding:6px;background:conic-gradient(#7350c0,#f70358,#ff7e31,#ffc638,#01c6fc,#7350c0);overflow:hidden}
+.meav .ring>*{width:100%;height:100%;border-radius:50%;background:#fff;display:block}.meav .ini{display:grid;place-items:center;font:800 56px Onest,sans-serif;color:#7350c0}
+.mepet{position:absolute;right:-30px;top:-22px;width:62px;height:74px;border-radius:18px;background:#ffc638;padding:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transform:rotate(8deg);animation:obfl 4s ease-in-out infinite}
+.mepet img{width:100%;height:100%;object-fit:contain}
+html body #app .mecov h1{font:800 34px/1.1 Onest,sans-serif!important;letter-spacing:-.04em!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.metags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}.metags span{font:500 14px Onest,sans-serif;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+.mest{display:flex;justify-content:center;gap:34px;margin-bottom:20px}.mest b{display:block;font:800 30px/1 Onest,sans-serif;letter-spacing:-.04em}.mest small{font:400 14px Onest,sans-serif;opacity:.65}
+.melv{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(40,36,60,.8);backdrop-filter:blur(16px);border-radius:26px;padding:18px;color:#fff;cursor:pointer}
+.melv .lt{display:flex;justify-content:space-between;align-items:center}.melv .lt b{font:600 19px Onest,sans-serif}.inf{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font:700 12px Onest;display:grid;place-items:center}
+.lbar{height:14px;border-radius:99px;background:rgba(255,255,255,.12);margin:14px 0;overflow:hidden}.lbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#01c6fc,#7350c0,#f70358)}
+.lt2{display:flex;align-items:center;gap:10px;font:500 16px Onest,sans-serif}.lt2 .tic{margin-left:auto;display:flex;gap:6px}.lt2 .tic img{width:38px;height:38px;border-radius:10px;background:#fff;padding:4px;object-fit:contain}.lt2 em{font-style:normal;font-size:22px;opacity:.6}
+.memo .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:600 16px Onest,sans-serif;opacity:.85}
+.mrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.mrow::-webkit-scrollbar{display:none}
+.mcard{position:relative;flex:0 0 140px;height:190px;border-radius:20px;background:center/cover;display:flex;align-items:flex-end;padding:10px;color:#fff;overflow:hidden}
+.mcard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(22,20,31,.75))}.mcard b{position:relative;font:600 14px/1.2 Onest,sans-serif}
+.mcard.smp{opacity:.55}.mcard .x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;cursor:pointer}
+.mecom p{font:400 14px/1.45 Onest,sans-serif;opacity:.75;margin-bottom:12px}
+/* WELCOME */
+.obwel{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:radial-gradient(70% 60% at 20% 10%,hsl(338 100% 88%),transparent 70%),radial-gradient(60% 60% at 90% 90%,hsl(258 80% 86%),transparent 70%),#f6f2fb;transition:opacity .5s,transform .5s}
+.obwel.out{opacity:0;transform:scale(1.04)}
+.owcard{position:relative;width:min(420px,100%);aspect-ratio:9/16;max-height:calc(100vh - 40px);border-radius:44px;overflow:hidden;background:linear-gradient(170deg,#f70358,#ff7e31 55%,#ffc638);box-shadow:0 40px 90px -30px rgba(247,3,88,.6)}
+.owcard .owring{position:absolute;left:50%;top:6%;width:62%;transform:translateX(-50%);animation:spin 18s linear infinite}
+.owcard .owring text{font:700 13px Onest,sans-serif;letter-spacing:4px;fill:#fff;text-transform:uppercase}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.owch{position:absolute;animation:obfl 4s ease-in-out infinite}.owch img{width:100%}
+.owch.c1{width:44%;left:28%;top:12%;animation-delay:-.5s}.owch.c2{width:26%;right:6%;top:30%;animation-delay:-1.5s}.owch.c3{width:30%;left:4%;top:34%;animation-delay:-2.5s}.owch.c4{width:16%;left:12%;top:6%;animation-delay:-1s}.owch.c5{width:15%;right:12%;top:9%;animation-delay:-3s}
+.owsp{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;animation:obdot 2s infinite}.owsp.s1{left:20%;top:45%}.owsp.s2{right:18%;top:20%;width:18px;height:18px}.owsp.s3{left:60%;top:4%}
+.owbox{position:absolute;left:5%;right:5%;bottom:4%;border-radius:34px;padding:24px 20px 20px;text-align:center;color:#fff;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.4)!important}
+.owbox small{font:800 26px/1 Onest,sans-serif;letter-spacing:.02em;display:block}
+.owob{width:62%;margin:10px auto 8px;filter:drop-shadow(0 8px 16px rgba(115,80,192,.4))}
+.owbox p{font:500 15px/1.4 Onest,sans-serif;margin-bottom:16px}
+.owgo{width:100%;border:0;border-radius:99px;padding:17px;font:700 17px Onest,sans-serif;background:#fff;color:#f70358;cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.4)}
+/* новий день */
+.obday{margin:16px 0 0}.obday .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+html body #app .obday h3{font:800 24px Onest,sans-serif!important;letter-spacing:-.03em!important}
+html body #app .obday h3 em{background:var(--obhot);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dchips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.dchips::-webkit-scrollbar{display:none}
+.dch{flex:none;min-width:120px;border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:22px;padding:14px;text-align:left;cursor:pointer;color:#16141f}
+.dch i{display:block;width:30px;height:30px;border-radius:10px;background:var(--c);margin-bottom:10px}.dch b{display:block;font:700 15px Onest,sans-serif}.dch small{font:400 12px Onest,sans-serif;opacity:.65}
+.dch.ok{background:var(--c);color:#fff;border-color:transparent}.dch.ok i{background:#fff}
+</style>
+
+<style id="ob2b">html body #app .mecov,html body #app .mecov b,html body #app .mecov small,html body #app .mecov span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app .mest b{font:800 30px/1 Onest,sans-serif!important}html body #app .melv .lt b{font:600 19px Onest,sans-serif!important}
+.owcard{background:linear-gradient(170deg,#f70358,#ff7e31 55%,#ffc638)!important}.owbox small{color:#fff}</style><style id="ob3">
+.gscene{position:relative;border-radius:30px;overflow:hidden;padding:60px 20px 10px;background:linear-gradient(180deg,hsl(198 100% 92%),hsl(258 70% 95%));min-height:300px}
+body.night .gscene{background:linear-gradient(180deg,hsl(220 40% 18%),hsl(258 35% 16%))}
+.gscene .isl{display:block;width:min(560px,100%);margin:0 auto;filter:drop-shadow(0 24px 30px rgba(254,51,67,.25))}
+.gscene .isl .flw{animation:none}
+.lil3{position:absolute;width:min(110px,22%);left:max(4%,calc(50% - 330px));bottom:18%;animation:obfl 4s ease-in-out infinite}
+.cloud3{position:absolute;right:max(6%,calc(50% - 300px));top:10px;width:min(150px,28%);animation:cdrift 9s ease-in-out infinite}
+.cloud3 img{width:100%}@keyframes cdrift{50%{transform:translateX(-30px)}}
+.rain{position:absolute;left:25%;right:25%;top:72%;height:120px}.rain i{position:absolute;top:0;width:3px;height:14px;border-radius:3px;background:#1291eb;animation:rain 1.1s linear infinite;opacity:.7}
+.rain i:nth-child(1){left:5%}.rain i:nth-child(2){left:28%;animation-delay:-.3s}.rain i:nth-child(3){left:50%;animation-delay:-.6s}.rain i:nth-child(4){left:72%;animation-delay:-.15s}.rain i:nth-child(5){left:94%;animation-delay:-.8s}
+@keyframes rain{from{transform:translateY(0);opacity:.8}to{transform:translateY(110px);opacity:0}}
+</style>
+<style id="ob4">
+/* глянцевий «іграшковий» 3D-ефект */
+.chr,.mechr,.obx img,.tm img,.rp img,.hr img,.lil3,.cloud3 img{filter:drop-shadow(0 10px 14px rgba(115,80,192,.28)) drop-shadow(0 2px 0 rgba(255,255,255,.35))}
+.ucard,.obx,.dch,.plot,.it3,.lc,.wbt{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 14px rgba(22,20,31,.08),0 14px 30px -18px rgba(115,80,192,.55)!important}
+.mechr{display:block;width:100%;height:100%;overflow:visible}
+.mechr .spk{animation:spk 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.meav2{background:radial-gradient(circle at 35% 30%,#fff,hsl(338 100% 92%))!important;border-radius:50%;overflow:visible;padding:2px}
+.ring.me3{display:block;border:0;cursor:pointer}.ring.me3 .mechr{background:radial-gradient(circle at 40% 30%,#fff,hsl(44 100% 88%));border-radius:50%;padding:8px 10px 0}
+.me3g{position:absolute;width:min(120px,22%);left:max(18%,calc(50% - 200px));bottom:12%;cursor:pointer;animation:obfl 3.4s ease-in-out infinite}
+.mee{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center}.mep{width:180px;height:220px;border-radius:28px;background:radial-gradient(circle at 40% 30%,#fff,hsl(258 70% 90%));padding:10px}
+.mec{display:grid;gap:8px}.mec b{font:600 14px Onest,sans-serif;color:#16141f}.sw3{display:flex;gap:8px;flex-wrap:wrap}.sw3 button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;outline:2px solid transparent;cursor:pointer}.sw3 .on{outline-color:#16141f}
+@media(max-width:560px){.mee{grid-template-columns:1fr}.mep{margin:0 auto;width:150px;height:180px}}
+/* діалог */
+.obc-stage{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 18px 0;height:96px;background:linear-gradient(180deg,#fff,#faf9fd)}
+.obc-stage .sa,.obc-stage .sb{width:84px;height:88px}.obc-stage .sa img{width:100%;height:100%;object-fit:contain;transform-origin:50% 100%}.obchat.talk .obc-stage .sa img{animation:obtalk .32s ease-in-out infinite alternate}
+.obc-stage .sb{transform:scaleX(-1)}.obc-stage .sb .mechr{animation:obfl 3s ease-in-out infinite}
+.obc-m .msg{display:block;position:relative}.obc-m .msg.ai{margin-left:34px}.obc-m .msg.me{margin-right:34px}
+.obc-m .aav{position:absolute;left:-38px;bottom:0;width:32px;height:32px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}.obc-m .aav img{width:100%;height:100%;object-fit:contain}
+.obc-m .mav{position:absolute;right:-40px;bottom:-4px;width:34px;height:42px}
+.obc-m .typing{margin-left:34px}
+/* результати */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.wbt{border:0;border-radius:20px;padding:14px;text-align:left;cursor:pointer;color:#16141f;display:grid;gap:4px;background:linear-gradient(135deg,hsl(44 100% 88%),hsl(22 100% 90%))}
+.wbt:nth-child(2){background:linear-gradient(135deg,hsl(198 100% 90%),hsl(205 85% 90%))}.wbt:nth-child(3){background:linear-gradient(135deg,hsl(338 100% 92%),hsl(355 100% 92%))}.wbt:nth-child(4){background:linear-gradient(135deg,hsl(258 70% 92%),hsl(338 100% 94%))}
+.wbt b{font:700 16px Onest,sans-serif}.wbt small{font:400 12px Onest,sans-serif;opacity:.7}.wbt em{font:600 13px Onest,sans-serif;font-style:normal;color:#1291eb}
+.wlist{display:grid;gap:6px;margin-top:12px}.wlist div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font:400 14px Onest,sans-serif;padding:10px 12px;border-radius:14px;background:rgba(115,80,192,.06)}.wlist a{color:#f70358}.wlist small{margin-left:auto;opacity:.5}
+</style>
+<style id="ob5">
+.obmsg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;height:calc(100vh - 190px);min-height:520px}
+.mlist3{overflow:auto;background:#fff;border-radius:26px;padding:12px}body.night .mlist3{background:#1b1830}
+.mls{font:600 11px Onest,sans-serif;text-transform:uppercase;letter-spacing:.07em;opacity:.55;margin:12px 6px 6px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:16px;padding:8px;text-align:left;cursor:pointer;color:inherit}
+.mi.on,.mi:hover{background:rgba(115,80,192,.08)}.mi img{width:40px;height:40px;border-radius:50%;background:hsl(258 70% 94%);padding:4px;object-fit:contain}.mi b{display:block;font:600 14px Onest,sans-serif}.mi small{font:400 12px Onest,sans-serif;opacity:.6}
+.pav{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 15px Onest,sans-serif;color:#fff;background:linear-gradient(135deg,#7350c0,#f70358);overflow:hidden}.pav img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.mp{display:flex;align-items:center;gap:10px;padding:6px 8px}.mp b{flex:1;font:500 14px Onest,sans-serif}
+.mchat{display:flex;flex-direction:column;border-radius:26px;overflow:hidden}
+.mhd{padding:16px 18px;border-bottom:1px solid rgba(115,80,192,.1)}.mhd b{display:block;font:800 20px Onest,sans-serif;letter-spacing:-.03em}.mhd small{font:400 13px Onest,sans-serif;opacity:.6}
+.mbody{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mm{display:flex;gap:8px;align-items:flex-end;max-width:80%}.mm.me{align-self:flex-end}.mm>div{background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px;color:#16141f}.mm.me>div{background:#16141f;color:#fff;border-radius:20px 20px 6px 20px}
+.mm small{display:block;font:600 12px Onest,sans-serif;opacity:.6}.mm p{font:400 15px/1.4 Onest,sans-serif}.mm .stk{width:120px;display:block}.mm.me>div:has(.stk:only-child),.mm>div:has(> .stk){background:transparent}
+.mm .mav{width:36px;height:44px;flex:none}
+.stk3{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px;border-top:1px solid rgba(115,80,192,.1)}.stk3 button{border:0;background:transparent;cursor:pointer;padding:0;transition:transform .2s}.stk3 button:hover{transform:scale(1.12) rotate(-4deg)}.stk3 img{width:100%}
+.mform{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(115,80,192,.1)}.mform input{flex:1;border:1.5px solid rgba(115,80,192,.18);border-radius:99px;padding:12px 16px;font:400 15px Onest,sans-serif;outline:0;background:#fff;color:#16141f}
+.stb{width:46px;height:46px;border:0;background:transparent;cursor:pointer;padding:0}.stb img{width:100%}
+@media(max-width:820px){.obmsg{grid-template-columns:1fr;height:auto}.mlist3{max-height:260px}.mchat{height:70vh}.stk3{grid-template-columns:repeat(4,1fr)}}
+</style>
+<style id="ob6">.stk3[hidden]{display:none!important}</style>
 <style id="rk-noserif">html body #app em,html body #app i:not([class]){font-style:normal}</style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
@@ -4344,7 +4457,7 @@ function rkRail(){try{const s=document.querySelector('.side');if(!s)return;const
  const MAINV=['today','academy','club','work'],inWork=!MAINV.includes(v)&&!['folio','profile'].includes(v);
  const b=(k,ic,l)=>`<button class="rb ${(v===k||(k==='work'&&inWork))?'on':''}" data-view="${k}" data-tip="${l}" aria-label="${l}">${ico(ic)}</button>`;
  r.innerHTML=`<a class="rlogo" href="../" aria-label="ob.content"><img src="${ROOT}img/ob/ob-white.svg" alt=""></a><button class="rb plus" data-act="sheet" data-tip="Додати" aria-label="Додати">+</button><i class="rsep"></i>
- ${b('today','today','Сьогодні')}${b('academy','academy','Навчання')}${b('club','club','Люди')}${b('work','projects','Створення')}<i class="rsep"></i>
+ ${b('today','today','Сьогодні')}${b('academy','academy','Навчання')}${b('club','club','Люди')}${b('msgs','msgs','Повідомлення')}${b('garden','garden','Мій сад')}${b('work','projects','Створення')}<i class="rsep"></i>
  <div class="rteam">${RKTEAM.map(t=>`<button class="rp" data-view="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}"><img src="${RKI}${t[0]}.svg" alt=""></button>`).join('')}</div>
  <div class="rbot"><button class="rb" data-rkset="1" data-tip="Налаштувати під себе" aria-label="Налаштувати під себе"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>${b('folio','folio','Портфоліо')}${b('profile','profile','Профіль')}</div>`}catch(e){}}
 (function(){const o=renderSide;renderSide=function(){o.apply(this,arguments);rkRail()}})();
@@ -4431,7 +4544,7 @@ const OBT={p:'hsl(258 70% 90%)',m:'hsl(338 100% 92%)',r:'hsl(355 100% 92%)',y:'h
 const OBTEAM=[
  {id:'ronbi',f:'face-ronbi',n:'Ронбі',r:'ідеї і творчість',d:'Слухає голос, ловить ідеї, допомагає з контентом',v:'ideas',c:'r'},
  {id:'konbi',f:'face-konbi',n:'Конбі',r:'система і стратегія',d:'Тримає структуру: стратегія, розпаковка, план',v:'m:strat',c:'y'},
- {id:'lilia',f:'face-kvitka',n:'Ліля',r:'твій сад',d:'Росте разом з тобою, коли ти виконуєш свій план',v:'garden',c:'p'},
+ {id:'lilia',f:'face-lilia',n:'Ліля',r:'твій сад',d:'Росте разом з тобою, коли ти виконуєш свій план',v:'garden',c:'p'},
  {id:'sonka',f:'face-bug',n:'Сонька',r:'маршрут дня',d:'Веде крок за кроком і нагадує м’яко',v:'planner',c:'o'},
  {id:'doshchyk',f:'face-hmara',n:'Дощик',r:'клієнти і гроші',d:'Приносить дощ із заявок, клієнтів і грошей',v:'leads',c:'b'},
  {id:'iskra',f:'face-iskra',n:'Іскра',r:'настрій і підтримка',d:'Щоденник, установки, психологічна підтримка',v:'diary',c:'m'},
@@ -4760,6 +4873,148 @@ const _sp4=spaceHTML;spaceHTML=function(){let h=_sp4();try{const g=obG(),pl=g.pl
 
 function obCanSetup(){const g=document.getElementById('mosGateF');return !document.body.classList.contains('gated')&&!(g&&g.offsetParent)}
 Object.assign(IC,{lessons:'<rect x="3.5" y="5" width="17" height="12" rx="2.5"/><path d="m10.5 9 4 2-4 2z"/><path d="M8 20.5h8"/>',garden:'<path d="M12 21v-8"/><path d="M12 13c-3.5 0-5.5-2.2-5.5-5.5C10 7.5 12 9.7 12 13zM12 13c3.5 0 5.5-2.2 5.5-5.5C14 7.5 12 9.7 12 13z"/><circle cx="12" cy="5" r="2"/><path d="M5 21h14"/>',mind:'<circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="M9.8 10.6 6 7.2M14.2 10.6 18 7.2M9.8 13.4 6 16.8M14.2 13.4 18 16.8"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.6" r=".6"/>',diary:'<path d="M6 3.5h10.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6z"/><path d="M6 3.5v17M9.5 8h5.5M9.5 11.5h5.5"/>'});
+
+/* ===== ПРОФІЛЬ як в Instagram: рівень, бейджі, моменти ===== */
+const OBRANKS=['Мрійник','Оповідач','Творець','Майстер історій','Магніт клієнтів','Легенда ob.'];
+function obLevel(){const xp=obEarned(),lv=Math.floor(Math.sqrt(xp/12))+1,cur=12*(lv-1)**2,nx=12*lv**2;return {xp,lv,title:OBRANKS[Math.min(OBRANKS.length-1,Math.floor((lv-1)/3))],pc:Math.round((xp-cur)/(nx-cur)*100)}}
+function obStreak(){wsx();let n=0;const d=new Date();for(let i=0;i<365;i++){const x=new Date(d);x.setDate(d.getDate()-i);const k=lkey(x),c=(WS.rk&&WS.rk.care&&WS.rk.care[k])||{};const any=(WS.dplan[k]||[]).some(b=>b.done)||(WS.habits||[]).some(h=>h.days&&h.days[k])||Object.values(c).some(Boolean);if(any)n++;else if(i>0)break}return n}
+function obBadges(){const u=(WS.rk&&WS.rk.ui)||{},a=u.areas||[],g=obG(),out=[];if(a.includes('blog'))out.push('Голос блогу');if(a.includes('crea'))out.push('Ловець ідей');if(a.includes('sport'))out.push('Енергійна');if(a.includes('mind'))out.push('Смілива');if(u.rdug==='yes')out.push('РДУГ-супергероїня');if(Object.keys(g.col).length>=3)out.push('Садівниця');if(Object.keys((WS.rk&&WS.rk.ldone)||{}).length>=3)out.push('Відмінниця');return out.slice(0,3)}
+function obMoments(){RKS();return WS.rk.moments=WS.rk.moments||[]}
+function SEC_me(){wsx();const pr=WS.prof||{},L=obLevel(),g=obG(),done=Object.values(WS.dplan||{}).flat().filter(b=>b.done).length,td=today(),ct=careToday(),todo=(WS.rk.plan||[]).filter(p=>!ct[p.a+'|'+p.t]).length,M=obMoments(),av=(()=>{try{return avSVG(avCfg(),'face','me')}catch(e){return `<span class="ini">${esc((pr.name||'А').slice(0,1))}</span>`}})();
+ const ig=(WS.rk.profile||{}).ig||'';
+ return `<div class="obme"><section class="mecov"><div class="mebg"></div><div class="mebar"><button class="cb" data-view="today" aria-label="Назад">‹</button><b>${esc(ig||'мій профіль')}</b><button class="cb" data-rkset="1" aria-label="Налаштувати">⋯</button></div>
+ <div class="meav"><div class="owring">${av}</div><div class="mepet"><img src="${RKI}${(WS.rk.ui&&WS.rk.ui.hero)||'face-ronbi'}.svg" alt=""></div></div>
+ <h1>${esc(pr.name||'Твоє ім’я')}</h1><div class="metags">${obBadges().map(b=>`<span>${esc(b)}</span>`).join('')||'<span>Новий голос</span>'}</div>
+ <div class="mest"><div><b>${done}</b><small>кроків</small></div><div><b>${Object.keys(g.col).length}</b><small>квітів</small></div><div><b>${obStreak()}</b><small>днів поспіль</small></div></div>
+ <button class="melv" data-view="garden"><div class="lt"><b>${L.title} ${L.lv}-го рівня</b><span class="inf" title="Рівень росте від кожного виконаного пункту плану, уроку і квізу">i</span></div><div class="lbar"><i style="width:${L.pc}%"></i></div>
+  <div class="lt2"><span>${todo?todo+' '+(todo===1?'нове завдання':todo<5?'нових завдання':'нових завдань'):'Усе на сьогодні зроблено!'}</span><span class="tic">${['face-bug','face-kvitka','face-iskra','face-konbi'].map(f=>`<img src="${RKI}${f}.svg" alt="">`).join('')}</span><em>›</em></div></button></section>
+ <section class="memo"><div class="mh"><span>📌 Значимі моменти</span><button class="pill sm" data-momadd="1">+ Момент</button></div><div class="mrow">${(M.length?M:[{t:'Перший допис',img:ROOT+'img/rk/bg/bg7.jpg',d:''},{t:'Перша заявка',img:ROOT+'img/rk/bg/bg4.jpg',d:''},{t:'Мій сад',img:ROOT+'img/rk/bg/bg6.jpg',d:''}]).map((m,i)=>`<div class="mcard ${M.length?'':'smp'}" style="background-image:url('${m.img}')"><b>${esc(m.t)}</b>${M.length?`<button class="x" data-momdel="${i}" aria-label="Видалити">×</button>`:''}</div>`).join('')}</div>${M.length?'':'<p class="hint">Додавай свої перемоги: перший вірусний рілс, першу оплату, відгук. Їх побачать твої люди в спільноті</p>'}</section>
+ <section class="pbx mecom"><div class="ph3"><h3>Свої люди</h3><small>спільнота підтримки</small></div><p>У спільноті ви бачите рівні і моменти одна одної, підбадьорюєте і даєте фідбек. Твій рівень і моменти фіксуються тут</p><button class="pill hot" data-view="msgs">Повідомлення</button> <button class="pill" data-view="club">Спільнота</button> <button class="pill" data-view="profile">Налаштування профілю</button></section></div>`}
+SEC.me=SEC_me;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-momadd]');if(a){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const t=prompt('Що це за момент?','Моя перемога');if(!t)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,480/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);obMoments().unshift({t,img:c.toDataURL('image/jpeg',.8),d:today()});try{saveWS()}catch(x){}renderApp()};im.src=r.result};r.readAsDataURL(f)};inp.click();return}
+ const d=e.target.closest('[data-momdel]');if(d){obMoments().splice(+d.dataset.momdel,1);try{saveWS()}catch(x){}renderApp()}});
+/* рейка і нижнє меню: профіль веде в новий профіль */
+document.addEventListener('click',e=>{const b=e.target.closest('.rk3rail [data-view="profile"], .tabbar [data-view="profile"]');if(b){e.stopPropagation();e.preventDefault();go('me')}},true);
+
+/* ===== WELCOME TO ob. ===== */
+(function(){function show(){if(document.querySelector('.obwel'))return;try{if(localStorage.getItem('ob_wel'))return}catch(e){}const g=document.getElementById('mosGateF');if(!g||!g.offsetParent)return;
+ const el=document.createElement('div');el.className='obwel';const ring='ob.content · вітаємо · ob.content · вітаємо · ';
+ el.innerHTML=`<div class="owcard"><svg class="owring" viewBox="0 0 200 200"><defs><path id="obr" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#obr">${ring}</textPath></text></svg>
+  <div class="owch c1">${'<img src="'+RKI+'face-ronbi.svg" alt="">'}</div><div class="owch c2"><img src="${RKI}face-konbi.svg" alt=""></div><div class="owch c3"><img src="${RKI}face-hmara.svg" alt=""></div><div class="owch c4"><img src="${RKI}face-kvitka.svg" alt=""></div><div class="owch c5"><img src="${RKI}face-bug.svg" alt=""></div>
+  <i class="owsp s1"></i><i class="owsp s2"></i><i class="owsp s3"></i>
+  <div class="owbox glass"><small>WELCOME TO</small><img class="owob" src="${ROOT}img/ob/ob-white.svg" alt="ob."><p>Простір, де творчі люди нарешті мають систему, ведуть блог і заробляють</p><button class="owgo">Поїхали</button></div></div>`;
+ document.body.appendChild(el);el.querySelector('.owgo').onclick=()=>{el.classList.add('out');try{localStorage.setItem('ob_wel','1')}catch(e){}setTimeout(()=>el.remove(),500)}}
+ const t=setInterval(()=>{if(document.getElementById('mosGateF')){clearInterval(t);setTimeout(show,200)}},200);setTimeout(()=>clearInterval(t),8000)})();
+
+/* ===== Сьогодні: новий день, новий виклик ===== */
+const _sp5=spaceHTML;spaceHTML=function(){let h=_sp5();try{const u=(WS.rk&&WS.rk.ui)||{},ar=(u.areas||['blog']),ct=careToday(),pl=WS.rk.plan||[];
+ const chips=ar.map(a=>{const A=OBAREAS.find(x=>x[0]===a);if(!A)return '';const items=pl.filter(p=>p.a===a),dn=items.filter(p=>ct[p.a+'|'+p.t]).length;return `<button class="dch ${items.length&&dn===items.length?'ok':''}" data-view="garden" style="--c:${A[3]}"><i></i><b>${A[1]}</b><small>${items.length?dn+' з '+items.length:'додати'}</small></button>`}).join('');
+ const blk=`<div class="obday"><div class="dh"><h3>Новий день, <em>новий виклик</em></h3><button class="lnk2" data-view="me">Мій профіль →</button></div><div class="dchips">${chips}</div></div>`;
+ h=h.replace('<div class="obrow">',blk+'<div class="obrow">')}catch(e){}return h};
+
+const OBISL='<svg class="isl" viewBox="0 0 520 340" aria-hidden="true">\n<defs><linearGradient id="iTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe28c"/><stop offset="1" stop-color="#ffb020"/></linearGradient>\n<linearGradient id="iSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#df0371"/><stop offset="1" stop-color="#df0371"/></linearGradient>\n<linearGradient id="iWat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee3ff"/><stop offset="1" stop-color="#01c6fc"/></linearGradient></defs>\n<ellipse cx="260" cy="250" rx="240" ry="80" fill="url(#iSide)"/><rect x="20" y="200" width="480" height="50" fill="url(#iSide)"/>\n<ellipse cx="260" cy="200" rx="240" ry="80" fill="url(#iTop)"/>\n<ellipse cx="300" cy="205" rx="110" ry="38" fill="url(#iWat)"/><ellipse cx="300" cy="200" rx="96" ry="30" fill="#f4f2fa" opacity=".5"/>\n<ellipse cx="270" cy="210" rx="16" ry="6" fill="#1291eb" opacity=".5"/><ellipse cx="340" cy="196" rx="12" ry="4.5" fill="#1291eb" opacity=".5"/>\n<ellipse cx="120" cy="230" rx="22" ry="11" fill="#ff6fa3"/><ellipse cx="420" cy="222" rx="18" ry="9" fill="#ff6fa3"/><ellipse cx="96" cy="190" rx="12" ry="6" fill="#ff6fa3"/>\n%F%</svg>';
+function gardenScene(){const g=obG();const pos=[[150,150],[240,120],[400,140],[110,190],[440,180],[200,190],[360,120],[260,170]];let f='';
+ g.plots.forEach((p,i)=>{if(!p.f)return;const [x,y]=pos[i%pos.length],s=60+p.g*.5;f+=`<g transform="translate(${x-s/2} ${y-s+20})"><svg width="${s}" height="${s}" viewBox="0 0 100 100">${flowerSVG(p.f,p.g).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg></g>`});
+ return `<div class="gscene"><div class="cloud3"><img src="${RKI}face-hmara.svg" alt=""><div class="rain"><i></i><i></i><i></i><i></i><i></i></div></div>${OBISL.replace('%F%',f)}<img class="lil3" src="${RKI}face-lilia.svg" alt=""></div>`}
+(function(){const o=SEC.garden;SEC.garden=function(){let h=o();return h.replace('<img class="lil bob" src="'+RKI+'face-kvitka.svg" alt=""></section>','</section>'+gardenScene())}})();
+
+/* ===== ТВІЙ ПЕРСОНАЖ: людина в костюмі квітки, яку вона вирощує ===== */
+const OBSKIN=['#f4f2fa','#ffe28c','#ffb020','#df0371','#7350c0'];
+const OBHAIR=['#2b2931','#16141f','#ffb020','#7350c0','#7350c0','#df0371'];
+function obMe(){RKS();return WS.rk.me=WS.rk.me||{skin:0,hair:0,style:0}}
+function meFlower(){const g=obG(),p=g.plots.filter(x=>x.f).sort((a,b)=>b.g-a.g)[0]||{f:'tulip',g:20};return {F:OBFL.find(x=>x.id===p.f)||OBFL[0],g:p.g}}
+function meSVG(emo,uid){const m=obMe(),{F,g}=meFlower(),sk=OBSKIN[m.skin||0],hc=OBHAIR[m.hair||0],id='me'+(uid||'')+Math.random().toString(36).slice(2,6);
+ const st=g<34?0:g<67?1:2,n=F.k>8?8:Math.max(5,F.k),R=st===0?34:st===1?42:50;let pet='';
+ for(let i=0;i<n;i++){const a=360/n*i;pet+=`<ellipse cx="100" cy="${100-R}" rx="${R*.5}" ry="${R*.62}" transform="rotate(${a} 100 100)" fill="url(#p${id})"/>`}
+ const hood=st===0?`<path d="M56 108 Q52 46 100 40 Q148 46 144 108 Q128 70 100 70 Q72 70 56 108Z" fill="url(#p${id})"/><path d="M100 40 Q104 22 118 18" stroke="${OBC.b}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="122" cy="16" rx="9" ry="6" fill="${OBC.c}"/>`:pet;
+ const ex=emo==='look'?4:emo==='left'?-4:0,ey=emo==='up'?-3:0;
+ const eyes=emo==='happy'?`<path d="M80 104 Q86 98 92 104M108 104 Q114 98 120 104" stroke="#16141f" stroke-width="4" fill="none" stroke-linecap="round"/>`
+  :`<ellipse cx="86" cy="104" rx="8.5" ry="10" fill="#fff"/><ellipse cx="114" cy="104" rx="8.5" ry="10" fill="#fff"/><circle cx="${86+ex}" cy="${105+ey}" r="5" fill="#16141f"/><circle cx="${114+ex}" cy="${105+ey}" r="5" fill="#16141f"/><circle cx="${84+ex}" cy="${102+ey}" r="1.6" fill="#fff"/><circle cx="${112+ex}" cy="${102+ey}" r="1.6" fill="#fff"/>
+   <path d="M76 ${emo==='think'?92:94} Q86 ${emo==='think'?86:90} 94 94M106 94 Q114 ${emo==='think'?86:90} 124 ${emo==='think'?92:94}" stroke="#16141f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ const mouth=emo==='wow'?`<ellipse cx="100" cy="124" rx="5" ry="6" fill="#16141f"/>`:emo==='happy'||emo==='yay'?`<path d="M90 120 Q100 132 110 120Z" fill="#16141f"/>`:emo==='think'?`<path d="M94 124 L106 122" stroke="#16141f" stroke-width="3" stroke-linecap="round"/>`:`<path d="M93 121 Q100 127 107 121" stroke="#16141f" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+ const hair=[`<path d="M60 108 Q56 62 100 60 Q144 62 140 108 Q132 84 114 88 Q100 74 86 88 Q68 84 60 108Z" fill="${hc}"/>`,`<path d="M60 110 Q58 60 100 60 Q142 60 140 110 Q120 76 60 110Z" fill="${hc}"/>`,`<path d="M60 112 Q56 60 100 60 Q144 60 140 112 L132 96 Q100 70 68 96Z" fill="${hc}"/><circle cx="58" cy="114" r="8" fill="${hc}"/><circle cx="142" cy="114" r="8" fill="${hc}"/>`][m.style||0];
+ const arms=emo==='yay'?`<path d="M66 168 C50 160 44 146 42 128M134 168 C150 160 156 146 158 128" stroke="#16141f" stroke-width="6" fill="none" stroke-linecap="round"/>`:`<path d="M66 170 C54 172 46 180 44 190M134 170 C146 172 154 180 156 190" stroke="#16141f" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ return `<svg class="mechr e-${emo||'idle'}" viewBox="0 0 200 250" aria-hidden="true"><defs>
+ <radialGradient id="p${id}" cx=".5" cy=".9" r=".95"><stop offset="0" stop-color="${OBC.y}"/><stop offset=".4" stop-color="${F.c[1]}"/><stop offset="1" stop-color="${F.c[0]}"/></radialGradient>
+ <radialGradient id="s${id}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="d${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F.c[0]}"/><stop offset="1" stop-color="${F.c[1]}"/></linearGradient></defs>
+ <ellipse cx="100" cy="244" rx="44" ry="6" fill="#16141f" opacity=".12"/>
+ <path d="M88 206 L86 238 L76 239M112 206 L114 238 L124 239" stroke="#16141f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ ${arms}<path d="M54 214 Q58 160 100 152 Q142 160 146 214 Q124 202 100 216 Q76 202 54 214Z" fill="url(#d${id})"/><path d="M54 214 Q58 160 100 152 Q142 160 146 214 Q124 202 100 216 Q76 202 54 214Z" fill="url(#s${id})"/>
+ <path d="M62 168 Q100 148 138 168 Q118 182 100 174 Q82 182 62 168Z" fill="${F.c[1]}"/>
+ ${hood}<circle cx="100" cy="104" r="40" fill="${sk}"/><circle cx="100" cy="104" r="40" fill="url(#s${id})"/>${hair}${eyes}
+ <ellipse cx="74" cy="118" rx="7" ry="4" fill="${OBC.m}" opacity=".35"/><ellipse cx="126" cy="118" rx="7" ry="4" fill="${OBC.m}" opacity=".35"/>${mouth}
+ ${st===2?`<path d="M164 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="${OBC.y}" class="spk"/>`:''}</svg>`}
+function meEditor(){const m=obMe();const el=document.createElement('div');el.className='rkset';
+ const draw=()=>{el.innerHTML=`<div class="box"><div class="top3"><span>Мій персонаж</span><button class="x3" data-x="1">×</button></div><h2>Як ти <em>виглядаєш</em>?</h2><p>Твій персонаж одягнений у костюм квітки, яку ти зараз вирощуєш. Квітка росте, і костюм теж</p>
+ <div class="mee"><div class="mep">${meSVG('happy','ed')}</div><div class="mec"><b>Шкіра</b><div class="sw3">${OBSKIN.map((c,i)=>`<button class="${m.skin===i?'on':''}" data-sk="${i}" style="background:${c}"></button>`).join('')}</div>
+ <b>Колір волосся</b><div class="sw3">${OBHAIR.map((c,i)=>`<button class="${m.hair===i?'on':''}" data-hc="${i}" style="background:${c}"></button>`).join('')}</div>
+ <b>Зачіска</b><div class="seg3">${['Чубчик','Боковий','Пучки'].map((t,i)=>`<button class="${(m.style||0)===i?'on':''}" data-hs="${i}">${t}</button>`).join('')}</div></div></div>
+ <div class="nav3"><span></span><button class="nx" data-ok="1">Готово</button></div></div>`};draw();document.body.appendChild(el);
+ el.onclick=e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;if(D.x||D.ok){try{saveWS()}catch(x){}el.remove();renderApp();return}if(D.sk)m.skin=+D.sk;if(D.hc)m.hair=+D.hc;if(D.hs)m.style=+D.hs;draw()}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-meedit]'))meEditor()});
+
+/* персонаж людини: у привітанні, профілі, саду і в чаті */
+const _sp6=spaceHTML;spaceHTML=function(){let h=_sp6();try{h=h.replace(/<button class="rkt-av"[^>]*>[\s\S]*?<\/button>/,'<button class="rkt-av meav2" data-meedit="1" aria-label="Мій персонаж">'+meSVG('look','t')+'</button>')}catch(e){}return h};
+(function(){const o=SEC.me;SEC.me=function(){let h=o();return h.replace(/<div class="ring">[\s\S]*?<\/div><div class="mepet">/,'<button class="ring me3" data-meedit="1">'+meSVG('happy','p')+'</button><div class="mepet">')}})();
+(function(){const o=gardenScene;gardenScene=function(){return o().replace('<img class="lil3" src="'+RKI+'face-lilia.svg" alt="">','<div class="me3g" data-meedit="1">'+meSVG('yay','g')+'</div><img class="lil3" src="'+RKI+'face-lilia.svg" alt="">')}})();
+
+/* чат як діалог: помічник зліва, твій персонаж справа з емоціями */
+function meEmo(t){t=(t||'').toLowerCase();if(/так|супер|дякую|клас|ура|готово/.test(t))return 'happy';if(/страшно|боюсь|не хочу|втом/.test(t))return 'think';if(/стратег|план|розпаков|сценар/.test(t))return 'wow';return 'look'}
+(function(){const once=()=>{const b=document.querySelector('.obchat');if(!b||b._me)return;b._me=1;
+ const st=document.createElement('div');st.className='obc-stage';st.innerHTML='<div class="sa"><img alt=""></div><div class="sb"></div>';b.querySelector('.obc-m').before(st);
+ const upd=(emo)=>{const av=b.querySelector('.obc-av img');st.querySelector('.sa img').src=av?av.src:'';st.querySelector('.sb').innerHTML=meSVG(emo||'look','c')};upd('look');
+ new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(!(n.classList&&n.classList.contains('msg'))||n._d)return;n._d=1;if(n.classList.contains('me')){const e=meEmo(n.textContent);n.insertAdjacentHTML('beforeend','<span class="mav">'+meSVG(e,'m')+'</span>');upd(e)}else if(!n.classList.contains('typing')){const av=b.querySelector('.obc-av img');n.insertAdjacentHTML('afterbegin','<span class="aav"><img src="'+(av?av.src:'')+'" alt=""></span>');setTimeout(()=>upd(/[!?]/.test(n.textContent)?'happy':'look'),400)}}))}).observe(b.querySelector('.obc-m'),{childList:true});
+ new MutationObserver(()=>{st.querySelector('.sa img').src=(b.querySelector('.obc-av img')||{}).src||''}).observe(b.querySelector('.obc-av img'),{attributes:true,attributeFilter:['src']})};
+ const o=obChat.open;obChat.open=function(){o.apply(this,arguments);once()}})();
+
+/* результати → нові добрива: залетів рілс, заявка, продаж */
+const OBWINS=[['reel','Вірусний рілс','Перегляди і посилання на рілс','Добриво «Вірусне»',4,3,30],['lead','Нова заявка','Від кого і звідки прийшла','Добриво «Дощ заявок»',3,2.5,15],['sale','Продаж','Сума або що купили','Еліксир «Перша оплата»',5,3.5,40],['subs','Нові підписники','Скільки прийшло за тиждень','Добриво «Своїх людей»',3,2,10]];
+function SEC_wins(){RKS();const W=WS.rk.wins=WS.rk.wins||[];return `<section class="pbx wins"><div class="ph3"><h3>Твої результати</h3><small>за кожен результат Ліля відкриває нове добриво</small></div>
+ <div class="wgrid">${OBWINS.map(w=>`<button class="wbt" data-win="${w[0]}"><b>${w[1]}</b><small>${w[3]}</small><em>+${w[6]} 💧</em></button>`).join('')}</div>
+ ${W.length?`<div class="wlist">${W.slice(0,5).map(x=>`<div><b>${esc(x.n)}</b><span>${esc(x.v)}</span>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">посилання</a>`:''}<small>${x.d}</small></div>`).join('')}</div>`:''}</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-win]');if(!b)return;const w=OBWINS.find(x=>x[0]===b.dataset.win);const el=document.createElement('div');el.className='rkset';
+ el.innerHTML=`<div class="box"><div class="top3"><span>Результат · ${w[1]}</span><button class="x3" data-x="1">×</button></div><h2>Ура, <em>${w[1].toLowerCase()}</em>!</h2><p>Залий статистику і дай посилання. Ліля відкриє «${w[3]}», і твоя квітка виросте швидше</p>
+ <div class="ff"><label>${w[2]}<input name="v" placeholder="Напр. 48 000 переглядів"></label><label>Посилання<input name="u" placeholder="https://instagram.com/reel/…"></label></div><div class="nav3"><span></span><button class="nx" data-ok="1">Отримати добриво</button></div><img class="pk" src="${RKI}face-lilia.svg" alt=""></div>`;document.body.appendChild(el);
+ el.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;if(t.dataset.x){el.remove();return}if(!t.dataset.ok)return;const v=el.querySelector('[name=v]').value.trim(),u=el.querySelector('[name=u]').value.trim();if(!v){toast('Напиши хоча б цифру');return}
+  RKS();const g=obG();(WS.rk.wins=WS.rk.wins||[]).unshift({k:w[0],n:w[1],v,u,d:today()});g.bonus+=w[6];g.fert=w[4];g.fertX=w[5];try{saveWS()}catch(x){}el.remove();renderApp();toast(w[3]+' відкрито! Полий квітку')}});
+(function(){const o=SEC.garden;SEC.garden=function(){return o().replace('<section class="pbx"><div class="ph3"><h3>Грядки</h3>',SEC_wins()+'<section class="pbx"><div class="ph3"><h3>Грядки</h3>')}})();
+
+/* ===== ПОВІДОМЛЕННЯ: групи, підписки, особисті чати, стікери ===== */
+const OBST=['ura','vogon','dyakuyu','poruch','go','trymaysia','klas','pyshy','virus','oplata','obiimy','vydykh'];
+const OBGR=[['g:all','Вітальня ob.','усі учасники','face-hmara'],['g:blog','Блогвартс · навчання','учні курсу','face-pyt'],['g:start','Новачки','перші кроки','face-lilia'],['g:rdug','РДУГ-клуб','без сорому і тиску','face-bug'],['g:wins','Перемоги','вірусні рілс і оплати','face-ronbi']];
+S.obm=S.obm||{chat:'g:all',msgs:{},people:null,follows:null};
+function obUid(){return (S.me&&S.me.id)||'me'}
+function obMyName(){return (WS.prof&&WS.prof.name)||'Я'}
+function obLocal(){try{return JSON.parse(localStorage.getItem('ob_msgs')||'{}')}catch(e){return {}}}
+function obLocalSave(m){try{localStorage.setItem('ob_msgs',JSON.stringify(m))}catch(e){}}
+async function obMsgLoad(chat){const M=S.obm.msgs;M[chat]=M[chat]||(obLocal()[chat]||[]);if(typeof sb!=='undefined'&&sb&&S.me){try{const r=await sb.from('ob_msgs').select('*').eq('chat',chat).order('created_at',{ascending:true}).limit(200);if(!r.error&&r.data)M[chat]=r.data.map(x=>({id:x.id,u:x.sender,n:x.sender_name,t:x.body,st:x.sticker,at:x.created_at}))}catch(e){}}
+ if(!M[chat].length&&chat==='g:all')M[chat]=[{u:'bot',n:'Дощик',t:'Привіт! Це вітальня ob.content. Розкажи, чим займаєшся, і познайомся зі своїми людьми',st:'poruch',at:new Date().toISOString()}];
+ if(S.view==='msgs')renderApp()}
+async function obPeople(){if(S.obm.people)return;S.obm.people=[];S.obm.follows=new Set(JSON.parse(localStorage.getItem('ob_follows')||'[]'));
+ if(typeof sb!=='undefined'&&sb&&S.me){try{const r=await sb.from('profiles').select('id,name,instagram').limit(60);if(!r.error&&r.data)S.obm.people=r.data.filter(p=>p.id!==S.me.id)}catch(e){}
+  try{const f=await sb.from('ob_follows').select('followee').eq('follower',S.me.id);if(!f.error&&f.data)f.data.forEach(x=>S.obm.follows.add(x.followee))}catch(e){}}
+ if(S.view==='msgs')renderApp()}
+function dmKey(a){const b=obUid();return 'dm:'+[a,b].sort().join(':')}
+function SEC_msgs(){obPeople();const c=S.obm.chat;if(!S.obm.msgs[c])obMsgLoad(c);const M=S.obm.msgs[c]||[],P=S.obm.people||[],F=S.obm.follows||new Set();
+ const gr=OBGR.find(g=>g[0]===c),pp=c.startsWith('dm:')?P.find(p=>dmKey(p.id)===c):null,title=gr?gr[1]:pp?(pp.name||'Учасниця'):'Чат';
+ const list=`<div class="mlist3"><div class="mls">Групи</div>${OBGR.map(g=>`<button class="mi ${c===g[0]?'on':''}" data-mchat="${g[0]}"><img src="${RKI}${g[3]}.svg" alt=""><span><b>${g[1]}</b><small>${g[2]}</small></span></button>`).join('')}
+  <div class="mls">Мої люди</div>${P.filter(p=>F.has(p.id)).map(p=>`<button class="mi ${c===dmKey(p.id)?'on':''}" data-mchat="${dmKey(p.id)}"><span class="pav">${esc((p.name||'У').slice(0,1))}</span><span><b>${esc(p.name||'Учасниця')}</b><small>${esc(p.instagram||'')}</small></span></button>`).join('')||'<p class="hint">Підпишись на когось нижче, і тут з’явиться особистий чат</p>'}
+  <div class="mls">Учасники</div>${P.filter(p=>!F.has(p.id)).slice(0,20).map(p=>`<div class="mp"><span class="pav">${esc((p.name||'У').slice(0,1))}</span><b>${esc(p.name||'Учасниця')}</b><button class="pill sm" data-follow="${p.id}">Підписатися</button></div>`).join('')||'<p class="hint">Учасники з’являться, коли спільнота запуститься</p>'}</div>`;
+ const msgs=M.map(m=>{const mine=m.u===obUid();return `<div class="mm ${mine?'me':''}">${mine?'':`<span class="pav">${m.u==='bot'?`<img src="${RKI}face-hmara.svg" alt="">`:esc((m.n||'У').slice(0,1))}</span>`}<div><small>${mine?'':esc(m.n||'')}</small>${m.st?`<img class="stk" src="${ROOT}img/ob/st/${m.st}.svg" alt="${m.st}">`:''}${m.t?`<p>${esc(m.t)}</p>`:''}</div>${mine?`<span class="mav">${meSVG('happy','mm')}</span>`:''}</div>`}).join('');
+ return `${wtop('msgs',{proj:false,title:'Повідомлення'})}<div class="obmsg">${list}<section class="mchat glass"><div class="mhd"><b>${esc(title)}</b><small>${gr?gr[2]:'особистий чат'}</small></div><div class="mbody" id="mbody">${msgs}</div>
+ <div class="stk3" id="stk3" hidden>${OBST.map(s=>`<button data-stk="${s}"><img src="${ROOT}img/ob/st/${s}.svg" alt="${s}"></button>`).join('')}</div>
+ <form class="mform" id="mform"><button type="button" class="stb" data-stkt="1" aria-label="Стікери"><img src="${ROOT}img/ob/st/ura.svg" alt=""></button><input id="mtext" placeholder="Напиши своїм людям…" autocomplete="off"><button class="obc-s" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></section></div>`}
+SEC.msgs=SEC_msgs;
+async function obSend(t,st){const c=S.obm.chat,m={u:obUid(),n:obMyName(),t:t||'',st:st||'',at:new Date().toISOString()};(S.obm.msgs[c]=S.obm.msgs[c]||[]).push(m);const L=obLocal();L[c]=S.obm.msgs[c].slice(-200);obLocalSave(L);renderApp();setTimeout(()=>{const b=document.getElementById('mbody');b&&(b.scrollTop=b.scrollHeight)},30);
+ if(typeof sb!=='undefined'&&sb&&S.me){try{await sb.from('ob_msgs').insert({chat:c,sender:S.me.id,sender_name:m.n,body:m.t,sticker:m.st})}catch(e){}}}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-mchat]');if(a){S.obm.chat=a.dataset.mchat;obMsgLoad(S.obm.chat);renderApp();return}
+ const s=e.target.closest('[data-stk]');if(s){obSend('',s.dataset.stk);return}
+ const t=e.target.closest('[data-stkt]');if(t){const p=document.getElementById('stk3');p.hidden=!p.hidden;return}
+ const f=e.target.closest('[data-follow]');if(f){const id=f.dataset.follow;S.obm.follows.add(id);try{localStorage.setItem('ob_follows',JSON.stringify([...S.obm.follows]))}catch(x){}if(typeof sb!=='undefined'&&sb&&S.me){try{await sb.from('ob_follows').upsert({follower:S.me.id,followee:id})}catch(x){}}toast('Підписка є! Тепер можна писати в особисті');renderApp()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='mform')return;e.preventDefault();const i=document.getElementById('mtext'),t=i.value.trim();if(!t)return;i.value='';obSend(t)});
+WORKT[0][1].push(['msgs','Повідомлення']);WDESC.msgs='Групи, свої люди і стікери';OBV2C.msgs='doshchyk';
+Object.assign(IC,{msgs:'<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5h-1z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>'});
 
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}

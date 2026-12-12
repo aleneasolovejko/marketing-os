@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ronbi Konbi · місце, де креатив може видихнути</title>
-<meta name="description" content="Застосунок для творчих людей: план на день, ідеї, навчання, клієнти і спільнота. Чотири помічники, які слухають, бережуть ідеї й ведуть тебе крок за кроком">
+<title>ob.content · блогінг для творчих людей</title>
+<meta name="description" content="ob.content допомагає творчим людям системно вести блог і отримувати з нього клієнтів. AI-помічники роблять стратегію, контент-план і сценарії, а планер зроблений і для людей з РДУГ">
 <meta name="theme-color" content="#f6f4fb">
-<link rel="icon" href="img/rk/r-mark.svg"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/ob/ob.svg"><link rel="apple-touch-icon" href="img/icon-180.png">
 <script>try{if(localStorage.getItem('rk_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
@@ -38,7 +38,7 @@ html.dark{--ink:#f3f0ff;--ink2:#a9a3c4;--bg:#0e0c18;--card:#19162b;--line:rgba(2
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{overflow-x:hidden}
-body{background:var(--bg);color:var(--ink);font:300 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;transition:background .5s,color .5s}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Onest",system-ui,sans-serif;transition:background .5s,color .5s}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{max-width:100%;display:block}
 h1,h2,h3,h4,.f{font-family:"Onest",system-ui,sans-serif;letter-spacing:-.04em;font-weight:700}
@@ -68,8 +68,7 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.03em}
 
 /* nav */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,100% - 24px);z-index:50;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 22px;border-radius:99px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line)}
-.nav .logo img{height:34px;width:auto}
-html.dark .nav .logo img{filter:brightness(0) invert(1)}
+.logo{display:flex;align-items:baseline;gap:3px;color:var(--ink)}.logo .obl{height:30px;width:auto}.logo b{font:800 25px/1 "Onest";letter-spacing:-.045em}
 .nav nav{display:flex;gap:26px;margin-left:auto;font:500 15px "Onest"}
 .nav nav a{opacity:.7;transition:opacity .2s}.nav nav a:hover{opacity:1}
 .nav .btn{padding:13px 20px;font-size:15px}
@@ -112,6 +111,8 @@ html.dark .stage{background:radial-gradient(60% 50% at 20% 20%,hsl(198 70% 25%),
 .stage .s3{width:30%;left:36%;top:30%}
 .stage .s4{width:22%;right:4%;top:44%}
 .stage .s5{width:36%;left:4%;bottom:4%}
+.stage .s6{width:17%;left:6%;top:52%}
+.stage .s7{width:19%;left:30%;top:62%}
 .say{position:absolute;left:46%;top:12%;background:var(--ink);color:var(--bg);font:700 clamp(16px,1.8vw,24px) "Onest";letter-spacing:-.03em;padding:12px 22px;border-radius:99px;transform:rotate(-8deg);z-index:3}
 .say:after{content:"";position:absolute;left:24px;bottom:-9px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .loop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -325,7 +326,7 @@ html.dark .finbox{background:radial-gradient(50% 60% at 20% 20%,hsl(198 70% 22%)
 .crowd>div:nth-child(1){width:15%}.crowd>div:nth-child(2){width:11%}.crowd>div:nth-child(3){width:20%;margin-bottom:-2%}.crowd>div:nth-child(4){width:13%}.crowd>div:nth-child(5){width:16%}
 footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font:400 14px "Onest";color:var(--ink2)}
-footer img{height:40px;width:auto}html.dark footer img{filter:brightness(0) invert(1)}
+
 
 /* moving lines */
 #main{position:relative;overflow-x:clip}
@@ -335,6 +336,40 @@ footer img{height:40px;width:auto}html.dark footer img{filter:brightness(0) inve
 .wave{position:absolute;left:0;width:100%;height:120px;pointer-events:none;z-index:1}
 .wave path{fill:none;stroke-width:16;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
 .wave.in path{stroke-dashoffset:0}
+
+
+/* ob.content */
+.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.aib{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.aib span{font:500 14px "Onest";padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.glass{background:color-mix(in srgb,var(--card) 60%,transparent)!important;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid color-mix(in srgb,#fff 60%,transparent)}
+html.dark .glass{border-color:rgba(255,255,255,.1)}
+.chatdemo{border-radius:32px;padding:22px;display:grid;gap:10px;box-shadow:var(--sh);background:radial-gradient(60% 60% at 90% 0%,hsl(44 100% 85% / .7),transparent 70%),radial-gradient(60% 60% at 0% 100%,hsl(258 80% 88% / .7),transparent 70%)!important}
+.ch3h{display:flex;align-items:center;gap:12px;margin-bottom:6px}.ch3h .av{width:60px;flex:none;animation:tk .35s ease-in-out infinite alternate}.ch3h b{display:block;font:800 20px "Onest";letter-spacing:-.03em}.ch3h small{font:400 13px "Onest";color:var(--ink2)}
+@keyframes tk{to{transform:scale(1.05,.95) rotate(2deg)}}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font:500 12px "Onest";background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:99px}.live i{width:7px;height:7px;border-radius:50%;background:#f70358;animation:pl 1s infinite}@keyframes pl{50%{opacity:.2}}
+.chatdemo .typing{display:flex;gap:5px;padding:12px 14px;background:var(--card);border-radius:18px;width:fit-content}.chatdemo .typing i{width:8px;height:8px;border-radius:50%;background:#7350c0;animation:dt 1s infinite}.chatdemo .typing i:nth-child(2){animation-delay:.15s}.chatdemo .typing i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-4px);opacity:.4}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.duo .job.big{grid-column:auto}.duo .job.big .demo{max-width:62%}.duo .job.big .pic{width:40%}
+.team8{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.tm3{border-radius:24px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tm3 .pic{width:78%;max-width:110px;height:100px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}.tm3 .pic .chr{max-height:100px;width:auto}
+.tm3 b{font:800 20px "Onest";letter-spacing:-.03em}.tm3 span{font:500 12px "Onest";opacity:.7}.tm3 p{font:400 13px/1.35 "Onest";margin-top:6px}
+.rdbox{border-radius:40px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;position:relative;overflow:hidden;background:radial-gradient(70% 70% at 100% 0%,hsl(22 100% 88% / .8),transparent 70%),radial-gradient(60% 70% at 0% 100%,hsl(198 100% 88% / .8),transparent 70%)!important}
+.rdbox p{color:var(--ink2);margin-top:14px}
+.rdl{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}.rdl div{background:var(--card);border-radius:22px;padding:18px}.rdl b{display:block;font:700 17px "Onest";letter-spacing:-.02em;margin-bottom:4px}.rdl span{font:400 14px/1.4 "Onest";color:var(--ink2)}
+.rdc{position:absolute;width:90px;right:24px;top:20px}
+.mmap{position:relative;height:calc(100% - 56px);margin-top:8px}.mmap svg{position:absolute;inset:0;width:100%;height:100%}.mmap path{fill:none;stroke:#7350c0;stroke-width:2.5;opacity:.6}
+.mmap span{position:absolute;transform:translate(-50%,-50%);font:600 12px "Onest";padding:7px 10px;border-radius:12px;background:var(--card);white-space:nowrap;z-index:2}
+.mmap .r0{left:50%;top:50%;background:var(--hot);color:#fff;font-weight:800}.mmap .r1{left:22%;top:20%}.mmap .r2{left:78%;top:20%}.mmap .r3{left:22%;top:80%}.mmap .r4{left:78%;top:80%}
+@media(max-width:1000px){.aigrid,.duo,.rdbox{grid-template-columns:1fr}.team8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.team8{grid-template-columns:repeat(2,minmax(0,1fr))}.rdl{grid-template-columns:1fr}.rdbox{padding:26px}.rdc{width:60px}.duo .job.big .demo{max-width:100%}.duo .job.big .pic{width:30%;top:16px;bottom:auto;right:12px}}
+
+/* глянцевий 3D і світлові вихори */
+.chr{filter:drop-shadow(0 14px 18px rgba(115,80,192,.3)) drop-shadow(0 2px 0 rgba(255,255,255,.4))}
+.stage:before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,transparent 0 10%,rgba(247,3,88,.35) 14%,transparent 20%,transparent 40%,rgba(1,198,252,.35) 46%,transparent 52%,transparent 70%,rgba(255,198,56,.4) 76%,transparent 82%);-webkit-mask:radial-gradient(circle,transparent 30%,#000 31%,#000 33%,transparent 34%,transparent 44%,#000 45%,#000 47%,transparent 48%,transparent 58%,#000 59%,#000 61%,transparent 62%);mask:radial-gradient(circle,transparent 30%,#000 31%,#000 33%,transparent 34%,transparent 44%,#000 45%,#000 47%,transparent 48%,transparent 58%,#000 59%,#000 61%,transparent 62%);animation:swirl 14s linear infinite;pointer-events:none}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.job,.tm3,.bx,.wc,.pl,.sn{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -8px 18px rgba(22,20,31,.06),0 20px 40px -28px rgba(115,80,192,.6)}
 
 @media(max-width:1000px){
 .hero .w,.chaos .w,.mods{grid-template-columns:1fr}
@@ -347,7 +382,7 @@ footer img{height:40px;width:auto}html.dark footer img{filter:brightness(0) inve
 }
 @media(max-width:640px){
 body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
-.nav{padding-left:16px}.nav .logo img{height:28px}.nav .btn.hot{display:none}
+.nav{padding-left:16px}.logo .obl{height:24px}.logo b{font-size:20px}.nav .btn.hot{display:none}
 .team,.bento,.who,.plans,.soon,.st3{grid-template-columns:1fr}.job.big,.b-mood,.b-cli{grid-column:auto}
 .b-day,.b-board{grid-row:auto}.bento{grid-auto-rows:auto}.bx{min-height:190px}
 .job{min-height:330px}.job.big .demo{max-width:100%}.job.big .pic{width:34%;bottom:auto;top:20px;right:14px}
@@ -366,9 +401,9 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 </style>
 </head>
 <body>
-<header class="nav"><a class="logo" href="./"><img src="img/rk/ronbikonbi.svg" alt="Ronbi Konbi"></a>
-<nav><a href="#team">Помічники</a><a href="#inside">Можливості</a><a href="#who">Для кого</a><a href="#plans">Тарифи</a><a href="#faq">Питання</a></nav>
-<button class="tgl" id="tgl" aria-label="Світла чи темна тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><a class="in-btn" href="app/">Увійти</a><a class="btn hot" href="#plans">Обрати тариф</a></header>
+<header class="nav"><a class="logo" href="./" aria-label="ob.content"><img class="obl" src="img/ob/ob.svg" alt="ob."><b>content</b></a>
+<nav><a href="#ai">AI-помічники</a><a href="#team">Команда</a><a href="#inside">Можливості</a><a href="#plans">Тарифи</a><a href="#faq">Питання</a></nav>
+<button class="tgl" id="tgl" aria-label="Світла чи темна тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><a class="in-btn" href="app/">Увійти</a><a class="btn hot" href="app/">Створити свій простір</a></header>
 
 <main id="main">
 <svg class="thread" id="thread" aria-hidden="true"><defs>
@@ -381,10 +416,10 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="hero" id="top">
  <div class="w">
   <div class="rv">
-   <span class="ch"><b>01</b>Для творчих спеціалістів і експертів</span>
-   <h1><span class="lt">Місце, де креатив</span> може <span class="gr">видихнути</span></h1>
-   <p class="lead">План на день, ідеї, навчання, клієнти і спільнота своїх людей в одному застосунку. А поруч чотири помічники, які слухають, бережуть ідеї й ведуть тебе крок за кроком</p>
-   <div class="row"><a class="btn hot" href="app/">Почати безкоштовно <span class="ar">→</span></a><a class="btn line" href="#team">Познайомитись з командою</a></div>
+   <span class="ch"><b>01</b>Блогінг для творчих людей</span>
+   <h1><span class="lt">Твоя творчість</span> має приносити <span class="gr">гроші</span></h1>
+   <p class="lead">Художник не має голодати! ob.content допомагає вести блог системно і отримувати з нього клієнтів, навіть якщо ти не розбираєшся в маркетингу. AI-помічники роблять стратегію, контент-план і сценарії за тебе, а планер зроблений і для людей з РДУГ</p>
+   <div class="row"><a class="btn hot" href="app/">Створити свій простір <span class="ar">→</span></a><a class="btn line" href="#ai">Як працюють помічники</a></div>
   </div>
   <div class="herox">
    <div class="stage rv" id="stage">
@@ -432,45 +467,27 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <circle cx="60" cy="34" r="18" fill="#16141f"/>
 <g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
 </svg></div>
- <div class="s s5 bob d1" style="display:none"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <div class="s s6 bob d1"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div>
+ <div class="s s7 bob d2"><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
 </svg></div>
 </div>
-   <div class="ai rv" id="ai">
-    <div class="top"><div class="av"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div><div><b>Ронбі слухає</b>скажи або напиши, а я розкладу це на кроки</div></div>
-    <h3>Що в тебе сьогодні на думці?</h3>
-    <form class="vpill" id="ask"><input id="askq" placeholder="Скажи Ронбі…" aria-label="Твоє питання"><button type="button" class="mic" id="mic" aria-label="Надиктувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bars"><i></i><i></i><i></i></span></button><button class="go" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
-    <div class="chips"><button data-say="Спланувати мій день">Спланувати день</button><button data-say="Записати ідею для рілс">Записати ідею</button><button data-say="Знайти перших клієнтів">Знайти клієнтів</button></div>
-    <div class="reply" id="reply"></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<div class="mq" aria-hidden="true"><div class="tr"><span>місце, де можна видихнути</span><div class="mk "><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gr">креатив + система</span><div class="mk d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+   <div class="ai glass rv" id="ai0">
+    <div class="top"><div class="av"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
 <defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
 <path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
@@ -481,7 +498,38 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
 <ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
 <path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span>ти не одна</span><div class="mk d2"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
+</svg></div><div><b>Конбі слухає</b>скажи, що треба, і я зроблю це з тобою</div></div>
+    <h3>Що зробимо сьогодні?</h3>
+    <form class="vpill" id="ask"><input id="askq" placeholder="Напр. «склади мені стратегію»" aria-label="Твоє питання"><button type="button" class="mic" id="mic" aria-label="Надиктувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bars"><i></i><i></i><i></i></span></button><button class="go" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+    <div class="chips"><button data-say="Склади мені стратегію">Стратегія</button><button data-say="Зроби контент-план на тиждень">Контент-план</button><button data-say="Напиши сценарій рілс">Сценарій рілс</button></div>
+    <div class="reply" id="reply"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr"><span>художник не має голодати</span><div class="mk "><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
+<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
+<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
+<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
+<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
+<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gr">твоя творчість приносить гроші</span><div class="mk d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span>планер для РДУГ</span><div class="mk d2"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
 <defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
 <g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
 <g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
@@ -490,7 +538,157 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
 <ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
 <path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gs">твої ідеї мають місце</span><div class="mk d3"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
+</svg></div><span class="gs">AI-помічники всюди</span><div class="mk d3"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><span>художник не має голодати</span><div class="mk "><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
+<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
+<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
+<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
+<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
+<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gr">твоя творчість приносить гроші</span><div class="mk d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span>планер для РДУГ</span><div class="mk d2"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
+<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
+<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
+<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
+<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
+<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gs">AI-помічники всюди</span><div class="mk d3"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div></div></div>
+
+<section class="sec chaos" id="today">
+ <div class="rib" data-s="-0.2" data-r="8" style="left:-70px;top:40px;width:150px"><img src="img/rk/rib-purple.svg" alt=""></div>
+ <div class="w">
+  <div class="sh rv" style="margin:0">
+   <span class="ch"><b>02</b>Знайомо?</span>
+   <h2>Ідеї в нотатках, стратегія в голові, <span class="lt">а клієнтів усе немає</span></h2>
+   <p>Ти робиш красиво, але блог живе ривками: тиждень щодня, потім місяць тиші. Гортай нижче, і все збереться в один спокійний день</p>
+  </div>
+  <div class="desk" id="desk"><span class="lbl">твій звичайний вівторок</span>
+   <div class="card"><h4 class="t0">Сьогодні <small>ob.content</small></h4><div class="it" style="--x:-40px;--y:-150px;--r:-8deg;--c:#ff7e31"><i></i><span>Ідея для рілс про мій процес</span><em>нотатки</em></div><div class="it" style="--x:90px;--y:-40px;--r:7deg;--c:#f70358"><i></i><span>Клієнтка чекає відповідь з четверга</span><em>директ</em></div><div class="it" style="--x:-70px;--y:70px;--r:-5deg;--c:#1291eb"><i></i><span>Стратегія, яку я так і не написала</span><em>голова</em></div><div class="it" style="--x:60px;--y:150px;--r:9deg;--c:#7350c0"><i></i><span>План на тиждень, який я кинула</span><em>Notion</em></div><div class="it" style="--x:-20px;--y:230px;--r:-11deg;--c:#ffc638"><i></i><span>Спорт і вода «з понеділка»</span><em>знову</em></div></div>
+   <div class="peekr bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec aisec" id="ai" style="padding-top:40px">
+ <svg class="wave" style="top:0" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path stroke="url(#wg1)" d="M-20 60 C 150 10, 300 110, 460 60 S 760 10, 920 60 S 1220 110, 1420 50"/></svg>
+ <div class="w">
+  <div class="aigrid">
+   <div class="sh rv" style="margin:0"><span class="ch"><b>03</b>AI-помічники</span><h2>Ти розповідаєш один раз. <span class="lt">Далі помічники роблять за тебе</span></h2><p>На старті заповнюєш коротку анкету про себе і свій проєкт. Потім просто кажеш голосом «склади стратегію», «зроби розпаковку», «дай ідеї для рілс», і персонаж робить це за готовими конструкторами. Як розмова з живою людиною, тільки без осуду і в будь-який час</p>
+   <div class="aib"><span>Стратегія</span><span>Розпаковка</span><span>Контент-план</span><span>Сценарії рілс</span><span>Ідеї</span><span>План дня</span><span>Підтримка</span></div></div>
+   <div class="chatdemo glass rv"><div class="ch3h"><div class="av"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><div><b>Конбі</b><small>AI-помічник · система і стратегія</small></div><span class="live"><i></i>говорить</span></div>
+    <div class="bub me">Склади мені стратегію, я малюю портрети на замовлення</div>
+    <div class="bub">Склала! Позиціонування: портрети, які дарують емоцію, для тих, хто шукає подарунок зі змістом. Рубрики: історії замовників, процес, до і після, м’який продаж</div>
+    <div class="bub">Записати в конструктор і поставити публікації в план на тиждень?</div>
+    <div class="bub me">Так!</div>
+    <div class="typing"><i></i><i></i><i></i></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="team" style="padding-top:40px">
+ <div class="w">
+  <div class="sh rv"><span class="ch"><b>04</b>Команда</span><h2>ob. <span class="lt">це</span> rOnBi <span class="lt">+</span> kOnBi</h2><p>Назва народилася з імен двох головних помічників. Ронбі відповідає за потік ідей і творчість, Конбі за структуру і систему. Разом вони точка опори, де креатив і порядок працюють як одне ціле. А поруч ще шестеро, у кожного своя робота</p></div>
+  <div class="duo">
+   <div class="job big j1 rv"><span class="no">rOnBi · творчість</span><h3>Ронбі</h3><span class="rl">Ідеї, контент, голос</span>
+    <div class="demo"><div class="bub me">Не знаю, що знімати</div><div class="bub">Зніми 10 секунд процесу без слів, а в кінці покажи результат. Ось ще 4 ідеї!</div></div><div class="pic bob"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
+<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
+<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
+<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
+<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
+<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg></div></div>
+   <div class="job big j2 rv"><span class="no">kOnBi · система</span><h3>Конбі</h3><span class="rl">Стратегія, розпаковка, план</span>
+    <div class="demo"><div class="bub me">Допоможи зі стратегією</div><div class="bub">П’ять питань, і в тебе буде позиціонування, рубрики і ритм публікацій</div></div><div class="pic bob d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div></div>
+  </div>
+  <div class="team8"><div class="tm3 j1 rv"><div class="pic bob"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
+<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
+<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
+<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
+<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
+<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg></div><b>Ронбі</b><span>ідеї і творчість</span><p>Ловить ідеї голосом, дає теми для рілс, допомагає з контентом</p></div><div class="tm3 j2 rv"><div class="pic bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
+<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
+<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
+<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
+<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
+<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
+<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
+<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><b>Конбі</b><span>система і стратегія</span><p>Складає стратегію, розпаковку і контент-план з твоєї анкети</p></div><div class="tm3 j3 rv"><div class="pic bob"><img class="chr" src="img/rk/face-lilia.svg" alt=""></div><b>Ліля</b><span>твій сад</span><p>Росте, коли ти виконуєш свій план: блог, спорт, їжа, установки</p></div><div class="tm3 j4 rv"><div class="pic bob"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
 <defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
 <ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
@@ -498,7 +696,54 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
 <circle cx="60" cy="34" r="18" fill="#16141f"/>
 <g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
-</svg></div><span>місце, де можна видихнути</span><div class="mk "><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+</svg></div><b>Сонька</b><span>маршрут дня</span><p>Один фокус на день і м’які нагадування, без сорому</p></div><div class="tm3 j5 rv"><div class="pic bob"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
+<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
+<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
+<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
+<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
+<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><b>Дощик</b><span>клієнти і гроші</span><p>Приносить дощ із заявок: директ, кодові слова, продажі</p></div><div class="tm3 j1 rv"><div class="pic bob"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><b>Іскра</b><span>настрій і підтримка</span><p>Щоденник, страх проявлятися, синдром самозванця</p></div><div class="tm3 j3 rv"><div class="pic bob"><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><b>Питайко</b><span>уроки і квізи</span><p>Короткі уроки, конспект і квіз щотижня</p></div><div class="tm3 j2 rv"><div class="pic bob"><svg class="chr oliv" viewBox="-30 -10 190 230" aria-hidden="true">
+<defs><linearGradient id="gOl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b8cff"/><stop offset=".35" stop-color="#ff7ab6"/><stop offset=".65" stop-color="#ff4b3e"/><stop offset="1" stop-color="#b38cff"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:30px 100px"><path d="M30 100 C10 96 -6 84 -14 64" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:110px 100px"><path d="M110 100 C130 96 142 84 148 66" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<rect x="30" y="20" width="80" height="140" rx="10" fill="url(#gOl)"/>
+<rect x="30" y="8" width="80" height="26" rx="10" fill="#ffd1e6"/>
+<path d="M30 160 L70 212 L110 160 Z" fill="#fde7f1"/><path d="M58 196 L70 212 L82 196 Z" fill="#16141f"/>
+<g class="eye " style="transform-origin:56px 74px"><ellipse cx="56" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 56 74)"/><circle class="pup" cx="56" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="53.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:86px 74px"><ellipse cx="86" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 86 74)"/><circle class="pup" cx="86" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="83.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M60 100 Q71 110 82 100" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><b>Олівчик</b><span>тексти і сценарії</span><p>Хуки, сценарії рілс, дописи, які продають м’яко</p></div></div>
+ </div>
+</section>
+
+<div class="mq rev" aria-hidden="true"><div class="tr"><span class="gk">уроки по блогінгу</span><div class="mk "><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span>квіз тижня</span><div class="mk d2"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
 <defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
 <g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
@@ -508,27 +753,75 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
 <ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
 <path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gr">креатив + система</span><div class="mk d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
-<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
-<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
-<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
-<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
-<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
-<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
-<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span>ти не одна</span><div class="mk d2"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
-<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
-<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
-<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
-<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
-<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
-<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gs">твої ідеї мають місце</span><div class="mk d3"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
+</svg></div><span class="gr">мій сад</span><div class="mk "><img class="chr" src="img/rk/face-kvitka.svg" alt=""></div><span>майндмапа</span><div class="mk d1"><svg class="chr oliv" viewBox="-30 -10 190 230" aria-hidden="true">
+<defs><linearGradient id="gOl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b8cff"/><stop offset=".35" stop-color="#ff7ab6"/><stop offset=".65" stop-color="#ff4b3e"/><stop offset="1" stop-color="#b38cff"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:30px 100px"><path d="M30 100 C10 96 -6 84 -14 64" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:110px 100px"><path d="M110 100 C130 96 142 84 148 66" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<rect x="30" y="20" width="80" height="140" rx="10" fill="url(#gOl)"/>
+<rect x="30" y="8" width="80" height="26" rx="10" fill="#ffd1e6"/>
+<path d="M30 160 L70 212 L110 160 Z" fill="#fde7f1"/><path d="M58 196 L70 212 L82 196 Z" fill="#16141f"/>
+<g class="eye " style="transform-origin:56px 74px"><ellipse cx="56" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 56 74)"/><circle class="pup" cx="56" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="53.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:86px 74px"><ellipse cx="86" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 86 74)"/><circle class="pup" cx="86" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="83.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M60 100 Q71 110 82 100" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gs">спільнота</span><div class="mk d3"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
+<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
+<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
+<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>
+<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
+<circle cx="60" cy="34" r="18" fill="#16141f"/>
+<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
+</svg></div><span>коуч</span><span class="gk">уроки по блогінгу</span><div class="mk "><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span>квіз тижня</span><div class="mk d2"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
+<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
+<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
+<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
+<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
+<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
+<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gr">мій сад</span><div class="mk "><img class="chr" src="img/rk/face-kvitka.svg" alt=""></div><span>майндмапа</span><div class="mk d1"><svg class="chr oliv" viewBox="-30 -10 190 230" aria-hidden="true">
+<defs><linearGradient id="gOl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b8cff"/><stop offset=".35" stop-color="#ff7ab6"/><stop offset=".65" stop-color="#ff4b3e"/><stop offset="1" stop-color="#b38cff"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:30px 100px"><path d="M30 100 C10 96 -6 84 -14 64" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:110px 100px"><path d="M110 100 C130 96 142 84 148 66" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<rect x="30" y="20" width="80" height="140" rx="10" fill="url(#gOl)"/>
+<rect x="30" y="8" width="80" height="26" rx="10" fill="#ffd1e6"/>
+<path d="M30 160 L70 212 L110 160 Z" fill="#fde7f1"/><path d="M58 196 L70 212 L82 196 Z" fill="#16141f"/>
+<g class="eye " style="transform-origin:56px 74px"><ellipse cx="56" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 56 74)"/><circle class="pup" cx="56" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="53.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:86px 74px"><ellipse cx="86" cy="74" rx="13" ry="14" fill="#fff" transform="rotate(0 86 74)"/><circle class="pup" cx="86" cy="74" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="83.9" cy="71.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M60 100 Q71 110 82 100" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg></div><span class="gs">спільнота</span><div class="mk d3"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
+<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
+<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
+<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>
+<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
+<circle cx="60" cy="34" r="18" fill="#16141f"/>
+<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
+</svg></div><span>коуч</span></div></div>
+
+<section class="sec" id="inside">
+ <div class="rib" data-s="-0.2" data-r="-10" style="right:-160px;top:60px;width:380px"><img src="img/rk/rib-crimson.svg" alt=""></div>
+ <div class="w">
+  <div class="sh rv"><span class="ch"><b>05</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>При реєстрації ти сама налаштовуєш платформу під себе. Клацай перемикачі і дивись, що в кожній частині</p></div>
+  <div class="mods">
+   <div class="mlist" id="mlist"></div>
+   <div class="mview rv" id="mview"><img class="mbg" id="mbg" src="" alt="" aria-hidden="true"><span class="cnt" id="mcnt">01 / 06</span><h3 id="mh"></h3><ul id="mul"></ul><div class="mc bob" id="mc"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec rdug" style="padding-top:20px">
+ <div class="w"><div class="rdbox glass rv"><div><span class="ch"><b>06</b>Планер для РДУГ</span><h2>Не класичний планер. <span class="lt">Він зроблений і для людей з</span> РДУГ</h2><p>Розфокус, десять вкладок і «почну з понеділка» знайомі багатьом творчим людям. Тому тут усе інакше</p></div>
+ <div class="rdl"><div><b>Голос замість списків</b><span>Надиктуй думки, помічник розкладе їх на кроки</span></div><div><b>Один фокус на день</b><span>Без простирадла задач, що лякає зранку</span></div><div><b>Маленькі кроки</b><span>П’ять хвилин теж рахуються, і Ліля дає за них краплі</span></div><div><b>М’які нагадування</b><span>Без сорому і червоних «прострочено»</span></div></div><div class="rdc bob"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
 <defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
 <ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
@@ -537,224 +830,36 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <circle cx="60" cy="34" r="18" fill="#16141f"/>
 <g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
 </svg></div></div></div>
-
-<section class="sec chaos" id="today">
- <div class="rib" data-s="-0.2" data-r="8" style="left:-70px;top:40px;width:150px"><img src="img/rk/rib-purple.svg" alt=""></div>
- <div class="w">
-  <div class="sh rv" style="margin:0">
-   <span class="ch"><b>02</b>Сьогодні</span>
-   <h2>Ідеї в нотатках, клієнти в директі, <span class="lt">а план у голові</span></h2>
-   <p>Ти багато працюєш сама, і все розкидано по десяти місцях. Гортай нижче, і все збереться в один спокійний день</p>
-  </div>
-  <div class="desk" id="desk"><span class="lbl">твій звичайний вівторок</span>
-   <div class="card"><h4 class="t0">Сьогодні <small>Ronbi Konbi</small></h4><div class="it" style="--x:-40px;--y:-150px;--r:-8deg;--c:#ff7e31"><i></i><span>Ідея для рілс про ранок експерта</span><em>нотатки</em></div><div class="it" style="--x:90px;--y:-40px;--r:7deg;--c:#f70358"><i></i><span>Клієнтка чекає відповідь з четверга</span><em>директ</em></div><div class="it" style="--x:-70px;--y:70px;--r:-5deg;--c:#1291eb"><i></i><span>Референси для зйомки</span><em>десь на диску</em></div><div class="it" style="--x:60px;--y:150px;--r:9deg;--c:#7350c0"><i></i><span>План на тиждень, який я кинула</span><em>Notion</em></div><div class="it" style="--x:-20px;--y:230px;--r:-11deg;--c:#feb830"><i></i><span>Голосове собі о другій ночі</span><em>збережене</em></div></div>
-   <div class="peekr bob"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="team" style="padding-top:40px">
- <svg class="wave" style="top:0" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path stroke="url(#wg1)" d="M-20 60 C 150 10, 300 110, 460 60 S 760 10, 920 60 S 1220 110, 1420 50"/></svg>
- <div class="w">
-  <div class="sh rv"><span class="ch"><b>03</b>Помічники</span><h2>П’ять різних робіт. <span class="lt">Одна команда, яка завжди поруч</span></h2><p>Персонажі Ronbi Konbi не прикраса. У кожного своя робота в застосунку</p></div>
-  <div class="team">
-   <div class="job big j1 rv"><span class="no">Роль 01 · слухає</span><h3>Ронбі</h3><span class="rl">Твій голосовий помічник</span>
-    <div class="demo"><div class="bub me">Завтра зйомка, треба сценарій і ще клієнтці відписати</div><div class="bub">Записала! Сценарій на 10:00, клієнтка на 13:00. Почнемо з хука?</div></div>
-    <ul style="margin-top:18px"><li>Слухає голос і текст</li><li>Розкладає думки на задачі</li><li>Підказує перший крок</li></ul>
-    <div class="pic bob"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div></div>
-   <div class="job j2 rv"><span class="no">Роль 02 · береже ідеї</span><h3>Конбі</h3><span class="rl">Хранителька натхнення</span><ul><li>Дошка як Pinterest</li><li>Ідеї з тегами</li><li>Нічого не губиться</li></ul><div class="pic bob d1"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
-<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
-<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
-<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
-<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
-<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
-<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
-<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div></div>
-   <div class="job j3 rv"><span class="no">Роль 03 · росте з тобою</span><h3>Квітка</h3><span class="rl">Твій рівень і прогрес</span><ul><li>Розквітає з рівнями</li><li>Показує прогрес</li><li>Радіє твоїм крокам</li></ul><div class="pic bob d2"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div></div>
-   <div class="job j4 rv"><span class="no">Роль 04 · веде шляхом</span><h3>Божа корівка</h3><span class="rl">Твій маршрут</span><ul><li>Карта дня</li><li>Послання зранку</li><li>Маленькі подарунки</li></ul><div class="pic bob d3"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
-<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
-<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
-<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>
-<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
-<circle cx="60" cy="34" r="18" fill="#16141f"/>
-<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
-</svg></div></div>
-   <div class="job j5 rv"><span class="no">Роль 05 · збирає своїх</span><h3>Хмаринка</h3><span class="rl">Спільнота і зустрічі</span><ul><li>Зустрічі й подкасти</li><li>Фідбек від своїх</li><li>Ти не одна</li></ul><div class="pic bob d1"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
-<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
-<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
-<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
-<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
-<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
-<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div></div>
-  </div>
- </div>
-</section>
-
-<div class="mq rev" aria-hidden="true"><div class="tr"><span class="gk">план на день</span><div class="mk "><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
-<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
-<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
-<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>
-<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
-<circle cx="60" cy="34" r="18" fill="#16141f"/>
-<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
-</svg></div><span>щоденник</span><div class="mk d2"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gr">дошка натхнення</span><div class="mk "><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
-<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
-<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
-<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
-<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
-<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
-<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
-<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span>зустрічі</span><div class="mk d1"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
-<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
-<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
-<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
-<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
-<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
-<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gs">подкасти</span><div class="mk d3"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span>клієнти</span><span class="gk">план на день</span><div class="mk "><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
-<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
-<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>
-<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>
-<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>
-<circle cx="60" cy="34" r="18" fill="#16141f"/>
-<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
-</svg></div><span>щоденник</span><div class="mk d2"><svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">
-<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
-<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>
-<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>
-<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>
-<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>
-<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>
-<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>
-<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gr">дошка натхнення</span><div class="mk "><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
-<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
-<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
-<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
-<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
-<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
-<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
-<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span>зустрічі</span><div class="mk d1"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
-<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
-<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
-<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
-<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
-<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
-<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span class="gs">подкасти</span><div class="mk d3"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><span>клієнти</span></div></div>
-
-<section class="sec" id="inside">
- <div class="rib" data-s="-0.2" data-r="-10" style="right:-160px;top:60px;width:380px"><img src="img/rk/rib-crimson.svg" alt=""></div>
- <div class="w">
-  <div class="sh rv"><span class="ch"><b>04</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>Шість частин одного простору. Клацай по перемикачах і дивись, що в кожній</p></div>
-  <div class="mods">
-   <div class="mlist" id="mlist"></div>
-   <div class="mview rv" id="mview"><img class="mbg" id="mbg" src="" alt="" aria-hidden="true"><span class="cnt" id="mcnt">01 / 06</span><h3 id="mh"></h3><ul id="mul"></ul><div class="mc bob" id="mc"></div></div>
-  </div>
- </div>
 </section>
 
 <section class="sec" id="app" style="padding-top:20px">
  <div class="rib" data-s="0.15" data-r="10" style="left:-140px;top:30%;width:260px"><img src="img/rk/rib-blue.svg" alt=""></div>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>05</b>Всередині</span><h2>Так виглядає <span class="lt">твій день у</span> Ronbi Konbi</h2></div>
+  <div class="sh rv"><span class="ch"><b>07</b>Всередині</span><h2>Так виглядає <span class="lt">твій день у</span> ob.content</h2></div>
   <div class="bento rv" id="bento">
-   <div class="bx b-day"><span class="k">План на день</span><h4>Вівторок</h4><div class="tl"><div><b>10:00</b><span class="dn">Сценарій рілс</span></div><div><b>13:00</b>Відповісти клієнтці</div><div><b>15:30</b>Зйомка сторіс</div><div><b>18:00</b>Урок у Академії</div><div><b>21:00</b>Щоденник</div></div></div>
-   <div class="bx b-mood"><span class="k">Щоденник настрою</span><h4>Грудень у кольорах</h4><div class="mood" id="mood"></div></div>
-   <div class="bx b-pod"><span class="k">Подкаст тижня</span><h4>Як не вигоріти на клієнтах</h4><div class="wavef" id="wavef"></div></div>
-   <div class="bx b-board"><span class="k">Дошка натхнення</span><h4>Ідеї Конбі</h4><div class="pins"><img src="img/rk/bg/bg7.jpg" alt="" loading="lazy"><div class="tx">Рілс: ранок експерта без прикрас</div><img src="img/rk/bg/bg4.jpg" alt="" loading="lazy"><div class="tx">Карусель про перші гроші</div><img src="img/rk/bg/bg9.jpg" alt="" loading="lazy"></div></div>
-   <div class="bx b-lvl"><span class="k">Твій рівень</span><h4>Новачок → Учень</h4><div class="prog"><i style="--v:62%"></i></div><div class="pic"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+   <div class="bx b-day"><span class="k">План на день</span><h4>Вівторок</h4><div class="tl"><div><b>10:00</b><span class="dn">Урок «Стратегія»</span></div><div><b>11:00</b>Рілс про процес</div><div><b>13:00</b>Відповісти в директі</div><div><b>18:00</b>Прогулянка</div><div><b>21:00</b>Щоденник</div></div></div>
+   <div class="bx b-mood"><span class="k">Щоденник настрою · Іскра</span><h4>Грудень у кольорах</h4><div class="mood" id="mood"></div></div>
+   <div class="bx b-pod"><span class="k">Урок · Питайко</span><h4>Сценарій рілс за 5 хвилин</h4><div class="wavef" id="wavef"></div></div>
+   <div class="bx b-board"><span class="k">Майндмапа</span><h4>Мій блог</h4><div class="mmap"><span class="r0">Мій блог</span><span class="r1">Про що говорю</span><span class="r2">Мої клієнти</span><span class="r3">Ідеї для рілс</span><span class="r4">Що продаю</span><svg viewBox="0 0 200 200" preserveAspectRatio="none"><path d="M100 100 C 60 100,60 40,40 40M100 100 C 140 100,140 40,160 40M100 100 C 60 100,60 160,40 160M100 100 C 140 100,140 160,160 160"/></svg></div></div>
+   <div class="bx b-lvl"><span class="k">Мій сад · Ліля</span><h4>12 крапель</h4><div class="prog"><i style="--v:62%"></i></div><div class="pic"><img class="chr" src="img/rk/face-kvitka.svg" alt=""></div></div>
+   <div class="bx b-meet"><span class="k">Квіз тижня</span><div class="dt">4 з 5</div><p style="font:400 14px Onest;margin-top:6px">і фідбек на кожну відповідь</p><div class="pic bob"><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
 </svg></div></div>
-   <div class="bx b-meet"><span class="k">Зустріч спільноти</span><div class="dt">чт 19:00</div><p style="font:400 14px Onest;margin-top:6px">Онлайн, своє коло</p><div class="pic bob"><svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">
-<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>
-<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>
-<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>
-<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
-<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
-<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div></div>
-   <div class="bx b-cli"><span class="k">Клієнти</span><h4>Заявки за місяць</h4><div class="num gr">+12</div><div class="caps"><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:48%"></i><i style="--v:70%"></i><i class="p" style="--v:96%"></i><i class="e" style="--v:80%"></i><i class="e" style="--v:66%"></i><i class="e" style="--v:74%"></i></div></div>
+   <div class="bx b-cli"><span class="k">Клієнти · Дощик</span><h4>Заявки за місяць</h4><div class="num gr">+12</div><div class="caps"><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:48%"></i><i style="--v:70%"></i><i class="p" style="--v:96%"></i><i class="e" style="--v:80%"></i><i class="e" style="--v:66%"></i><i class="e" style="--v:74%"></i></div></div>
   </div>
  </div>
 </section>
 
 <section class="sec" id="path" style="padding-top:40px">
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>06</b>Твій шлях</span><h2>Від «не знаю, з чого почати» <span class="lt">до «покажу це світу»</span></h2><p>Божа корівка йде цим шляхом разом з тобою. Гортай і дивись</p></div>
+  <div class="sh rv"><span class="ch"><b>08</b>Твій шлях</span><h2>Від «не знаю, з чого почати» <span class="lt">до перших клієнтів з блогу</span></h2><p>Сонька йде цим шляхом разом з тобою. Гортай і дивись</p></div>
   <div class="pathw" id="pathw">
    <svg class="pline" id="pline" aria-hidden="true"><path id="pp" d=""/></svg>
    <div class="walker" id="walker"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
@@ -767,12 +872,12 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>
 </svg></div>
    <div class="path">
-    <div class="step rv" style="--mt:0px"><b>1</b><h3>Знайомство</h3><p>Обираєш цілі, мрію і напрям</p></div>
-    <div class="step rv" style="--mt:70px"><b>2</b><h3>Тест</h3><p>Визначаємо стартовий рівень</p></div>
-    <div class="step rv" style="--mt:0px"><b>3</b><h3>Маршрут</h3><p>Отримуєш план і навчання під себе</p></div>
-    <div class="step rv" style="--mt:70px"><b>4</b><h3>Практика</h3><p>Створюєш і шукаєш клієнтів</p></div>
-    <div class="step rv" style="--mt:0px"><b>5</b><h3>Підтримка</h3><p>Ділишся ідеями і чуєш фідбек</p></div>
-    <div class="step rv" style="--mt:70px"><b>6</b><h3>Новий рівень</h3><p>Бачиш прогрес і нові можливості</p></div>
+    <div class="step rv" style="--mt:0px"><b>1</b><h3>Налаштування</h3><p>Обираєш, над чим працювати, і розповідаєш про себе</p></div>
+    <div class="step rv" style="--mt:70px"><b>2</b><h3>Квіз</h3><p>П’ять питань без оцінок, щоб знати, з чого почати</p></div>
+    <div class="step rv" style="--mt:0px"><b>3</b><h3>Свій план</h3><p>Ти сама вирішуєш, що і як часто</p></div>
+    <div class="step rv" style="--mt:70px"><b>4</b><h3>Уроки і помічники</h3><p>Короткий урок, а потім помічник робить разом з тобою</p></div>
+    <div class="step rv" style="--mt:0px"><b>5</b><h3>Квіз тижня</h3><p>Перевіряєш себе і отримуєш фідбек</p></div>
+    <div class="step rv" style="--mt:70px"><b>6</b><h3>Клієнти і сад</h3><p>Блог приносить заявки, а сад розквітає</p></div>
    </div>
   </div>
  </div>
@@ -781,47 +886,27 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="man">
  <div class="w rv"><q>Якщо я не можу змінити цей світ на краще, то я зміню те, з чим ви зіштовхуєтесь щодня</q><small>Alena Solovejko · засновниця</small>
  <div class="pills"><span>Тебе чують</span><span>Твої ідеї мають місце</span><span>Ти не одна</span><span>Творчість отримує опору</span></div></div>
- <div class="mc1 bob"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><div class="mc2 bob d2"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
-<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
-<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
-<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>
-<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>
-<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>
-<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>
-<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
-<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
-<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <div class="mc1 bob"><img class="chr" src="img/rk/face-kvitka.svg" alt=""></div><div class="mc2 bob d2"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
 </svg></div>
 </section>
 
 <section class="sec" id="who">
  <svg class="wave" style="top:20px" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path stroke="url(#wg2)" d="M-20 80 C 200 20, 400 110, 600 50 S 1000 0, 1420 70"/></svg>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>07</b>Для кого</span><h2>Для тих, хто <span class="gr">творить</span></h2></div>
+  <div class="sh rv"><span class="ch"><b>09</b>Тобі сюди, якщо</span><h2>Чим би ти не займалась, <span class="gr">тобі сюди</span></h2><p>Неважливо, малюєш, шиєш, фотографуєш чи навчаєш. Якщо хочеш вести свій блог і мати з нього клієнтів, ob.content для тебе</p></div>
   <div class="who">
-   <div class="wc rv" style="--c:#f70358"><span class="n gr">01</span><h3>SMM і контент-мейкери</h3><p>Контент-план, сценарії й клієнти в одному місці, без десяти вкладок</p><ul><li>Сценарії й контент-план</li><li>Шаблони сторіс</li><li>Заявки від клієнтів</li></ul></div>
-   <div class="wc rv" style="--c:#ff7e31"><span class="n gs">02</span><h3>Дизайнери й фотографи</h3><p>Портфоліо, дошка натхнення і каталог, де тебе знаходять</p><ul><li>Портфоліо в профілі</li><li>Дошка референсів</li><li>Каталог експертів</li></ul></div>
-   <div class="wc rv" style="--c:#1291eb"><span class="n gk">03</span><h3>Експерти й блогери</h3><p>Стратегія, статті з редакцією і люди, яким потрібні твої знання</p><ul><li>Статті з редакцією</li><li>Дошка пошани</li><li>Подкасти й ефіри</li></ul></div>
-   <div class="wc rv" style="--c:#7350c0"><span class="n gr">04</span><h3>Новачки</h3><p>Починаєш з навчання і маленьких кроків, а не з хаосу порад</p><ul><li>Тест і рівень</li><li>Особистий маршрут</li><li>Уроки практиків</li></ul></div>
-   <div class="wc rv" style="--c:#feb830"><span class="n gs">05</span><h3>Ті, хто працює вдома</h3><p>Зустрічі, подкасти і спільнота своїх людей, щоб не бути наодинці</p><ul><li>Онлайн-зустрічі</li><li>Офлайн у містах</li><li>Своє коло</li></ul></div>
-   <div class="wc rv" style="--c:#01c6fc"><span class="n gk">06</span><h3>Творчі люди з СДВГ</h3><p>Один крок на день, помічник, що слухає, і жодного тиску чи сорому</p><ul><li>Голосом замість списків</li><li>Один фокус на день</li><li>М’які нагадування</li></ul></div>
-  </div>
- </div>
-</section>
-
-<section class="sec" style="padding-top:20px">
- <div class="w">
-  <div class="sh rv"><span class="ch"><b>08</b>Старт</span><h2>Три кроки <span class="lt">до спокійного дня</span></h2></div>
-  <div class="st3">
-   <div class="s3 rv" style="background:var(--lil)"><h3>Пройди тест</h3><p>Дві хвилини, і ми знаємо твій рівень та напрям</p><span class="n">1</span></div>
-   <div class="s3 rv" style="background:var(--sunp)"><h3>Отримай свій шлях</h3><p>Маршрут, план на день і помічників під твої цілі</p><span class="n">2</span></div>
-   <div class="s3 rv" style="background:var(--pink)"><h3>Роби один крок на день</h3><p>Ронбі нагадає, Квітка порадіє, а свої люди підтримають</p><span class="n">3</span></div>
+   <div class="wc rv" style="--c:#f70358"><span class="n gr">01</span><h3>Хочеш клієнтів з блогу</h3><p>І не хочеш вчити заумний маркетинг з нуля</p></div>
+   <div class="wc rv" style="--c:#ff7e31"><span class="n gs">02</span><h3>Починаєш і кидаєш</h3><p>Тиждень щодня, а потім місяць тиші</p></div>
+   <div class="wc rv" style="--c:#1291eb"><span class="n gk">03</span><h3>Маєш РДУГ або розфокус</h3><p>І звичайні планери тебе тільки сварять</p></div>
+   <div class="wc rv" style="--c:#7350c0"><span class="n gr">04</span><h3>Боїшся проявлятися</h3><p>Синдром самозванця, «хто я така, щоб вчити»</p></div>
+   <div class="wc rv" style="--c:#ffc638"><span class="n gs">05</span><h3>Працюєш сама</h3><p>І дуже бракує своїх людей і підтримки</p></div>
+   <div class="wc rv" style="--c:#01c6fc"><span class="n gk">06</span><h3>Хочеш системи</h3><p>Розуміти, що робиш і навіщо, а не вгадувати</p></div>
   </div>
  </div>
 </section>
@@ -829,9 +914,9 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="sec" id="plans" style="padding-top:40px">
  <div class="rib" data-s="-0.3" data-r="-20" style="right:-30px;top:20px;width:110px"><img src="img/rk/rib-purple.svg" alt=""></div>
  <div class="w">
-  <div class="sh c rv"><span class="ch"><b>09</b>Тарифи</span><h2>Обери <span class="gr">свій формат</span></h2><p>Зараз пілот, і все відкрито. Коли запуститься оплата, твої дані залишаться на місці</p></div>
+  <div class="sh c rv"><span class="ch"><b>10</b>Тарифи</span><h2>Обери <span class="gr">свій формат</span></h2><p>Скасувати можна будь-коли, твої записи нікуди не зникнуть</p></div>
   <div class="plans">
-   <div class="pl rv"><span class="tag">Старт</span><h3>Starter</h3><div class="pr">$9 <small>/ міс</small></div><ul><li>План на день, звички, щоденник</li><li>Ідеї, тексти, шаблони</li><li>Спільнота і портфоліо</li></ul><a class="btn line" href="app/">Спробувати</a></div>
+   <div class="pl rv"><span class="tag">Старт</span><h3>Starter</h3><div class="pr">$9 <small>/ міс</small></div><ul><li>Планер для РДУГ і твій власний план</li><li>Сад, щоденник, майндмапа</li><li>Уроки по блогінгу від Алени</li><li>AI-помічник Ронбі: ідеї і план дня</li></ul><a class="btn line" href="app/">Обрати Starter</a></div>
    <div class="pl best rv"><div class="pic bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
 <defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
@@ -843,52 +928,51 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
 <ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
 <path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span class="tag">Рекомендую</span><h3>Professional</h3><div class="pr">$19 <small>/ міс</small></div><ul><li>Усе зі Starter</li><li>AI-помічники і стратегія</li><li>Зустрічі, подкасти, навчання</li><li>Деканат того ж дня</li></ul><a class="btn" href="app/">Беру Professional</a></div>
-   <div class="pl rv"><span class="tag">Команда</span><h3>Studio</h3><div class="pr">від $39 <small>/ міс</small></div><ul><li>Для агенцій і команд</li><li>Ролі й доступи</li><li>Особистий менеджер</li></ul><a class="btn line" href="https://ig.me/m/aleneasolovejko" target="_blank" rel="noopener">Написати мені</a></div>
+</svg></div><span class="tag">Рекомендую</span><h3>Professional</h3><div class="pr">$19 <small>/ міс</small></div><ul><li>Усе зі Starter</li><li>Уся команда AI-помічників: стратегія, розпаковка, контент-план, сценарії</li><li>Квіз тижня з фідбеком</li><li>Спільнота, зустрічі і подкасти</li></ul><a class="btn" href="app/">Беру Professional</a></div>
+   <div class="pl rv"><span class="tag">Глибше</span><h3>Studio</h3><div class="pr">від $39 <small>/ міс</small></div><ul><li>Усе з Professional</li><li>Уроки і чати з коучем</li><li>Психологічна підтримка і робота з установками</li><li>Для команд: ролі й доступи</li></ul><a class="btn line" href="https://ig.me/m/aleneasolovejko" target="_blank" rel="noopener">Написати мені</a></div>
   </div>
   <div class="cmpb"><button id="cmpb">Порівняти тарифи ↓</button></div>
   <div class="cmp" id="cmp"><table>
    <tr><th></th><th>Starter</th><th>Professional</th><th>Studio</th></tr>
-   <tr class="g"><td colspan="4">Основа</td></tr>
-   <tr><td>План на день, звички, щоденник</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr><td>Ідеї, тексти, шаблони</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr class="g"><td colspan="4">Планування</td></tr>
+   <tr><td>Планер для РДУГ і власний план</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Сад, щоденник, майндмапа</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
    <tr class="g"><td colspan="4">Навчання</td></tr>
-   <tr><td>Тест і маршрут</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr><td>AI-помічники і стратегія</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr><td>Навчання і деканат</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr class="g"><td colspan="4">Спільнота</td></tr>
-   <tr><td>Спільнота і портфоліо</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr><td>Зустрічі й подкасти</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-   <tr class="g"><td colspan="4">Команда</td></tr>
-   <tr><td>Ролі й доступи</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
-   <tr><td>Особистий менеджер</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+   <tr><td>Уроки по блогінгу, конспекти</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Квіз тижня з фідбеком</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Уроки і чати з коучем</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+   <tr class="g"><td colspan="4">AI-помічники</td></tr>
+   <tr><td>Ронбі: ідеї і план дня</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Стратегія, розпаковка, контент-план, сценарії</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr class="g"><td colspan="4">Підтримка</td></tr>
+   <tr><td>Спільнота, зустрічі, подкасти</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Психологічна підтримка</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
   </table></div>
-  <p class="note">Скасувати можна будь-коли, твої записи нікуди не зникнуть</p>
  </div>
 </section>
 
 <section class="sec" style="padding-top:20px">
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>10</b>Скоро</span><h2>Нове <span class="lt">в</span> Ronbi Konbi</h2></div>
+  <div class="sh rv"><span class="ch"><b>11</b>Скоро</span><h2>Нове <span class="lt">в</span> ob.content</h2></div>
   <div class="soon">
-   <div class="sn rv"><span class="tg">скоро</span><h3>Публікація в соцмережі</h3><p>Створила допис і одразу відправила в Instagram і TikTok прямо з застосунку</p></div>
-   <div class="sn rv"><span class="tg">скоро</span><h3>Монтаж з помічником</h3><p>Ронбі підкаже структуру рілс і допоможе з субтитрами</p></div>
-   <div class="sn rv"><span class="tg">скоро</span><h3>Офлайн-зустрічі</h3><p>Своє коло вживу у твоєму місті, з подкастами й нетворкінгом</p></div>
+   <div class="sn glass rv"><span class="tg">скоро</span><h3>Коуч у чатах</h3><p>Уроки і живі відповіді від коуча, щоб працювати з установками і страхами</p></div>
+   <div class="sn glass rv"><span class="tg">скоро</span><h3>Публікація в соцмережі</h3><p>Створила допис і відправила в Instagram прямо з застосунку</p></div>
+   <div class="sn glass rv"><span class="tg">скоро</span><h3>Монтаж з помічником</h3><p>Ронбі підкаже структуру рілс і допоможе з субтитрами</p></div>
   </div>
  </div>
 </section>
 
 <section class="sec" id="faq" style="padding-top:20px">
  <div class="w">
-  <div class="sh c rv"><span class="ch"><b>11</b>Питання</span><h2>Коротко <span class="gr">про головне</span></h2></div>
+  <div class="sh c rv"><span class="ch"><b>12</b>Питання</span><h2>Коротко <span class="gr">про головне</span></h2></div>
   <div class="faq" id="faqbox"></div>
  </div>
 </section>
 
 <section class="fin">
  <div class="w"><div class="finbox rv">
-  <span class="ch"><b>12</b>Готова?</span><h2>Твій простір <span class="gr">уже чекає</span></h2><p>Реєстрація займає хвилину. Перший майстер-клас безкоштовний</p>
-  <div class="row"><a class="btn hot" href="app/">Почати безкоштовно <span class="ar">→</span></a><a class="btn line" href="app/">Увійти</a></div>
+  <span class="ch"><b>13</b>Готова?</span><h2>Твій простір <span class="gr">уже чекає</span></h2><p>Реєстрація займає хвилину, а налаштування під себе ще п’ять</p>
+  <div class="row"><a class="btn hot" href="app/">Створити свій простір <span class="ar">→</span></a><a class="btn line" href="app/">Увійти</a></div>
   <div class="crowd"><div class="bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
 <defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
@@ -927,38 +1011,49 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>
 <ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>
 <path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
-</svg></div><div class="bob d1"><svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">
-<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>
-<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>
-<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>
-<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><div class="bob d1"><img class="chr" src="img/rk/face-kvitka.svg" alt=""></div><div class="bob d2"><svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">
+<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>
+<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>
+<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>
+<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>
+<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg></div><div class="bob d3"><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
+<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>
+<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>
+<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>
+<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>
+<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
 </svg></div></div>
  </div></div>
 </section>
 </main>
-<footer><div class="w"><img src="img/rk/ronbikonbi.svg" alt="Ronbi Konbi"><span>Ronbi Konbi · Alena Solovejko</span><span><a href="experts/">Каталог експертів</a> · <a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a> · <a href="#top">Нагору ↑</a></span></div></footer>
+<footer><div class="w"><a class="logo" href="#top"><img class="obl" src="img/ob/ob.svg" alt="ob."><b>content</b></a><span>ob.content · Alena Solovejko</span><span><a href="experts/">Каталог експертів</a> · <a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a> · <a href="#top">Нагору ↑</a></span></div></footer>
 
 <script>
 (function(){
-var CH={r:'<svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">\n<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>\n<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">\n<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>\n<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>\n<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>\n<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>\n<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>\n<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>\n<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>\n</svg>',k:'<svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">\n<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>\n<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">\n<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>\n<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>\n<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>\n<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>\n<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>\n<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>\n<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>\n<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>\n</svg>',q:'<svg class="chr kvitka" viewBox="-10 -6 320 430" aria-hidden="true">\n<defs><clipPath id="kvc"><path d="M-10 -10 H310 V430 H140 V285 H-10 Z"/></clipPath></defs>\n<image href="img/rk/flower-c.png" x="0" y="0" width="300" height="420" clip-path="url(#kvc)"/>\n<g class="eye " style="transform-origin:207px 82px"><ellipse cx="207" cy="82" rx="22" ry="24" fill="#fff" transform="rotate(-15 207 82)"/><circle class="pup" cx="207" cy="82" r="9" fill="#16141f" data-m="12"/><circle class="pup gl" cx="203.85" cy="78.4" r="2.5200000000000005" fill="#fff" data-m="12"/></g>\n<path class="mouth" d="M190 126 Q206 138 224 124" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>\n</svg>',b:'<svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">\n<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>\n<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>\n<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>\n<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>\n<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>\n<circle cx="60" cy="34" r="18" fill="#16141f"/>\n<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>\n</svg>',h:'<svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">\n<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>\n<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>\n<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>\n<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>\n<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>\n<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>\n</svg>'};
+var CH={r:'<svg class="chr ronbi" viewBox="-80 -20 560 470" aria-hidden="true">\n<defs><linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5266"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>\n<g class="legs" stroke="#16141f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">\n<path class="lg1" d="M150 352 L140 425 L112 428"/><path class="lg2" d="M235 342 L248 420 L276 421"/></g>\n<g class="arm al" style="transform-origin:12px 205px"><path d="M12 205 C-20 190 -45 160 -52 120" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-52 120 l-14 -16 M-52 120 l4 -22 M-52 120 l16 -12" stroke="#16141f" stroke-width="9" stroke-linecap="round"/></g>\n<g class="arm ar" style="transform-origin:372px 250px"><path d="M372 250 C405 248 430 232 450 205" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/></g>\n<path class="body" fill-rule="evenodd" d="M180.252 5.1084C434.261 -36.9197 177.146 194.373 355.729 187.532C534.313 180.691 322.131 346.38 180.252 360.836C79.1757 371.135 -16.8203 297.683 2.49512 180.691C16.3982 96.4823 83.2442 21.1593 180.252 5.1084ZM273.843 46.4697C266.14 25.6483 238.369 16.733 211.813 26.5566C185.258 36.3804 169.974 61.2234 177.677 82.0449C185.379 102.866 213.152 111.782 239.707 101.958C266.262 92.1341 281.545 67.2913 273.843 46.4697Z" fill="url(#gRed)"/>\n<g class="eye " style="transform-origin:225.5px 64px"><ellipse cx="225.5" cy="64" rx="49" ry="36" fill="#fff" transform="rotate(-20 225.5 64)"/><circle class="pup" cx="225.5" cy="64" r="17" fill="#16141f" data-m="18"/><circle class="pup gl" cx="219.55" cy="57.2" r="4.760000000000001" fill="#fff" data-m="18"/></g>\n<ellipse cx="92" cy="226" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/><ellipse cx="238" cy="236" rx="20" ry="11" fill="#ffb3c7" opacity=".8"/>\n<path class="mouth" d="M122 238 Q165 282 208 240" stroke="#16141f" stroke-width="12" stroke-linecap="round" fill="none"/>\n</svg>',k:'<svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">\n<defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>\n<g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">\n<path class="lg1" d="M48 121 L42 152 L31 153"/><path class="lg2" d="M84 117 L92 149 L104 150"/></g>\n<g class="arm al" style="transform-origin:3px 66px"><path d="M3 66 C-12 60 -22 48 -26 34" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/></g>\n<g class="arm ar" style="transform-origin:124px 60px"><path d="M124 60 C140 56 150 44 156 30" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>\n<g transform="rotate(12 160 18)"><rect x="146" y="0" width="30" height="34" rx="4" fill="#fff" stroke="#16141f" stroke-width="3"/><path d="M152 12h18M152 19h12" stroke="#7350c0" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="1" r="4" fill="#f70358"/></g></g>\n<path class="body" fill-rule="evenodd" d="M57.7812 0.34082C205.972 0.34082 129.422 -8.32383 119.94 61.6611C113.274 110.866 80.867 124 60.5186 124C27.2507 124 0 96.7011 0 61.6611C2.0091e-05 3.84898 16.0538 0.340847 57.7812 0.34082ZM54.6963 22.2754C51.7795 14.3911 41.2627 11.0154 31.207 14.7354C21.1516 18.4554 15.3646 27.8627 18.2812 35.7471C21.1981 43.6313 31.714 47.0069 41.7695 43.2871C51.8252 39.5671 57.613 30.1598 54.6963 22.2754Z" fill="url(#gYel)"/>\n<g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>\n<ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>\n<path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>\n</svg>',q:'<img class="chr" src="img/rk/face-kvitka.svg" alt="">',b:'<svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">\n<defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>\n<g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>\n<ellipse cx="60" cy="74" rx="40" ry="42" fill="url(#gBug)"/>\n<path d="M60 40v76" stroke="#16141f" stroke-width="3"/>\n<circle cx="40" cy="64" r="7" fill="#16141f"/><circle cx="80" cy="64" r="7" fill="#16141f"/><circle cx="44" cy="92" r="6" fill="#16141f"/><circle cx="76" cy="92" r="6" fill="#16141f"/>\n<circle cx="60" cy="34" r="18" fill="#16141f"/>\n<g class="eye " style="transform-origin:52px 30px"><ellipse cx="52" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 52 30)"/><circle class="pup" cx="52" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="50.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g><g class="eye " style="transform-origin:69px 30px"><ellipse cx="69" cy="30" rx="8" ry="8" fill="#fff" transform="rotate(0 69 30)"/><circle class="pup" cx="69" cy="30" r="3.6" fill="#16141f" data-m="3.4000000000000004"/><circle class="pup gl" cx="67.74" cy="28.56" r="1.0080000000000002" fill="#fff" data-m="3.4000000000000004"/></g>\n</svg>',h:'<svg class="chr hmara" viewBox="-30 -10 270 180" aria-hidden="true">\n<defs><linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs>\n<g class="arm al" style="transform-origin:18px 100px"><path d="M18 100 C0 100 -14 88 -20 70" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g class="arm ar" style="transform-origin:192px 98px"><path d="M192 98 C210 98 224 86 230 68" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M80 140 L76 160 L64 161"/><path class="lg2" d="M130 140 L136 160 L148 160"/></g>\n<path class="body" d="M42 142 C8 142 2 98 34 90 C30 52 74 34 96 58 C110 20 170 24 172 66 C210 64 214 138 176 142 Z" fill="url(#gSky)"/>\n<g class="eye " style="transform-origin:86px 92px"><ellipse cx="86" cy="92" rx="16" ry="17" fill="#fff" transform="rotate(0 86 92)"/><circle class="pup" cx="86" cy="92" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="83.55" cy="89.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g><g class="eye " style="transform-origin:128px 90px"><ellipse cx="128" cy="90" rx="16" ry="17" fill="#fff" transform="rotate(0 128 90)"/><circle class="pup" cx="128" cy="90" r="7" fill="#16141f" data-m="8"/><circle class="pup gl" cx="125.55" cy="87.2" r="1.9600000000000002" fill="#fff" data-m="8"/></g>\n<ellipse cx="66" cy="114" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/><ellipse cx="150" cy="112" rx="10" ry="6" fill="#ffb3d9" opacity=".8"/>\n<path class="mouth" d="M96 116 Q108 128 120 116" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>\n</svg>',i:'<svg class="chr iskra" viewBox="-14 -10 188 200" aria-hidden="true">\n<defs><linearGradient id="gIs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab6"/><stop offset="1" stop-color="#ff4b3e"/></linearGradient></defs>\n<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M64 140 L58 176 L46 177"/><path class="lg2" d="M98 140 L104 176 L116 176"/></g>\n<path class="body" d="M80.0 10.0L89.1 26.1Q98.2 42.2 116.5 39.3Q134.7 36.4 127.8 53.5Q120.9 70.7 134.6 83.1Q148.2 95.6 130.5 100.9Q112.8 106.2 111.6 124.6Q110.4 143.1 95.2 132.5Q80.0 122.0 64.8 132.5Q49.6 143.1 48.4 124.6Q47.2 106.2 29.5 100.9Q11.8 95.6 25.4 83.1Q39.1 70.7 32.2 53.5Q25.3 36.4 43.5 39.3Q61.8 42.2 70.9 26.1Z" fill="url(#gIs)"/>\n<g class="eye " style="transform-origin:66px 74px"><ellipse cx="66" cy="74" rx="15" ry="16" fill="#fff" transform="rotate(0 66 74)"/><circle class="pup" cx="66" cy="74" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="63.725" cy="71.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g><g class="eye " style="transform-origin:98px 72px"><ellipse cx="98" cy="72" rx="15" ry="16" fill="#fff" transform="rotate(0 98 72)"/><circle class="pup" cx="98" cy="72" r="6.5" fill="#16141f" data-m="7.5"/><circle class="pup gl" cx="95.725" cy="69.4" r="1.8200000000000003" fill="#fff" data-m="7.5"/></g>\n<ellipse cx="52" cy="96" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/><ellipse cx="112" cy="94" rx="9" ry="5" fill="#ffd1e6" opacity=".9"/>\n<path class="mouth" d="M70 98 Q82 110 94 98" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/>\n</svg>',p:'<svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">\n<defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>\n<g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g class="arm ar" style="transform-origin:146px 96px"><path d="M146 96 C164 92 176 78 182 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>\n<g stroke="#16141f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs"><path class="lg1" d="M62 150 L56 180 L44 181"/><path class="lg2" d="M98 150 L104 180 L116 180"/></g>\n<path class="body" d="M80.0 8.0L87.8 15.0Q95.5 22.0 105.8 19.8Q116.0 17.6 119.2 27.6Q122.4 37.6 132.4 40.8Q142.4 44.0 140.2 54.2Q138.0 64.5 145.0 72.2Q152.0 80.0 145.0 87.8Q138.0 95.5 140.2 105.8Q142.4 116.0 132.4 119.2Q122.4 122.4 119.2 132.4Q116.0 142.4 105.8 140.2Q95.5 138.0 87.8 145.0Q80.0 152.0 72.2 145.0Q64.5 138.0 54.2 140.2Q44.0 142.4 40.8 132.4Q37.6 122.4 27.6 119.2Q17.6 116.0 19.8 105.8Q22.0 95.5 15.0 87.8Q8.0 80.0 15.0 72.2Q22.0 64.5 19.8 54.2Q17.6 44.0 27.6 40.8Q37.6 37.6 40.8 27.6Q44.0 17.6 54.2 19.8Q64.5 22.0 72.2 15.0Z" fill="url(#gPy)"/>\n<text x="80" y="64" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">?</text>\n<g class="eye " style="transform-origin:64px 92px"><ellipse cx="64" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 64 92)"/><circle class="pup" cx="64" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="61.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g><g class="eye " style="transform-origin:96px 92px"><ellipse cx="96" cy="92" rx="13" ry="14" fill="#fff" transform="rotate(0 96 92)"/><circle class="pup" cx="96" cy="92" r="6" fill="#16141f" data-m="6"/><circle class="pup gl" cx="93.9" cy="89.6" r="1.6800000000000002" fill="#fff" data-m="6"/></g>\n<path class="mouth" d="M70 114 Q80 122 90 114" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>\n</svg>'};
 var M=[
-['Розвиток і навчання','Тест, рівень, маршрут',['Тест і стартовий рівень','Особистий маршрут і модулі','Уроки сильних практиків','AI-наставник з підказками'],'var(--lil)','img/rk/bg/bg4.jpg','q'],
-['Планування і фокус','День, звички, мрії',['Щоденник і план на день','Трекери задач і звичок','Карта бажань і цілі','Картки-послання і стікери'],'var(--sunp)','img/rk/bg/bg2.jpg','b'],
-['Творчі інструменти','Сценарії, дизайн, шаблони',['Сценарії і контент-план','Шаблони сторіс і дописів','Дошка натхнення','Публікація в соцмережі (скоро)'],'var(--skyp)','img/rk/bg/bg6.jpg','k'],
-['Спільнота і підтримка','Ти не одна',['Онлайн і офлайн зустрічі','Подкасти з творчими людьми','Безпечне місце для ідей','Фідбек від своїх людей'],'var(--pink)','img/rk/bg/bg5.jpg','h'],
-['Гра і світ BLOGVARTS','Рівні, містечко, подарунки',['Мапа містечка з рівнями','Персонаж росте з тобою','Ліс із подарунками','Нагороди за кроки'],'var(--peach)','img/rk/bg/bg3.jpg','q'],
-['Видимість і клієнти','Покажи себе світу',['Профіль послуг і каталог','Статті з редакцією','Дошка пошани місяця','Заявки від клієнтів'],'var(--lil)','img/rk/bg/bg1.jpg','r']];
+['AI-помічники','Роблять роботу за тебе',['Стратегія і розпаковка з твоєї анкети','Контент-план і ідеї на тиждень','Сценарії рілс і дописи','Розмова голосом, як з живою людиною'],'var(--lil)','img/rk/bg/bg4.jpg','k'],
+['Планер для РДУГ','Твій власний план',['Ти сама обираєш, що і як часто','Один фокус на день','Голос замість списків','М’які нагадування без сорому'],'var(--sunp)','img/rk/bg/bg2.jpg','b'],
+['Уроки і квізи','Блогінг без заумних слів',['Короткий урок на початку кожного розділу','Конспект і квіз до кожного уроку','Квіз тижня з фідбеком','Уроки від Алени'],'var(--skyp)','img/rk/bg/bg6.jpg','p'],
+['Сад','Вирощуй себе',['Краплі за кожен виконаний пункт','Земля, добрива і нові квіти','Колекція квітів','Блог, спорт, їжа, установки разом'],'var(--pink)','img/rk/bg/bg5.jpg','q'],
+['Майндмапа і щоденник','Для творчого потоку',['Думки гілками, як у Miro','Щоденник настрою','Робота з установками','Дошка натхнення'],'var(--peach)','img/rk/bg/bg3.jpg','i'],
+['Спільнота і клієнти','Ти не одна',['Зустрічі й подкасти','Фідбек від своїх людей','Профіль і каталог','Заявки від клієнтів'],'var(--lil)','img/rk/bg/bg1.jpg','h']];
 var ml=document.getElementById('mlist'),mv=document.getElementById('mview');
 ml.innerHTML=M.map(function(m,i){return '<button class="mb'+(i?'':' on')+'" data-i="'+i+'"><span class="sw"></span><span><b>'+m[0]+'</b><small>'+m[1]+'</small></span></button>'}).join('');
 function show(i){var m=M[i];document.getElementById('mcnt').textContent='0'+(i+1)+' / 06';document.getElementById('mh').textContent=m[0];document.getElementById('mul').innerHTML=m[2].map(function(x){return '<li>'+x+'</li>'}).join('');mv.style.background=m[3];document.getElementById('mbg').src=m[4];var c=document.getElementById('mc');c.innerHTML=CH[m[5]];c.style.animation='none';c.offsetWidth;c.style.animation='';ml.querySelectorAll('.mb').forEach(function(b,k){b.classList.toggle('on',k===i)})}
 ml.addEventListener('click',function(e){var b=e.target.closest('.mb');if(b)show(+b.dataset.i)});show(0);
 var F=[['Це застосунок чи сайт?','Застосунок, який відкривається в браузері. Додай його на екран телефона, і він працюватиме як звичайна програма'],
-['Чим це краще за Notion чи нотатки?','Notion дає порожню сторінку, і все треба зібрати самій. Тут уже є план на день, помічники, навчання і люди, які тебе підтримують'],
-['Чи можна з телефона і ноутбука?','Так. Усе зберігається в хмарі, просто увійди з тією ж поштою'],
-['Я новачок, мені сюди?','Так. Тест на старті підбере маршрут, а Ронбі підкаже перший крок. Нічого не треба знати заздалегідь'],
-['Мої записи хтось бачить?','Щоденник, ідеї й дошка натхнення приватні. У спільноті видно тільки те, чим ти сама поділилась'],
-['Скільки коштує і як скасувати?','Зараз пілот, і все відкрито. Коли запуститься оплата, обереш тариф, а скасувати можна будь-коли, записи залишаться'],
-['Як потрапити на навчання BLOGVARTS?','Відкрий Академію в застосунку, обери курс і напиши мені. Я відкрию доступ до уроків прямо всередині']];
+['Я не розбираюсь у маркетингу. Мені сюди?','Так, саме тобі. Короткі уроки пояснюють усе простими словами, а помічники роблять стратегію і контент-план за тебе'],
+['Як працюють AI-помічники?','На старті ти коротко розповідаєш про себе і свій проєкт. Потім просто кажеш, що треба, і персонаж складає стратегію, розпаковку, контент-план чи сценарій'],
+['У мене РДУГ. Це спрацює?','Планер зроблений і для людей з РДУГ: один фокус на день, голос замість списків, маленькі кроки і м’які нагадування'],
+['Що таке сад?','Гра всередині застосунку. Виконуєш свій план, отримуєш краплі, купуєш землю, добрива і нові квіти. Так ти вирощуєш себе'],
+['Мої записи хтось бачить?','Щоденник, ідеї і майндмапи приватні. У спільноті видно тільки те, чим ти сама поділилась'],
+['Як скасувати підписку?','Будь-коли, в один клік. Твої записи залишаться']];
 var fb=document.getElementById('faqbox');fb.innerHTML=F.map(function(f){return '<div class="q rv"><button>'+f[0]+'<i>+</i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'}).join('');
 fb.addEventListener('click',function(e){var b=e.target.closest('.q button');if(b)b.parentElement.classList.toggle('on')});
 document.getElementById('cmpb').addEventListener('click',function(){document.getElementById('cmp').classList.toggle('on')});
@@ -987,7 +1082,7 @@ function onScroll(){var Hh=main.scrollHeight-innerHeight,p=Math.min(1,Math.max(0
 addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});addEventListener('resize',buildThread);addEventListener('load',buildThread);setTimeout(buildThread,400);
 // assistant
 var reply=document.getElementById('reply'),q=document.getElementById('askq');
-function answer(t){if(!t)return;reply.textContent='Ронбі: записала «'+t+'». Відкриваю застосунок, там продовжимо разом…';try{sessionStorage.setItem('rk_first',t)}catch(e){}setTimeout(function(){location.href='app/'},1600)}
+function answer(t){if(!t)return;reply.textContent='Конбі: записав «'+t+'». Відкриваю твій простір, там продовжимо разом…';try{sessionStorage.setItem('rk_first',t)}catch(e){}setTimeout(function(){location.href='app/'},1600)}
 document.querySelectorAll('.chips button').forEach(function(t){t.addEventListener('click',function(){q.value=t.dataset.say;answer(t.dataset.say)})});
 document.getElementById('ask').addEventListener('submit',function(e){e.preventDefault();answer(q.value.trim())});
 var mic=document.getElementById('mic'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
