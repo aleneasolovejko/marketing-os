@@ -287,7 +287,137 @@ html body #app h1 em,html body #app h2 em,html body #app h3 em{font-style:normal
 .rk-lines .rc,.rk-lines .ry{width:70px}
 </style>
 
-<style id="rk-msgfix">html body .rkt-bento .msg,html body .rkt-bento .msg *{color:#16141f!important}</style></head>
+<style id="rk-msgfix">html body .rkt-bento .msg,html body .rkt-bento .msg *{color:#16141f!important}</style><style id="rk3">
+html body .space.rk2.rk3{max-width:none!important}
+html body #app .main h3,html body #app .main h3 *:not(svg):not(path){font-family:Onest,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;font-style:normal!important}
+html body #app .main .pc{border-radius:26px!important}
+.rkstats{align-items:start}.sx{min-height:0;height:210px}
+html body .rk3 .rkt-bento{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(150px,auto);gap:12px}
+html body .rk3 .rkt-bento .bx{border:0!important;border-radius:24px!important;box-shadow:none!important;padding:16px 18px!important;color:#16141f!important;overflow:hidden}
+html body .rk3 .rkt-bento .bx b{font:800 26px/1.05 Onest,sans-serif!important;letter-spacing:-.04em!important;overflow-wrap:anywhere;color:inherit!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body .rk3 .rkt-bento .bx small{font:500 12px Onest,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;opacity:.65;color:inherit!important}
+html body .rk3 .rkt-bento .bx em{font:400 13px Onest,sans-serif!important;font-style:normal!important;color:inherit!important;opacity:.75}
+html body .rk3 .rkt-bento .map{grid-row:span 2;grid-column:span 2;background:#fff!important}
+html body .rk3 .rkt-bento .msg{grid-column:span 2;background:linear-gradient(120deg,hsl(258 90% 90%),hsl(330 100% 90%))!important}
+html body .rk3 .rkt-bento .lvl{background:hsl(22 100% 88%)!important}
+html body .rk3 .rkt-bento .hab{background:hsl(140 60% 85%)!important}
+html body .rk3 .rkt-bento .pln{background:hsl(198 95% 86%)!important}
+html body .rk3 .rkt-bento .brd{background:hsl(340 100% 90%)!important;grid-row:span 2}
+html body .rk3 .rkt-bento .foc{background:#ffd56b!important}
+html body .rk3 .rkt-bento .meetb{background:#7fe3ff!important}
+html body .rk3 .rkt-bento .podb{background:#16141f!important;color:#fff!important}
+html body .rk3 .rkt-bento .cli{grid-column:span 2;background:linear-gradient(135deg,#7350c0,#f70358)!important;color:#fff!important}
+html body .rk3 .rkt-bento .bar{background:rgba(22,20,31,.12)!important}
+@media(max-width:700px){html body .rk3 .rkt-bento{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .rk3 .rkt-bento .bx b{font-size:21px!important}}
+
+@media(min-width:821px){html body .ws>.main,html body .main{max-width:none!important}}
+html body #app .rkpanel b,html body #app .rkpanel .ch3 b{color:#fff!important;font-family:Onest,sans-serif!important;font-style:normal!important}
+html body #app .rkcal .wd{background:none!important;border:0!important;padding:0!important}
+html body #app .ucard h4{font:700 19px/1.2 Onest,sans-serif!important;letter-spacing:-.03em!important;color:#16141f!important}
+html body #app .sx b,html body #app .sx small{color:#f3f0ff!important}
+
+/* рейка як у референсах */
+.rk3rail{display:none}
+@media(min-width:821px){
+html body .ws{grid-template-columns:104px minmax(0,1fr)!important}
+html body .side{background:transparent!important;box-shadow:none!important;border:0!important;padding:12px 0 12px 12px!important;position:sticky;top:0;height:100vh}
+html body .side>.slogo,html body .side>#snav{display:none!important}
+.rk3rail{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;width:84px;background:#16141f;border-radius:30px;padding:14px 0;overflow-y:auto;scrollbar-width:none}
+.rk3rail::-webkit-scrollbar{display:none}
+.rlogo{width:56px;height:56px;border-radius:18px;background:linear-gradient(140deg,#8a6bff,#7350c0);display:grid;place-items:center;flex:none}
+.rlogo img{width:34px;filter:brightness(0) invert(1)}
+.rb{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#cfc9e6;flex:none;position:relative;transition:.25s;background:transparent;border:0;cursor:pointer}
+.rb svg{width:24px;height:24px}
+.rb:hover{background:#262236;color:#fff}
+.rb.on{background:linear-gradient(135deg,#7350c0,#f70358);color:#fff;box-shadow:0 10px 24px -10px #f70358}
+.rb.plus{background:#2a2540;color:#fff;font:300 30px/1 Onest,sans-serif}
+.rsep{width:36px;height:1px;background:#2e2944;flex:none;margin:4px 0}
+.rteam{display:flex;flex-direction:column;gap:8px;align-items:center}
+.rp{width:52px;height:52px;border-radius:50%;padding:6px;background:#221e33;border:2px solid #16141f;outline:2px solid transparent;transition:.25s;cursor:pointer;flex:none}
+.rp img{width:100%;height:100%;object-fit:contain}
+.rp:nth-child(1){background:hsl(340 90% 88%)}.rp:nth-child(2){background:hsl(44 100% 84%)}.rp:nth-child(3){background:hsl(258 90% 88%)}.rp:nth-child(4){background:hsl(22 100% 86%)}.rp:nth-child(5){background:hsl(198 95% 86%)}
+.rp:hover{outline-color:#fff;transform:scale(1.06)}
+.rbot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.rb[data-tip]:hover:after,.rp[data-tip]:hover:after{content:attr(data-tip);position:absolute;left:68px;top:50%;transform:translateY(-50%);background:#16141f;color:#fff;font:500 13px Onest,sans-serif;padding:8px 12px;border-radius:10px;white-space:nowrap;z-index:99;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.rp{position:relative}
+}
+/* Today 3.0 */
+.rk3g{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.rkpanel{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
+.rkpanel>*{background:#16141f;color:#f3f0ff;border-radius:26px;padding:18px}
+.rkcal .ch3 b{font:700 17px Onest,sans-serif;letter-spacing:-.02em}
+.rkcal .wd,.rkcal .gd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-top:10px}
+.rkcal .wd span{font:500 11px Onest,sans-serif;opacity:.5}
+.rkcal .gd button,.rkcal .gd i{aspect-ratio:1;border:0;background:none;color:inherit;font:400 13px Onest,sans-serif;border-radius:50%;cursor:pointer;position:relative}
+.rkcal .gd button:hover{background:#2a2540}
+.rkcal .gd .td{background:#ffd23f;color:#16141f;font-weight:700}
+.rkcal .gd .has:after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#f70358}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pbox .ph b{font:700 16px Onest,sans-serif;letter-spacing:-.02em}
+.pbox .ph button{width:28px;height:28px;border-radius:50%;background:#2a2540;color:#fff;border:0;cursor:pointer}
+.ckl,.tm,.ct{display:flex;align-items:center;gap:10px;width:100%;padding:8px 4px;background:none;border:0;color:inherit;font:400 14px Onest,sans-serif;text-align:left;cursor:pointer;border-radius:10px}
+.ckl:hover,.tm:hover,.ct:hover{background:#221e33}
+.ckl i{width:18px;height:18px;border-radius:5px;border:1.5px solid #6d6787;flex:none}
+.ckl.ok i{background:linear-gradient(135deg,#7350c0,#f70358);border-color:transparent}
+.ckl.ok{opacity:.6;text-decoration:line-through}
+.tm img{width:30px;height:30px;object-fit:contain;flex:none}
+.ct i{width:9px;height:9px;border-radius:50%;flex:none}
+.rktop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rktop .tl{display:flex;align-items:center;gap:10px;margin-right:auto}
+html body #app .rktop .mh{font-size:30px!important;margin:0}
+.rktop .chip{background:#16141f;color:#fff;font:500 12px Onest,sans-serif;padding:6px 12px;border-radius:99px}
+.seg{display:flex;background:rgba(115,80,192,.1);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;font:500 14px Onest,sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer;color:inherit}
+.seg .on{background:#fff;color:#16141f;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.addb{background:#16141f;color:#fff;border:0;font:500 14px Onest,sans-serif;padding:12px 18px;border-radius:14px;cursor:pointer}
+.rkweek{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:10px;border-radius:24px;background:linear-gradient(110deg,hsl(50 100% 80%),hsl(198 90% 85%) 60%,hsl(258 80% 88%));margin-bottom:18px}
+.rkweek .dy{border:0;border-radius:16px;background:rgba(255,255,255,.35);padding:10px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#16141f;transition:.2s}
+.rkweek .dy small{font:500 12px Onest,sans-serif;opacity:.65}
+.rkweek .dy b{font:700 26px/1.1 Onest,sans-serif;letter-spacing:-.04em}
+.rkweek .dy span{color:#f70358;font-size:12px;height:12px;line-height:12px;letter-spacing:1px}
+.rkweek .dy.on{background:#fff;box-shadow:0 12px 24px -14px rgba(60,40,120,.5);transform:translateY(-3px)}
+.rkimp{margin:22px 0}
+.rkimp .ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+html body #app .rkimp h3{font:700 24px Onest,sans-serif!important;letter-spacing:-.03em}
+.rkimp h3 span{opacity:.45}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ucard{border:0;border-radius:24px;padding:16px 18px;text-align:left;cursor:pointer;color:#16141f;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:transform .3s}
+.ucard:hover{transform:translateY(-4px)}
+.ucard.c1{background:#ff8e7a}.ucard.c2{background:#b79cff}.ucard.c3{background:#7fe3ff}.ucard.c4{background:#ffd56b}
+.ucard .uh{display:flex;justify-content:space-between;align-items:center}
+.ucard .uh small{font:500 12px Onest,sans-serif;opacity:.7}
+.ucard .go{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(22,20,31,.5);display:grid;place-items:center;font-size:15px}
+.ucard h4{font:700 19px/1.2 Onest,sans-serif;letter-spacing:-.03em;margin:0}
+.ucard .uf{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.av3{display:flex}.av3 img{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.9);margin-left:-8px;object-fit:contain;padding:3px}
+.av3 img:first-child{margin-left:0}
+.ucard .st{font:500 12px Onest,sans-serif;background:#16141f;color:#fff;padding:5px 10px;border-radius:99px}
+.ucard .ub{height:8px;border-radius:99px;background:rgba(22,20,31,.15);overflow:hidden}
+.ucard .ub i{display:block;height:100%;background:repeating-linear-gradient(90deg,#16141f 0 6px,transparent 6px 9px);border-radius:99px}
+.rkstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.sx{background:#16141f;color:#f3f0ff;border:0;border-radius:24px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.sx>small{font:500 13px Onest,sans-serif;opacity:.7}
+.gauge{--p:50;position:relative;width:150px;height:76px;margin:4px auto 0;overflow:hidden}
+.gauge:before{content:"";position:absolute;inset:0 0 -76px 0;border-radius:50%;background:conic-gradient(from -90deg,#7fe36e 0 calc(var(--p)*1.8deg),#3a3550 0 180deg,transparent 0);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px);mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px)}
+.gauge b{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:800 26px Onest,sans-serif;letter-spacing:-.04em}
+.gauge em{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 11px Onest,sans-serif;font-style:normal;opacity:.6}
+.sl{display:flex;gap:16px;margin-top:auto;font:400 12px Onest,sans-serif;opacity:.8}.sl b{font:700 18px Onest,sans-serif;display:block;opacity:1}
+.bubs{position:relative;height:90px}
+.bubs span{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 Onest,sans-serif;letter-spacing:-.03em}
+.bubs .b1{width:88px;height:88px;left:30%;top:0;background:#ffd23f;color:#16141f;font-size:22px}
+.bubs .b2{width:54px;height:54px;left:12%;top:30px;background:#3a3550;font-size:16px}
+.bubs .b3{width:46px;height:46px;left:62%;top:40px;background:#b79cff;color:#16141f;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:90px}
+.bars i{flex:1;background:#4a4466;border-radius:8px 8px 4px 4px;min-height:8px}
+.bars i.p{background:repeating-linear-gradient(135deg,#f70358 0 6px,#ff7e31 6px 12px)}
+@media(max-width:1180px){.rk3g{grid-template-columns:minmax(0,1fr)}.rkpanel{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rkpanel{display:none}.rkstats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.rkstats::-webkit-scrollbar{display:none}.sx{flex:0 0 74%;scroll-snap-align:start;height:190px}.rkweek{gap:4px;padding:6px}.rkweek .dy b{font-size:20px}.seg{display:none}.ugrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ucard{min-height:150px;padding:14px}.ucard h4{font-size:16px}}
+</style>
+
+<style id="rk3b">html body .rk3 .rkt-bento .lvl{position:relative}html body .rk3 .rkt-bento .lvl:after{content:"";position:absolute;right:-6px;bottom:-14px;width:70px;height:96px;background:url(../img/rk/face-kvitka.svg) center/contain no-repeat}</style><style id="rk3c">html body #app .rkweek .dy small,html body #app .rkweek .dy b{color:#16141f!important;-webkit-text-fill-color:#16141f!important}html body #app .rkweek .dy span{color:#f70358!important}
+html body #app .rktop .chip,html body #app .addb{background:#16141f!important;color:#fff!important}html body.night #app .rktop .chip,html body.night #app .addb{background:#fff!important;color:#16141f!important}
+html body #app .ucard small{color:#16141f!important}</style>
+</head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
 <header class="top"><div class="wrap">
@@ -3989,6 +4119,42 @@ owlMail=function(o){const old=document.getElementById('owlx');if(old)old.remove(
  x.addEventListener('click',e=>{const g=e.target.closest('[data-owgo]');if(g||e.target.closest('[data-owclose]')){x.classList.remove('on');setTimeout(()=>x.remove(),400);if(g&&g.dataset.owgo)go(g.dataset.owgo)}})};
 /* перший запит із сайту */
 setTimeout(()=>{try{const f=sessionStorage.getItem('rk_first');if(f&&S.me){sessionStorage.removeItem('rk_first');const ta=document.getElementById('cmdq');if(ta){ta.value=f;const t=document.getElementById('cmdto');if(t)t.hidden=false}}}catch(e){}},2500);
+/* ================= 3.0: інтерфейс за референсами (рейка, панель, дашборд) ================= */
+const RKTEAM=[['face-ronbi','Ронбі · слухає','today'],['face-konbi','Конбі · ідеї','board'],['face-kvitka','Квітка · рівень','rank'],['face-bug','Божа корівка · шлях','planner'],['face-hmara','Хмаринка · свої люди','club']];
+function rkRail(){try{const s=document.querySelector('.side');if(!s)return;const v=S.view||'today';
+ let r=s.querySelector('.rk3rail');if(!r){r=document.createElement('div');r.className='rk3rail';s.appendChild(r)}
+ const MAINV=['today','academy','club','work'],inWork=!MAINV.includes(v)&&!['folio','profile'].includes(v);
+ const b=(k,ic,l)=>`<button class="rb ${(v===k||(k==='work'&&inWork))?'on':''}" data-view="${k}" data-tip="${l}" aria-label="${l}">${ico(ic)}</button>`;
+ r.innerHTML=`<a class="rlogo" href="../" aria-label="Ronbi Konbi"><img src="${RKI}r-mark.svg" alt=""></a><button class="rb plus" data-act="sheet" data-tip="Додати" aria-label="Додати">+</button><i class="rsep"></i>
+ ${b('today','today','Сьогодні')}${b('academy','academy','Навчання')}${b('club','club','Люди')}${b('work','projects','Створення')}<i class="rsep"></i>
+ <div class="rteam">${RKTEAM.map(t=>`<button class="rp" data-view="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}"><img src="${RKI}${t[0]}.svg" alt=""></button>`).join('')}</div>
+ <div class="rbot">${b('folio','folio','Портфоліо')}${b('profile','profile','Профіль')}</div>`}catch(e){}}
+(function(){const o=renderSide;renderSide=function(){o.apply(this,arguments);rkRail()}})();
+function rkCal(){const d=new Date(),y=d.getFullYear(),m=d.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),td=d.getDate();let c='';for(let i=0;i<f;i++)c+='<i></i>';for(let i=1;i<=n;i++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(i).padStart(2,'0'),has=(WS.dplan[k]||[]).length;c+=`<button class="${i===td?'td':''} ${has?'has':''}" data-view="planner">${i}</button>`}
+ return `<div class="rkcal"><div class="ch3"><b>${MN[m]} ${y}</b></div><div class="wd">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(x=>`<span>${x}</span>`).join('')}</div><div class="gd">${c}</div></div>`}
+function rkWeek(){const d=new Date(),dw=(d.getDay()+6)%7,out=[],nm=['пн','вт','ср','чт','пт','сб','нд'];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()-dw+i);const k=x.toISOString().slice(0,10),c=(WS.dplan[k]||[]).length;out.push(`<button class="dy ${i===dw?'on':''}" data-view="planner"><small>${nm[i]}</small><b>${x.getDate()}</b><span>${c?'•'.repeat(Math.min(c,4)):''}</span></button>`)}return out.join('')}
+const _sp2=spaceHTML;
+spaceHTML=function(){const base=_sp2();try{
+ const td=today(),pl=(WS.dplan[td]||[]).slice().sort((a,b)=>a.t<b.t?-1:1),R=rankDone(),H=WS.habits||[];
+ let tk=[];try{const fd=d=>{try{return new Date(d).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})}catch(e){return d}};tk=allTasks().filter(x=>!tdone(x.t)).slice(0,6).map(x=>({t:(x.t.due?fd(x.t.due)+' · ':'')+(x.p.t&&x.p.t.client||x.p.name||''),title:x.t.task,v:'tasks'}))}catch(e){}
+ let cards=pl.filter(b=>!b.done).map(b=>({t:b.t,title:b.title,v:'planner'})).concat(tk).slice(0,4);
+ if(!cards.length)cards=R.r.q.filter(q=>!qDone(q)).slice(0,4).map(q=>({t:'крок',title:q[1],v:q[2]}));
+ const COL=['c1','c2','c3','c4'],TF=['face-ronbi','face-konbi','face-hmara','face-bug','face-kvitka'];
+ const imp=cards.map((c,i)=>`<button class="ucard ${COL[i%4]}" data-view="${c.v}"><div class="uh"><small>${c.t?esc(c.t):'сьогодні'}</small><span class="go">↗</span></div><h4>${esc(c.title)}</h4><div class="uf"><span class="av3">${[0,1,2].map(j=>`<img src="${RKI}${TF[(i+j)%5]}.svg" alt="">`).join('')}</span><span class="st">${i===0?'у процесі':'далі'}</span></div><div class="ub"><i style="width:${[64,30,12,48][i%4]}%"></i></div></button>`).join('');
+ const plDone=pl.filter(b=>b.done).length,plAll=pl.length,hd=H.filter(h=>h.days&&h.days[td]).length,pct=Math.round(((plDone+hd)/Math.max(1,plAll+H.length))*100);
+ const wk=[];for(let w=3;w>=0;w--){let c=0;for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-w*7-i);c+=(WS.dplan[x.toISOString().slice(0,10)]||[]).filter(b=>b.done).length}wk.push(c)}const mx=Math.max(1,...wk);
+ const stats=`<div class="rkstats"><button class="sx" data-view="planner"><small>Твій день</small><div class="gauge" style="--p:${pct}"><b>${pct}%</b><em>зроблено</em></div><div class="sl"><span><b>${plDone+hd}</b> готово</span><span><b>${Math.max(0,plAll+H.length-plDone-hd)}</b> лишилось</span></div></button>
+ <button class="sx" data-view="rank"><small>Шлях до рівня</small><div class="bubs"><span class="b1">${Math.round(R.done/R.all*100)}%</span><span class="b2">${R.done}</span><span class="b3">${R.all-R.done}</span></div><div class="sl"><span><b>${R.done}</b> кроків</span><span><b>${R.all-R.done}</b> попереду</span></div></button>
+ <button class="sx" data-view="planner"><small>Активність · 4 тижні</small><div class="bars">${wk.map((c,i)=>`<i class="${i===3?'p':''}" style="height:${Math.max(8,c/mx*100)}%"></i>`).join('')}</div><div class="sl"><span><b>${wk[3]}</b> цього тижня</span></div></button></div>`;
+ const panel=`<aside class="rkpanel">${rkCal()}
+ <div class="pbox"><div class="ph"><b>Мій день</b><button data-view="habits">+</button></div>${H.length?H.slice(0,5).map(h=>`<button class="ckl ${h.days&&h.days[td]?'ok':''}" data-view="habits"><i></i>${esc(h.title||h.name||'Звичка')}</button>`).join(''):`<button class="ckl" data-view="habits"><i></i>Додай першу звичку</button>`}</div>
+ <div class="pbox"><div class="ph"><b>Моя команда</b></div>${RKTEAM.map(t=>`<button class="tm" data-view="${t[2]}"><img src="${RKI}${t[0]}.svg" alt=""><span>${t[1]}</span></button>`).join('')}</div>
+ <div class="pbox"><div class="ph"><b>Розділи</b></div><button class="ct" data-view="academy"><i style="background:#7350c0"></i>Навчання</button><button class="ct" data-view="work"><i style="background:#df0371"></i>Створення</button><button class="ct" data-view="club"><i style="background:#01c6fc"></i>Люди</button><button class="ct" data-view="leads"><i style="background:#df0371"></i>Клієнти</button></div></aside>`;
+ const now=new Date();
+ const top=`<div class="rktop"><div class="tl"><h2 class="mh">${MN[now.getMonth()]}, ${now.getFullYear()}</h2><span class="chip">Сьогодні</span></div><div class="seg"><button class="on">День</button><button data-view="planner">Тиждень</button><button data-view="planner">Місяць</button></div><button class="addb" data-act="sheet">+ Додати</button></div>
+ <div class="rkweek">${rkWeek()}</div>`;
+ const imph=`<div class="rkimp"><div class="ih"><h3>Важливе сьогодні <span>(${cards.length})</span></h3><button class="lnk2" data-view="planner">Увесь план →</button></div><div class="ugrid">${imp}</div></div>`;
+ return base.replace('<section class="space rk2">','<section class="space rk2 rk3"><div class="rk3g">'+panel+'<div class="rk3m">'+top).replace('<div class="rkt-bento">',imph+stats+'<div class="rkt-bento">').replace(/<\/section>$/,'</div></div></section>')}catch(e){console.warn(e);return base}};
 
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
