@@ -401,12 +401,96 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 .mview .mbg{display:none}.rib{opacity:.55}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* try the team */
+.tryb{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;padding:28px;border-radius:36px;box-shadow:var(--sh)}
+.tlab{font:600 14px "Onest";color:var(--ink2);margin:0 0 12px;letter-spacing:.02em}
+.tpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.tpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px 12px;border-radius:22px;background:var(--card);border:2px solid transparent;font:inherit;color:inherit;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tpick button img{width:54px;height:54px;object-fit:contain;margin-bottom:4px;transition:transform .3s}
+.tpick button b{font:600 15px "Onest"}.tpick button small{font:400 12.5px "Onest";color:var(--ink2)}
+.tpick button:hover{transform:translateY(-3px)}.tpick button:hover img{transform:rotate(-6deg) scale(1.06)}
+.tpick button.on{border-color:#f70358;box-shadow:0 14px 30px -18px #f70358}
+#tform{display:flex;flex-direction:column;gap:10px}
+#tform input{font:400 16px "Onest";padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+#tform input:focus{border-color:#7350c0}
+.tex{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.tex button{font:500 13px "Onest";padding:8px 13px;border-radius:99px;border:1px dashed color-mix(in srgb,#7350c0 45%,transparent);background:transparent;color:var(--ink);cursor:pointer}
+.tex button:hover{background:hsl(258 88% 95%)}html.dark .tex button:hover{background:rgba(115,80,192,.2)}
+.tgo{align-self:flex-start;border:0;cursor:pointer}
+.tright{display:flex;flex-direction:column;min-height:520px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:28px;padding:18px;border:1px solid var(--line)}
+.thead{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.thead img{width:46px;height:46px;object-fit:contain}.thead b{display:block;font:600 16px "Onest"}.thead small{font:400 13px "Onest";color:var(--ink2)}
+.thead .live{margin-left:auto;font:500 12px "Onest";color:var(--ink2);display:flex;align-items:center;gap:6px}.thead .live i{width:8px;height:8px;border-radius:50%;background:#01c6fc;box-shadow:0 0 0 4px rgba(1,198,252,.2)}
+.tout{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 2px;overflow:auto;max-height:640px}
+.tout .bub{animation:pop .4s both;font-size:15px}
+.tout .typing{display:flex;gap:5px;padding:14px 16px;background:var(--card);border-radius:18px;width:fit-content}.tout .typing i{width:7px;height:7px;border-radius:50%;background:var(--ink2);animation:tdot 1s infinite}.tout .typing i:nth-child(2){animation-delay:.15s}.tout .typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.tres{background:var(--card);border-radius:22px;padding:18px 18px 14px;animation:pop .45s both;box-shadow:0 20px 40px -30px rgba(60,40,120,.5)}
+.tres h4{font:700 18px/1.2 "Onest";margin:0 0 10px}
+.tres .row2{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font:400 15px/1.4 "Onest"}
+.tres .row2:first-of-type{border-top:0}
+.tres .row2 em{font-style:normal;flex:none;min-width:34px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;color:#fff;font:600 12px "Onest";background:var(--c,#7350c0)}
+.tres .row2 span b{font-weight:600}
+.tres .bar{height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.tres .bar i{display:block;height:100%;border-radius:99px;background:var(--c,#7350c0);width:0;transition:width 1s .2s}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:16px;overflow:hidden;margin-top:12px}
+.tgrid div{position:relative;aspect-ratio:4/5;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:7px;animation:pop .5s both}
+.tgrid div:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(22,20,31,.65))}
+.tgrid div span{position:relative;z-index:1;color:#fff;font:600 11.5px/1.2 "Onest"}
+.tgrid div img{position:absolute;width:38%;top:10%;left:31%;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.tact{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.tact .btn{padding:14px 18px;font-size:15px;cursor:pointer;border:0}.tact .btn.line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tact[hidden]{display:none}
+/* grid showcase */
+.gwrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.gtxt p{color:var(--ink2);font-size:19px;margin:18px 0 24px;max-width:520px}
+.gfeat{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.gfeat li{display:flex;gap:12px;align-items:center;font:400 16px "Onest"}.gfeat i{width:12px;height:12px;border-radius:50%;flex:none}
+.gstage{position:relative;display:flex;justify-content:center;padding:30px 0}
+.gphone{width:min(400px,100%);background:var(--card);border-radius:40px;padding:18px 14px 14px;box-shadow:0 50px 80px -40px rgba(60,40,120,.55);border:1px solid var(--line);position:relative;z-index:2}
+.gpro{display:flex;gap:14px;align-items:center;padding:4px 6px 14px}
+.gav{width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#ffc638,#f70358,#7350c0);flex:none}.gav img{width:100%;height:100%;border-radius:50%;background:var(--card);object-fit:contain}
+.gpro b{font:600 16px "Onest"}.gpro small{display:block;font:400 13px "Onest";color:var(--ink2)}
+.gst{display:flex;gap:16px;margin-top:6px}.gst span{font:400 12px "Onest";color:var(--ink2)}.gst b{display:block;font:700 16px "Onest";color:var(--ink)}
+.gtabs{display:flex;gap:6px;background:var(--bg);border-radius:99px;padding:4px;margin:0 4px 10px}.gtabs span{flex:1;text-align:center;font:500 13px "Onest";padding:8px;border-radius:99px;color:var(--ink2)}.gtabs .on{background:var(--ink);color:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:14px;overflow:hidden}
+.sgrid div{position:relative;aspect-ratio:4/5;background-size:cover;background-position:center;cursor:grab;transition:transform .3s}
+.sgrid div:hover{transform:scale(.96)}
+.sgrid div img{position:absolute;width:40%;top:16%;left:30%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.sgrid div:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(22,20,31,.6))}
+.sgrid div span{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;color:#fff;font:600 10.5px/1.2 "Onest"}
+.sgrid div i{position:absolute;top:6px;left:6px;z-index:1;font:600 9.5px "Onest";font-style:normal;padding:3px 7px;border-radius:99px;color:#16141f}
+.sgrid.in div{animation:pop .5s both}
+.gfl{position:absolute;width:130px;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 30px 50px -25px rgba(60,40,120,.55);z-index:3;padding:6px;animation:bob 6s ease-in-out infinite}
+.gfl img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.gfl span{display:block;font:600 12px "Onest";padding:7px 4px 3px}
+.gfl.f1{left:0;top:46%;transform:rotate(-8deg)}.gfl.f2{right:0;top:10px;animation-delay:-2s}.gfl.f3{right:10px;bottom:30px;animation-delay:-4s}
+/* quiz */
+.qz{max-width:820px;margin:0 auto;border-radius:36px;padding:34px;box-shadow:var(--sh);min-height:380px}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:22px}.qtop .qbar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.qtop .qbar i{display:block;height:100%;background:linear-gradient(90deg,#7350c0,#f70358,#ff7e31);border-radius:99px;transition:width .5s}
+.qtop span{font:600 14px "Onest";color:var(--ink2)}
+.qz h3{font:700 clamp(22px,3vw,30px)/1.2 "Onest";margin:0 0 20px}
+.qopts{display:grid;gap:10px}
+.qopts button{display:flex;gap:14px;align-items:center;text-align:left;font:400 17px/1.35 "Onest";padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
+.qopts button:hover{transform:translateX(4px);border-color:#f70358}
+.qopts button em{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:600 13px "Onest"}
+.qres{display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:center;animation:pop .5s both}
+.qres img{width:100%;filter:drop-shadow(0 20px 24px rgba(60,40,120,.3));animation:bob 5s ease-in-out infinite}
+.qres small{font:600 13px "Onest";color:#f70358;letter-spacing:.04em;text-transform:uppercase}
+.qres h3{margin:6px 0 10px}.qres p{color:var(--ink2);font-size:17px;margin:0 0 14px}
+.qres .qstep{background:var(--bg);border-radius:18px;padding:14px 16px;font:400 15px/1.4 "Onest";margin-bottom:12px}.qres .qstep b{font-weight:600}
+.qres .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.qres .btn{cursor:pointer;border:0}.qres .btn.line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+/* lang */
+.lang{font:600 13px "Onest";border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 13px;cursor:pointer}
+@media(max-width:1000px){.tryb,.gwrap{grid-template-columns:1fr}.tright{min-height:420px}.gfl{width:100px}}
+@media(max-width:640px){.tryb{padding:16px;border-radius:28px}.tpick button img{width:42px;height:42px}.tpick button b{font-size:14px}.tpick button small{font-size:11.5px}.qz{padding:22px 18px}.qres{grid-template-columns:1fr;text-align:left}.qres img{width:120px}.gfl{display:none}.lang{padding:9px 11px}}
+.trial{display:inline-flex;align-self:flex-start;margin:auto 0 12px;font:600 13px "Onest";padding:7px 12px;border-radius:99px;background:linear-gradient(110deg,#ffc638,#ff7e31);color:#16141f}.pl .trial+.btn{margin-top:0}
 </style>
 </head>
 <body>
 <header class="nav"><a class="logo" href="./" aria-label="ob.content"><img class="obl" src="img/ob/ob.svg" alt="ob."><b>content</b></a>
-<nav><a href="#ai">AI-помічники</a><a href="#team">Команда</a><a href="#inside">Можливості</a><a href="#plans">Тарифи</a><a href="#faq">Питання</a></nav>
-<button class="tgl" id="tgl" aria-label="Світла чи темна тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><a class="in-btn" href="app/">Увійти</a><a class="btn hot" href="app/">Створити свій простір</a></header>
+<nav><a href="#ai">AI-помічники</a><a href="#try">Спробувати</a><a href="#team">Команда</a><a href="#inside">Можливості</a><a href="#plans">Тарифи</a><a href="#faq">Питання</a></nav>
+<button class="lang" id="lang" aria-label="Мова">EN</button><button class="tgl" id="tgl" aria-label="Світла чи темна тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><a class="in-btn" href="app/">Увійти</a><a class="btn hot" href="app/">Створити свій простір</a></header>
 
 <main id="main">
 <svg class="thread" id="thread" aria-hidden="true"><defs>
@@ -422,7 +506,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
    <span class="ch"><b>01</b>Блогінг для творчих людей</span>
    <h1><span class="lt">Твоя творчість</span> має приносити <span class="gr">гроші</span></h1>
    <p class="lead">Художник не має голодати! ob.content допомагає вести блог системно і отримувати з нього клієнтів, навіть якщо ти не розбираєшся в маркетингу. AI-помічники роблять стратегію, контент-план і сценарії за тебе, а планер зроблений і для людей з РДУГ</p>
-   <div class="row"><a class="btn hot" href="app/">Створити свій простір <span class="ar">→</span></a><a class="btn line" href="#ai">Як працюють помічники</a></div>
+   <div class="row"><a class="btn hot" href="app/">Спробувати 7 днів безкоштовно <span class="ar">→</span></a><a class="btn line" href="#try">Спробувати помічників</a></div>
   </div>
   <div class="herox">
    <div class="stage rv" id="stage">
@@ -737,6 +821,38 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
  </div>
 </section>
 
+<section class="sec" id="try" style="padding-top:40px">
+ <div class="w">
+  <div class="sh rv"><span class="ch"><b>05</b>Спробуй на собі</span><h2>Дай команді завдання <span class="lt">просто зараз</span></h2><p>Напиши, чим ти займаєшся, обери помічника і подивись, як він працює. Без реєстрації і без оплати</p></div>
+  <div class="tryb glass rv">
+   <div class="tleft">
+    <div class="tlab">1. Обери помічника</div>
+    <div class="tpick" id="tpick">
+     <button class="on" data-h="k"><img src="img/rk/face-konbi.svg" alt=""><b>Конбі</b><small>стратегія</small></button>
+     <button data-h="r"><img src="img/rk/face-ronbi.svg" alt=""><b>Ронбі</b><small>ідеї для рілс</small></button>
+     <button data-h="o"><img src="img/rk/face-oliv.svg" alt=""><b>Олівчик</b><small>сценарій</small></button>
+     <button data-h="b"><img src="img/rk/face-bug.svg" alt=""><b>Сонька</b><small>план тижня</small></button>
+     <button data-h="h"><img src="img/rk/face-hmara.svg" alt=""><b>Дощик</b><small>клієнти</small></button>
+     <button data-h="g"><img src="img/rk/face-lilia.svg" alt=""><b>Сітка</b><small>9 постів</small></button>
+    </div>
+    <form id="tform">
+     <div class="tlab">2. Розкажи про себе</div>
+     <input id="twho" placeholder="Чим займаєшся? Напр. малюю портрети на замовлення" aria-label="Чим ти займаєшся">
+     <input id="taud" placeholder="Для кого? Напр. для тих, хто шукає подарунок" aria-label="Для кого">
+     <div class="tex"><button type="button" data-ex="0">Художниця</button><button type="button" data-ex="1">Фотографка</button><button type="button" data-ex="2">Майстриня манікюру</button><button type="button" data-ex="3">Кондитерка</button></div>
+     <button class="btn hot tgo">Зробити <span class="ar">→</span></button>
+    </form>
+   </div>
+   <div class="tright">
+    <div class="thead"><img id="tav" src="img/rk/face-konbi.svg" alt=""><div><b id="tnm">Конбі</b><small id="trl">AI-помічник · система і стратегія</small></div><span class="live"><i></i>онлайн</span></div>
+    <div class="tout" id="tout"><div class="bub">Привіт! Напиши зліва, чим ти займаєшся, і натисни «Зробити». Я покажу, як працюю</div></div>
+    <div class="tact" id="tact" hidden><button class="btn line" id="tmore">Ще варіант</button><a class="btn hot" id="ttake" href="app/">Забрати в мій простір <span class="ar">→</span></a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 <div class="mq rev" aria-hidden="true"><div class="tr"><span class="gk">уроки по блогінгу</span><div class="mk "><svg class="chr pyt" viewBox="-30 -10 220 200" aria-hidden="true">
 <defs><linearGradient id="gPy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b8cff"/><stop offset=".6" stop-color="#b38cff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
 <g class="arm al" style="transform-origin:14px 96px"><path d="M14 96 C-4 92 -16 78 -22 60" stroke="#16141f" stroke-width="6" stroke-linecap="round" fill="none"/></g>
@@ -814,7 +930,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="sec" id="inside">
  <div class="rib" data-s="-0.2" data-r="-10" style="right:-160px;top:60px;width:380px"><img src="img/rk/rib-crimson.svg" alt=""></div>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>05</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>При реєстрації ти сама налаштовуєш платформу під себе. Увімкни перемикач, і відкриється, що всередині. Вимкни, щоб повернутися до списку</p></div>
+  <div class="sh rv"><span class="ch"><b>06</b>Можливості</span><h2>Увімкни <span class="gr">те, що треба</span></h2><p>При реєстрації ти сама налаштовуєш платформу під себе. Увімкни перемикач, і відкриється, що всередині. Вимкни, щоб повернутися до списку</p></div>
   <div class="mods">
    <div class="mlist" id="mlist"></div>
    <div class="mview rv" id="mview"><img class="mbg" id="mbg" src="" alt="" aria-hidden="true"><span class="cnt" id="mcnt">01 / 06</span><h3 id="mh"></h3><ul id="mul"></ul><div class="mc bob" id="mc"></div></div>
@@ -823,7 +939,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 </section>
 
 <section class="sec rdug" style="padding-top:20px">
- <div class="w"><div class="rdbox glass rv"><div><span class="ch"><b>06</b>Планер для РДУГ</span><h2>Не класичний планер. <span class="lt">Він зроблений і для людей з</span> РДУГ</h2><p>Розфокус, десять вкладок і «почну з понеділка» знайомі багатьом творчим людям. Тому тут усе інакше</p></div>
+ <div class="w"><div class="rdbox glass rv"><div><span class="ch"><b>07</b>Планер для РДУГ</span><h2>Не класичний планер. <span class="lt">Він зроблений і для людей з</span> РДУГ</h2><p>Розфокус, десять вкладок і «почну з понеділка» знайомі багатьом творчим людям. Тому тут усе інакше</p></div>
  <div class="rdl"><div><b>Голос замість списків</b><span>Надиктуй думки, помічник розкладе їх на кроки</span></div><div><b>Один фокус на день</b><span>Без простирадла задач, що лякає зранку</span></div><div><b>Маленькі кроки</b><span>П’ять хвилин теж рахуються, і Ліля дає за них краплі</span></div><div><b>М’які нагадування</b><span>Без сорому і червоних «прострочено»</span></div></div><div class="rdc bob"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
 <defs><linearGradient id="gBug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a3d"/><stop offset="1" stop-color="#f70358"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M44 22c-6-8-6-14-2-16M76 22c6-8 6-14 2-16"/><path class="lg1" d="M22 62l-14-6M20 82l-14 4M28 100l-10 12M98 62l14-6M100 82l14 4M92 100l10 12"/></g>
@@ -838,7 +954,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="sec" id="app" style="padding-top:20px">
  <div class="rib" data-s="0.15" data-r="10" style="left:-140px;top:30%;width:260px"><img src="img/rk/rib-blue.svg" alt=""></div>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>07</b>Всередині</span><h2>Так виглядає <span class="lt">твій день у</span> ob.content</h2></div>
+  <div class="sh rv"><span class="ch"><b>08</b>Всередині</span><h2>Так виглядає <span class="lt">твій день у</span> ob.content</h2></div>
   <div class="bento rv" id="bento">
    <div class="bx b-day"><span class="k">План на день</span><h4>Вівторок</h4><div class="tl"><div><b>10:00</b><span class="dn">Урок «Стратегія»</span></div><div><b>11:00</b>Рілс про процес</div><div><b>13:00</b>Відповісти в директі</div><div><b>18:00</b>Прогулянка</div><div><b>21:00</b>Щоденник</div></div></div>
    <div class="bx b-mood"><span class="k">Щоденник настрою · Іскра</span><h4>Грудень у кольорах</h4><div class="mood" id="mood"></div></div>
@@ -860,9 +976,38 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
  </div>
 </section>
 
+<section class="sec" id="grid" style="padding-top:40px">
+ <div class="w">
+  <div class="gwrap">
+   <div class="gtxt rv">
+    <span class="ch"><b>09</b>Сітка</span><h2>Контент-план, <span class="lt">який видно</span></h2>
+    <p>Плануй пости так, як їх побачать у твоєму профілі. Завантажуй фото, міняй порядок перетягуванням, став статуси і дати. А якщо порожньо, Конбі заповнить сітку на тиждень за один клік</p>
+    <ul class="gfeat">
+     <li><i style="background:#ffc638"></i>Ідея, чернетка, готово, опубліковано</li>
+     <li><i style="background:#01c6fc"></i>Рілс, карусель, пост у кожній плитці</li>
+     <li><i style="background:#f70358"></i>Перетягни, щоб змінити порядок</li>
+     <li><i style="background:#7350c0"></i>Календар і сітка в одному плані</li>
+    </ul>
+    <a class="btn hot" href="app/">Спланувати свою сітку <span class="ar">→</span></a>
+   </div>
+   <div class="gstage rv">
+    <div class="gfl f1"><img src="img/rk/bg/bg4.jpg" alt=""><span>Рілс · пт</span></div>
+    <div class="gfl f2"><img src="img/rk/bg/bg9.jpg" alt=""><span>Карусель</span></div>
+    <div class="gfl f3"><img src="img/rk/bg/bg6.jpg" alt=""><span>Готово ✓</span></div>
+    <div class="gphone">
+     <div class="gpro"><div class="gav"><img src="img/rk/face-lilia.svg" alt=""></div><div><b>@мій_блог</b><small>малюю портрети на замовлення</small><div class="gst"><span><b>12</b>у плані</span><span><b>4</b>готово</span><span><b>3</b>вийшло</span></div></div></div>
+     <div class="gtabs"><span class="on">Сітка</span><span>Календар</span></div>
+     <div class="sgrid" id="sgrid"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 <section class="sec" id="path" style="padding-top:40px">
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>08</b>Твій шлях</span><h2>Від «не знаю, з чого почати» <span class="lt">до перших клієнтів з блогу</span></h2><p>Сонька йде цим шляхом разом з тобою. Гортай і дивись</p></div>
+  <div class="sh rv"><span class="ch"><b>10</b>Твій шлях</span><h2>Від «не знаю, з чого почати» <span class="lt">до перших клієнтів з блогу</span></h2><p>Сонька йде цим шляхом разом з тобою. Гортай і дивись</p></div>
   <div class="pathw" id="pathw">
    <svg class="pline" id="pline" aria-hidden="true"><path id="pp" d=""/></svg>
    <div class="walker" id="walker"><svg class="chr bug" viewBox="0 0 120 130" aria-hidden="true">
@@ -902,7 +1047,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <section class="sec" id="who">
  <svg class="wave" style="top:20px" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path stroke="url(#wg2)" d="M-20 80 C 200 20, 400 110, 600 50 S 1000 0, 1420 70"/></svg>
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>09</b>Тобі сюди, якщо</span><h2>Чим би ти не займалась, <span class="gr">тобі сюди</span></h2><p>Неважливо, малюєш, шиєш, фотографуєш чи навчаєш. Якщо хочеш вести свій блог і мати з нього клієнтів, ob.content для тебе</p></div>
+  <div class="sh rv"><span class="ch"><b>11</b>Тобі сюди, якщо</span><h2>Чим би ти не займалась, <span class="gr">тобі сюди</span></h2><p>Неважливо, малюєш, шиєш, фотографуєш чи навчаєш. Якщо хочеш вести свій блог і мати з нього клієнтів, ob.content для тебе</p></div>
   <div class="who">
    <div class="wc rv" style="--c:#f70358"><span class="n gr">01</span><h3>Хочеш клієнтів з блогу</h3><p>І не хочеш вчити заумний маркетинг з нуля</p></div>
    <div class="wc rv" style="--c:#ff7e31"><span class="n gs">02</span><h3>Починаєш і кидаєш</h3><p>Тиждень щодня, а потім місяць тиші</p></div>
@@ -914,12 +1059,20 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
  </div>
 </section>
 
+<section class="sec" id="quiz" style="padding-top:40px">
+ <div class="w">
+  <div class="sh c rv"><span class="ch"><b>12</b>Тест</span><h2>Який помічник <span class="gr">потрібен тобі першим?</span></h2><p>П’ять простих питань, одна хвилина. В кінці отримаєш свого помічника, перший крок і формат, з якого варто почати</p></div>
+  <div class="qz glass rv" id="qz"></div>
+ </div>
+</section>
+
+
 <section class="sec" id="plans" style="padding-top:40px">
  <div class="rib" data-s="-0.3" data-r="-20" style="right:-30px;top:20px;width:110px"><img src="img/rk/rib-purple.svg" alt=""></div>
  <div class="w">
-  <div class="sh c rv"><span class="ch"><b>10</b>Тарифи</span><h2>Обери <span class="gr">свій формат</span></h2><p>Скасувати можна будь-коли, твої записи нікуди не зникнуть</p></div>
+  <div class="sh c rv"><span class="ch"><b>13</b>Тарифи</span><h2>Обери <span class="gr">свій формат</span></h2><p>Перші 7 днів безкоштовно на будь-якому тарифі. Скасувати можна будь-коли, твої записи нікуди не зникнуть</p></div>
   <div class="plans">
-   <div class="pl rv"><span class="tag">Старт</span><h3>Starter</h3><div class="pr">$9 <small>/ міс</small></div><ul><li>Планер для РДУГ і твій власний план</li><li>Сад, щоденник, майндмапа</li><li>Уроки по блогінгу від Алени</li><li>AI-помічник Ронбі: ідеї і план дня</li></ul><a class="btn line" href="app/">Обрати Starter</a></div>
+   <div class="pl rv"><span class="tag">Старт</span><h3>Starter</h3><div class="pr">$9 <small>/ міс</small></div><ul><li>Планер для РДУГ і твій власний план</li><li>Сад, щоденник, майндмапа</li><li>Уроки по блогінгу від Алени</li><li>AI-помічник Ронбі: ідеї і план дня</li></ul><span class="trial">7 днів безкоштовно</span><a class="btn line" href="app/">Спробувати Starter</a></div>
    <div class="pl best rv"><div class="pic bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
 <defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
 <g stroke="#16141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="legs">
@@ -931,7 +1084,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 <g class="eye " style="transform-origin:36.5px 29px"><ellipse cx="36.5" cy="29" rx="19.5" ry="15" fill="#fff" transform="rotate(-20 36.5 29)"/><circle class="pup" cx="36.5" cy="29" r="7" fill="#16141f" data-m="7"/><circle class="pup gl" cx="34.05" cy="26.2" r="1.9600000000000002" fill="#fff" data-m="7"/></g>
 <ellipse cx="62" cy="76" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/><ellipse cx="104" cy="70" rx="8" ry="4.5" fill="#ff8a7a" opacity=".7"/>
 <path class="mouth" d="M70 82 Q84 96 98 80" stroke="#16141f" stroke-width="5" stroke-linecap="round" fill="none"/>
-</svg></div><span class="tag">Рекомендую</span><h3>Professional</h3><div class="pr">$19 <small>/ міс</small></div><ul><li>Усе зі Starter</li><li>Уся команда AI-помічників: стратегія, розпаковка, контент-план, сценарії</li><li>Квіз тижня з фідбеком</li><li>Спільнота, зустрічі і подкасти</li></ul><a class="btn" href="app/">Беру Professional</a></div>
+</svg></div><span class="tag">Рекомендую</span><h3>Professional</h3><div class="pr">$19 <small>/ міс</small></div><ul><li>Усе зі Starter</li><li>Уся команда AI-помічників: стратегія, розпаковка, контент-план, сценарії</li><li>Квіз тижня з фідбеком</li><li>Спільнота, зустрічі і подкасти</li></ul><span class="trial">7 днів безкоштовно</span><a class="btn" href="app/">Спробувати Professional</a></div>
    <div class="pl rv"><span class="tag">Глибше</span><h3>Studio</h3><div class="pr">від $39 <small>/ міс</small></div><ul><li>Усе з Professional</li><li>Чати з маркетологом: я, Алена, особисто</li><li>Уроки і чати з коучем</li><li>Психологічна підтримка і робота з установками</li><li>Для команд: ролі й доступи</li></ul><a class="btn line" href="https://ig.me/m/aleneasolovejko" target="_blank" rel="noopener">Написати мені</a></div>
   </div>
   <div class="cmpb"><button id="cmpb">Порівняти тарифи ↓</button></div>
@@ -957,7 +1110,7 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 
 <section class="sec" style="padding-top:20px">
  <div class="w">
-  <div class="sh rv"><span class="ch"><b>11</b>Скоро</span><h2>Нове <span class="lt">в</span> ob.content</h2></div>
+  <div class="sh rv"><span class="ch"><b>14</b>Скоро</span><h2>Нове <span class="lt">в</span> ob.content</h2></div>
   <div class="soon">
    <div class="sn glass rv"><span class="tg">скоро</span><h3>Маркетолог і коуч у чатах</h3><p>Я, Алена, відповідаю на питання про блог і продажі, а коуч допомагає з установками і страхами</p></div>
    <div class="sn glass rv"><span class="tg">скоро</span><h3>Публікація в соцмережі</h3><p>Створила допис і відправила в Instagram прямо з застосунку</p></div>
@@ -968,14 +1121,14 @@ body{font-size:16px}.sec{padding:84px 0}.hero{padding-top:110px}
 
 <section class="sec" id="faq" style="padding-top:20px">
  <div class="w">
-  <div class="sh c rv"><span class="ch"><b>12</b>Питання</span><h2>Коротко <span class="gr">про головне</span></h2></div>
+  <div class="sh c rv"><span class="ch"><b>15</b>Питання</span><h2>Коротко <span class="gr">про головне</span></h2></div>
   <div class="faq" id="faqbox"></div>
  </div>
 </section>
 
 <section class="fin">
  <div class="w"><div class="finbox rv">
-  <span class="ch"><b>13</b>Готова?</span><h2>Твій простір <span class="gr">уже чекає</span></h2><p>Реєстрація займає хвилину, а налаштування під себе ще п’ять</p>
+  <span class="ch"><b>16</b>Готова?</span><h2>Твій простір <span class="gr">уже чекає</span></h2><p>Перший тиждень безкоштовно. Реєстрація займає хвилину, а налаштування під себе ще п’ять</p>
   <div class="row"><a class="btn hot" href="app/">Створити свій простір <span class="ar">→</span></a><a class="btn line" href="app/">Увійти</a></div>
   <div class="crowd"><div class="bob"><svg class="chr konbi" viewBox="-34 -8 215 172" aria-hidden="true">
 <defs><linearGradient id="gYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs>
@@ -1062,6 +1215,7 @@ var F=[['Це застосунок чи сайт?','Застосунок, яки
 ['Що таке сад?','Гра всередині застосунку. Виконуєш свій план, отримуєш краплі, купуєш землю, добрива і нові квіти. Так ти вирощуєш себе'],
 ['Мої записи хтось бачить?','Щоденник, ідеї і майндмапи приватні. У спільноті видно тільки те, чим ти сама поділилась'],
 ['Чи буде жива людина, а не тільки AI?','Так! У чатах є я, маркетолог Алена, і коуч. Помічники роблять рутину, а ми відповідаємо на твої питання і даємо фідбек'],
+['Є пробний період?','Так! Перші 7 днів безкоштовно на будь-якому тарифі, з усіма помічниками і садом. Якщо не підійде, просто скасуй до кінця тижня'],
 ['Як скасувати підписку?','Будь-коли, в один клік. Твої записи залишаться']];
 var fb=document.getElementById('faqbox');fb.innerHTML=F.map(function(f){return '<div class="q rv"><button>'+f[0]+'<i>+</i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'}).join('');
 fb.addEventListener('click',function(e){var b=e.target.closest('.q button');if(b)b.parentElement.classList.toggle('on')});
@@ -1091,12 +1245,155 @@ function onScroll(){var Hh=main.scrollHeight-innerHeight,p=Math.min(1,Math.max(0
 addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});addEventListener('resize',buildThread);addEventListener('load',buildThread);setTimeout(buildThread,400);
 // assistant
 var reply=document.getElementById('reply'),q=document.getElementById('askq');
-function answer(t){if(!t)return;reply.textContent='Конбі: записав «'+t+'». Відкриваю твій простір, там продовжимо разом…';try{sessionStorage.setItem('rk_first',t)}catch(e){}setTimeout(function(){location.href='app/'},1600)}
+function answer(t){if(!t)return;reply.textContent=(window.obLang&&obLang()==='en')?'Konbi: saved “'+t+'”. Opening your space, let’s continue there…':'Конбі: записав «'+t+'». Відкриваю твій простір, там продовжимо разом…';try{sessionStorage.setItem('rk_first',t)}catch(e){}setTimeout(function(){location.href='app/'},1600)}
 document.querySelectorAll('.chips button').forEach(function(t){t.addEventListener('click',function(){q.value=t.dataset.say;answer(t.dataset.say)})});
 document.getElementById('ask').addEventListener('submit',function(e){e.preventDefault();answer(q.value.trim())});
 var mic=document.getElementById('mic'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 mic.addEventListener('click',function(){if(!SR){reply.textContent='Цей браузер не вміє слухати. Напиши, будь ласка, текстом';return}var r=new SR();r.lang='uk-UA';r.interimResults=true;mic.classList.add('on');reply.textContent='Слухаю…';r.onresult=function(ev){q.value=Array.from(ev.results).map(function(x){return x[0].transcript}).join(' ')};r.onend=function(){mic.classList.remove('on');reply.textContent=q.value?'Натисни стрілку, і я збережу':''};r.start()});
 document.getElementById('tgl').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('rk_theme',d?'dark':'light')}catch(e){}});
+})();
+</script>
+<script>window.OB_EN={"ob.content · блогінг для творчих людей": "ob.content · blogging for creative people", "AI-помічники": "AI helpers", "Спробувати": "Try it", "Команда": "Team", "Можливості": "Features", "Тарифи": "Pricing", "Питання": "FAQ", "Увійти": "Log in", "Створити свій простір": "Create your space", "Блогінг для творчих людей": "Blogging for creative people", "Твоя творчість": "Your creativity", "має приносити": "should bring you", "гроші": "money", "Художник не має голодати! ob.content допомагає вести блог системно і отримувати з нього клієнтів, навіть якщо ти не розбираєшся в маркетингу. AI-помічники роблять стратегію, контент-план і сценарії за тебе, а планер зроблений і для людей з РДУГ": "An artist shouldn’t starve! ob.content helps you blog consistently and get clients from it, even if you know nothing about marketing. AI helpers build your strategy, content plan and scripts, and the planner is made for people with ADHD too", "Спробувати 7 днів безкоштовно": "Try 7 days free", "Спробувати помічників": "Try the helpers", "Привіт~": "Hi there~", "Конбі слухає": "Konbi is listening", "скажи, що треба, і я зроблю це з тобою": "tell me what you need and we’ll do it together", "Що зробимо сьогодні?": "What shall we do today?", "Стратегія": "Strategy", "Контент-план": "Content plan", "Сценарій рілс": "Reel script", "художник не має голодати": "an artist shouldn’t starve", "твоя творчість приносить гроші": "your creativity brings money", "планер для РДУГ": "a planner for ADHD", "AI-помічники всюди": "AI helpers everywhere", "Знайомо?": "Sound familiar?", "Ідеї в нотатках, стратегія в голові,": "Ideas in your notes, strategy in your head,", "а клієнтів усе немає": "but still no clients", "Ти робиш красиво, але блог живе ривками: тиждень щодня, потім місяць тиші. Гортай нижче, і все збереться в один спокійний день": "Your work is beautiful, but your blog lives in bursts: a week of daily posts, then a month of silence. Scroll down and it all comes together into one calm day", "твій звичайний вівторок": "your usual Tuesday", "Сьогодні": "Today", "Ідея для рілс про мій процес": "A reel idea about my process", "нотатки": "notes", "Клієнтка чекає відповідь з четверга": "A client has been waiting for a reply since Thursday", "директ": "DMs", "Стратегія, яку я так і не написала": "The strategy I never wrote", "голова": "my head", "План на тиждень, який я кинула": "The weekly plan I dropped", "Спорт і вода «з понеділка»": "Workouts and water “starting Monday”", "знову": "again", "Ти розповідаєш один раз.": "You tell us once.", "Далі помічники роблять за тебе": "Then the helpers do the work for you", "На старті заповнюєш коротку анкету про себе і свій проєкт. Потім просто кажеш голосом «склади стратегію», «зроби розпаковку», «дай ідеї для рілс», і персонаж робить це за готовими конструкторами. Як розмова з живою людиною, тільки без осуду і в будь-який час": "At the start you fill in a short profile about yourself and your project. Then you just say “build my strategy”, “do my brand unpacking”, “give me reel ideas”, and a character does it using ready-made builders. Like talking to a real person, only without judgement and at any time", "Розпаковка": "Brand unpacking", "Сценарії рілс": "Reel scripts", "Ідеї": "Ideas", "План дня": "Day plan", "Підтримка": "Support", "Конбі": "Konbi", "AI-помічник · система і стратегія": "AI helper · system and strategy", "говорить": "speaking", "Склади мені стратегію, я малюю портрети на замовлення": "Build me a strategy, I paint custom portraits", "Склала! Позиціонування: портрети, які дарують емоцію, для тих, хто шукає подарунок зі змістом. Рубрики: історії замовників, процес, до і після, м’який продаж": "Done! Positioning: portraits that give emotion, for people looking for a meaningful gift. Pillars: client stories, process, before and after, soft selling", "Записати в конструктор і поставити публікації в план на тиждень?": "Shall I save it to your builder and put the posts into this week’s plan?", "Так!": "Yes!", "це": "is", "Назва народилася з імен двох головних помічників. Ронбі відповідає за потік ідей і творчість, Конбі за структуру і систему. Разом вони точка опори, де креатив і порядок працюють як одне ціле. А поруч ще шестеро, у кожного своя робота": "The name comes from the two main helpers. Ronbi is in charge of the flow of ideas and creativity, Konbi of structure and system. Together they are a point of support where creativity and order work as one. And there are six more, each with their own job", "rOnBi · творчість": "rOnBi · creativity", "Ронбі": "Ronbi", "Ідеї, контент, голос": "Ideas, content, voice", "Не знаю, що знімати": "I don’t know what to film", "Зніми 10 секунд процесу без слів, а в кінці покажи результат. Ось ще 4 ідеї!": "Film 10 seconds of your process with no words and show the result at the end. Here are 4 more ideas!", "kOnBi · система": "kOnBi · system", "Стратегія, розпаковка, план": "Strategy, unpacking, plan", "Допоможи зі стратегією": "Help me with my strategy", "П’ять питань, і в тебе буде позиціонування, рубрики і ритм публікацій": "Five questions and you’ll have positioning, content pillars and a posting rhythm", "ідеї і творчість": "ideas and creativity", "Ловить ідеї голосом, дає теми для рілс, допомагає з контентом": "Catches ideas by voice, suggests reel topics, helps with content", "система і стратегія": "system and strategy", "Складає стратегію, розпаковку і контент-план з твоєї анкети": "Builds your strategy, brand unpacking and content plan from your profile", "Ліля": "Lily", "твій сад": "your garden", "Росте, коли ти виконуєш свій план: блог, спорт, їжа, установки": "Grows when you follow your plan: blog, sport, food, mindset", "Сонька": "Sunny", "маршрут дня": "your daily route", "Один фокус на день і м’які нагадування, без сорому": "One focus a day and gentle reminders, no shame", "Дощик": "Raindrop", "клієнти і гроші": "clients and money", "Приносить дощ із заявок: директ, кодові слова, продажі": "Brings a rain of leads: DMs, code words, sales", "Іскра": "Spark", "настрій і підтримка": "mood and support", "Щоденник, страх проявлятися, синдром самозванця": "Diary, fear of showing up, impostor syndrome", "Питайко": "Asky", "уроки і квізи": "lessons and quizzes", "Короткі уроки, конспект і квіз щотижня": "Short lessons, notes and a weekly quiz", "Олівчик": "Pencil", "тексти і сценарії": "texts and scripts", "Хуки, сценарії рілс, дописи, які продають м’яко": "Hooks, reel scripts, posts that sell gently", "Спробуй на собі": "Try it yourself", "Дай команді завдання": "Give the team a task", "просто зараз": "right now", "Напиши, чим ти займаєшся, обери помічника і подивись, як він працює. Без реєстрації і без оплати": "Write what you do, pick a helper and see how it works. No sign-up and no payment", "1. Обери помічника": "1. Pick a helper", "стратегія": "strategy", "ідеї для рілс": "reel ideas", "сценарій": "script", "план тижня": "week plan", "клієнти": "clients", "Сітка": "Grid", "9 постів": "9 posts", "2. Розкажи про себе": "2. Tell us about yourself", "Художниця": "Artist", "Фотографка": "Photographer", "Майстриня манікюру": "Nail artist", "Кондитерка": "Baker", "Зробити": "Do it", "онлайн": "online", "Привіт! Напиши зліва, чим ти займаєшся, і натисни «Зробити». Я покажу, як працюю": "Hi! Write on the left what you do and press “Do it”. I’ll show you how I work", "Ще варіант": "Another version", "Забрати в мій простір": "Take it to my space", "уроки по блогінгу": "blogging lessons", "квіз тижня": "weekly quiz", "мій сад": "my garden", "майндмапа": "mind map", "спільнота": "community", "маркетолог і коуч у чатах": "marketer and coach in chats", "Увімкни": "Turn on", "те, що треба": "what you need", "При реєстрації ти сама налаштовуєш платформу під себе. Увімкни перемикач, і відкриється, що всередині. Вимкни, щоб повернутися до списку": "When you sign up, you set the platform up for yourself. Flip a switch to see what’s inside. Switch it off to go back to the list", "Планер для РДУГ": "ADHD planner", "Не класичний планер.": "Not a classic planner.", "Він зроблений і для людей з": "It’s made for people with", "РДУГ": "ADHD too", "Розфокус, десять вкладок і «почну з понеділка» знайомі багатьом творчим людям. Тому тут усе інакше": "Losing focus, ten open tabs and “I’ll start on Monday” are familiar to many creative people. That’s why everything works differently here", "Голос замість списків": "Voice instead of lists", "Надиктуй думки, помічник розкладе їх на кроки": "Dictate your thoughts, the helper splits them into steps", "Один фокус на день": "One focus a day", "Без простирадла задач, що лякає зранку": "No scary bedsheet of tasks in the morning", "Маленькі кроки": "Small steps", "П’ять хвилин теж рахуються, і Ліля дає за них краплі": "Five minutes count too, and Lily gives you drops for them", "М’які нагадування": "Gentle reminders", "Без сорому і червоних «прострочено»": "No shame and no red “overdue”", "Всередині": "Inside", "Так виглядає": "This is what", "твій день у": "your day looks like in", "План на день": "Day plan", "Вівторок": "Tuesday", "Урок «Стратегія»": "Lesson “Strategy”", "Рілс про процес": "Process reel", "Відповісти в директі": "Reply in DMs", "Прогулянка": "Walk", "Щоденник": "Diary", "Щоденник настрою · Іскра": "Mood diary · Spark", "Грудень у кольорах": "December in colours", "Урок · Питайко": "Lesson · Asky", "Сценарій рілс за 5 хвилин": "A reel script in 5 minutes", "Майндмапа": "Mind map", "Мій блог": "My blog", "Про що говорю": "What I talk about", "Мої клієнти": "My clients", "Ідеї для рілс": "Reel ideas", "Що продаю": "What I sell", "Мій сад · Ліля": "My garden · Lily", "12 крапель": "12 drops", "Квіз тижня": "Weekly quiz", "4 з 5": "4 of 5", "і фідбек на кожну відповідь": "and feedback on every answer", "Клієнти · Дощик": "Clients · Raindrop", "Заявки за місяць": "Leads this month", "Контент-план,": "A content plan", "який видно": "you can see", "Плануй пости так, як їх побачать у твоєму профілі. Завантажуй фото, міняй порядок перетягуванням, став статуси і дати. А якщо порожньо, Конбі заповнить сітку на тиждень за один клік": "Plan your posts the way they will look on your profile. Upload photos, reorder by dragging, set statuses and dates. And if it’s empty, Konbi fills your grid for the week in one click", "Ідея, чернетка, готово, опубліковано": "Idea, draft, ready, published", "Рілс, карусель, пост у кожній плитці": "Reel, carousel or post on every tile", "Перетягни, щоб змінити порядок": "Drag to change the order", "Календар і сітка в одному плані": "Calendar and grid in one plan", "Спланувати свою сітку": "Plan my grid", "Рілс · пт": "Reel · Fri", "Карусель": "Carousel", "Готово ✓": "Ready ✓", "@мій_блог": "@my_blog", "малюю портрети на замовлення": "I paint custom portraits", "у плані": "planned", "готово": "ready", "вийшло": "published", "Календар": "Calendar", "Твій шлях": "Your path", "Від «не знаю, з чого почати»": "From “I don’t know where to start”", "до перших клієнтів з блогу": "to your first clients from your blog", "Сонька йде цим шляхом разом з тобою. Гортай і дивись": "Sunny walks this path with you. Scroll and see", "Налаштування": "Setup", "Обираєш, над чим працювати, і розповідаєш про себе": "You choose what to work on and tell us about yourself", "Квіз": "Quiz", "П’ять питань без оцінок, щоб знати, з чого почати": "Five questions, no grades, to know where to start", "Свій план": "Your own plan", "Ти сама вирішуєш, що і як часто": "You decide what and how often", "Уроки і помічники": "Lessons and helpers", "Короткий урок, а потім помічник робить разом з тобою": "A short lesson, then a helper does it with you", "Перевіряєш себе і отримуєш фідбек": "You test yourself and get feedback", "Клієнти і сад": "Clients and garden", "Блог приносить заявки, а сад розквітає": "Your blog brings leads and your garden blooms", "Якщо я не можу змінити цей світ на краще, то я зміню те, з чим ви зіштовхуєтесь щодня": "If I can’t change this world for the better, I will change what you face every day", "Alena Solovejko · засновниця": "Alena Solovejko · founder", "Тебе чують": "You are heard", "Твої ідеї мають місце": "Your ideas have a place", "Ти не одна": "You are not alone", "Творчість отримує опору": "Creativity gets support", "Тобі сюди, якщо": "This is for you if", "Чим би ти не займалась,": "Whatever you do,", "тобі сюди": "this is for you", "Неважливо, малюєш, шиєш, фотографуєш чи навчаєш. Якщо хочеш вести свій блог і мати з нього клієнтів, ob.content для тебе": "It doesn’t matter if you paint, sew, take photos or teach. If you want to run your blog and get clients from it, ob.content is for you", "Хочеш клієнтів з блогу": "You want clients from your blog", "І не хочеш вчити заумний маркетинг з нуля": "And you don’t want to learn complicated marketing from scratch", "Починаєш і кидаєш": "You start and give up", "Тиждень щодня, а потім місяць тиші": "A week of daily posts, then a month of silence", "Маєш РДУГ або розфокус": "You have ADHD or lose focus", "І звичайні планери тебе тільки сварять": "And regular planners only scold you", "Боїшся проявлятися": "You’re afraid of showing up", "Синдром самозванця, «хто я така, щоб вчити»": "Impostor syndrome, “who am I to teach”", "Працюєш сама": "You work alone", "І дуже бракує своїх людей і підтримки": "And you really miss your people and support", "Хочеш системи": "You want a system", "Розуміти, що робиш і навіщо, а не вгадувати": "To understand what you do and why, not guess", "Тест": "Test", "Який помічник": "Which helper", "потрібен тобі першим?": "do you need first?", "П’ять простих питань, одна хвилина. В кінці отримаєш свого помічника, перший крок і формат, з якого варто почати": "Five simple questions, one minute. At the end you get your helper, a first step and the plan to start with", "Обери": "Choose", "свій формат": "your plan", "Перші 7 днів безкоштовно на будь-якому тарифі. Скасувати можна будь-коли, твої записи нікуди не зникнуть": "The first 7 days are free on any plan. Cancel anytime, your notes stay with you", "Старт": "Start", "/ міс": "/ mo", "Планер для РДУГ і твій власний план": "ADHD planner and your own plan", "Сад, щоденник, майндмапа": "Garden, diary, mind map", "Уроки по блогінгу від Алени": "Blogging lessons from Alena", "AI-помічник Ронбі: ідеї і план дня": "AI helper Ronbi: ideas and day plan", "7 днів безкоштовно": "7 days free", "Спробувати Starter": "Try Starter", "Рекомендую": "Recommended", "Усе зі Starter": "Everything in Starter", "Уся команда AI-помічників: стратегія, розпаковка, контент-план, сценарії": "The whole AI team: strategy, brand unpacking, content plan, scripts", "Квіз тижня з фідбеком": "Weekly quiz with feedback", "Спільнота, зустрічі і подкасти": "Community, meetups and podcasts", "Спробувати Professional": "Try Professional", "Глибше": "Deeper", "від $39": "from $39", "Усе з Professional": "Everything in Professional", "Чати з маркетологом: я, Алена, особисто": "Chats with a marketer: me, Alena, in person", "Уроки і чати з коучем": "Lessons and chats with a coach", "Психологічна підтримка і робота з установками": "Psychological support and mindset work", "Для команд: ролі й доступи": "For teams: roles and access", "Написати мені": "Message me", "Порівняти тарифи ↓": "Compare plans ↓", "Планування": "Planning", "Планер для РДУГ і власний план": "ADHD planner and your own plan", "Навчання": "Learning", "Уроки по блогінгу, конспекти": "Blogging lessons, notes", "Чати з маркетологом (Алена особисто)": "Chats with a marketer (Alena in person)", "Ронбі: ідеї і план дня": "Ronbi: ideas and day plan", "Стратегія, розпаковка, контент-план, сценарії": "Strategy, brand unpacking, content plan, scripts", "Спільнота, зустрічі, подкасти": "Community, meetups, podcasts", "Психологічна підтримка": "Psychological support", "Скоро": "Coming soon", "Нове": "New", "в": "in", "скоро": "soon", "Маркетолог і коуч у чатах": "Marketer and coach in chats", "Я, Алена, відповідаю на питання про блог і продажі, а коуч допомагає з установками і страхами": "I, Alena, answer your questions about blogging and sales, and a coach helps with mindset and fears", "Публікація в соцмережі": "Posting to social media", "Створила допис і відправила в Instagram прямо з застосунку": "Create a post and send it to Instagram right from the app", "Монтаж з помічником": "Editing with a helper", "Ронбі підкаже структуру рілс і допоможе з субтитрами": "Ronbi suggests a reel structure and helps with subtitles", "Коротко": "In short", "про головне": "the essentials", "Готова?": "Ready?", "Твій простір": "Your space", "уже чекає": "is already waiting", "Перший тиждень безкоштовно. Реєстрація займає хвилину, а налаштування під себе ще п’ять": "The first week is free. Sign-up takes a minute and setting it up for yourself another five", "Каталог експертів": "Expert catalogue", "Нагору ↑": "Back to top ↑", "Мова": "Language", "Світла чи темна тема": "Light or dark theme", "Напр. «склади мені стратегію»": "E.g. “build me a strategy”", "Твоє питання": "Your question", "Надиктувати": "Dictate", "Надіслати": "Send", "Чим займаєшся? Напр. малюю портрети на замовлення": "What do you do? E.g. I paint custom portraits", "Чим ти займаєшся": "What do you do", "Для кого? Напр. для тих, хто шукає подарунок": "Who is it for? E.g. people looking for a gift", "Для кого": "Who is it for", "Роблять роботу за тебе": "They do the work for you", "Стратегія і розпаковка з твоєї анкети": "Strategy and brand unpacking from your profile", "Контент-план і ідеї на тиждень": "Content plan and ideas for the week", "Сценарії рілс і дописи": "Reel scripts and posts", "Розмова голосом, як з живою людиною": "Talk by voice, like with a real person", "Твій власний план": "Your own plan", "Ти сама обираєш, що і як часто": "You choose what and how often", "М’які нагадування без сорому": "Gentle reminders, no shame", "Уроки і квізи": "Lessons and quizzes", "Блогінг без заумних слів": "Blogging without jargon", "Короткий урок на початку кожного розділу": "A short lesson at the start of every section", "Конспект і квіз до кожного уроку": "Notes and a quiz for every lesson", "Уроки від Алени": "Lessons from Alena", "Сад": "Garden", "Вирощуй себе": "Grow yourself", "Краплі за кожен виконаний пункт": "Drops for every task you finish", "Земля, добрива і нові квіти": "Soil, fertilisers and new flowers", "Колекція квітів": "Flower collection", "Блог, спорт, їжа, установки разом": "Blog, sport, food, mindset together", "Майндмапа і щоденник": "Mind map and diary", "Для творчого потоку": "For your creative flow", "Думки гілками, як у Miro": "Thoughts in branches, like in Miro", "Щоденник настрою": "Mood diary", "Робота з установками": "Mindset work", "Дошка натхнення": "Inspiration board", "Спільнота і клієнти": "Community and clients", "Зустрічі й подкасти": "Meetups and podcasts", "Фідбек від своїх людей": "Feedback from your people", "Профіль і каталог": "Profile and catalogue", "Заявки від клієнтів": "Leads from clients", "Це застосунок чи сайт?": "Is it an app or a website?", "Застосунок, який відкривається в браузері. Додай його на екран телефона, і він працюватиме як звичайна програма": "An app that opens in your browser. Add it to your phone’s home screen and it works like a regular app", "Я не розбираюсь у маркетингу. Мені сюди?": "I know nothing about marketing. Is it for me?", "Так, саме тобі. Короткі уроки пояснюють усе простими словами, а помічники роблять стратегію і контент-план за тебе": "Yes, exactly for you. Short lessons explain everything in simple words, and the helpers build your strategy and content plan for you", "Як працюють AI-помічники?": "How do the AI helpers work?", "На старті ти коротко розповідаєш про себе і свій проєкт. Потім просто кажеш, що треба, і персонаж складає стратегію, розпаковку, контент-план чи сценарій": "At the start you briefly tell us about yourself and your project. Then you just say what you need, and a character builds a strategy, brand unpacking, content plan or script", "У мене РДУГ. Це спрацює?": "I have ADHD. Will it work?", "Планер зроблений і для людей з РДУГ: один фокус на день, голос замість списків, маленькі кроки і м’які нагадування": "The planner is made for people with ADHD too: one focus a day, voice instead of lists, small steps and gentle reminders", "Що таке сад?": "What is the garden?", "Гра всередині застосунку. Виконуєш свій план, отримуєш краплі, купуєш землю, добрива і нові квіти. Так ти вирощуєш себе": "A game inside the app. Follow your plan, earn drops, buy soil, fertilisers and new flowers. That’s how you grow yourself", "Мої записи хтось бачить?": "Can anyone see my notes?", "Щоденник, ідеї і майндмапи приватні. У спільноті видно тільки те, чим ти сама поділилась": "Your diary, ideas and mind maps are private. In the community people only see what you share yourself", "Чи буде жива людина, а не тільки AI?": "Will there be a real person, not only AI?", "Так! У чатах є я, маркетолог Алена, і коуч. Помічники роблять рутину, а ми відповідаємо на твої питання і даємо фідбек": "Yes! In the chats there’s me, marketer Alena, and a coach. The helpers do the routine, and we answer your questions and give feedback", "Є пробний період?": "Is there a free trial?", "Так! Перші 7 днів безкоштовно на будь-якому тарифі, з усіма помічниками і садом. Якщо не підійде, просто скасуй до кінця тижня": "Yes! The first 7 days are free on any plan, with all the helpers and the garden. If it’s not for you, just cancel before the week ends", "Як скасувати підписку?": "How do I cancel my subscription?", "Будь-коли, в один клік. Твої записи залишаться": "Anytime, in one click. Your notes stay", "Конбі: записав «": "Konbi: saved «", "». Відкриваю твій простір, там продовжимо разом…": "». Opening your space, let’s continue there…", "Цей браузер не вміє слухати. Напиши, будь ласка, текстом": "This browser can’t listen. Please type instead", "Слухаю…": "Listening…", "Натисни стрілку, і я збережу": "Press the arrow and I’ll save it"};</script><script>(function(){
+var LANG=(function(){try{return localStorage.getItem('ob_lang')||'uk'}catch(e){return 'uk'}})();
+window.obLang=function(){return LANG};
+function T(u,e){return LANG==='en'?e:u}
+function pick(a,n){a=a.slice();var o=[];while(a.length&&o.length<n)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BG=['bg1','bg2','bg3','bg4','bg5','bg6','bg7','bg8','bg9','bg10'].map(function(b){return 'img/rk/bg/'+b+'.jpg'});
+var FC=['ronbi','konbi','lilia','bug','hmara','iskra','pyt','oliv','kvitka'].map(function(f){return 'img/rk/face-'+f+'.svg'});
+
+/* ---------- try the team ---------- */
+var HL={k:['Конбі','Konbi','AI-помічник · система і стратегія','AI helper · system and strategy','konbi'],
+ r:['Ронбі','Ronbi','AI-помічник · ідеї і творчість','AI helper · ideas and creativity','ronbi'],
+ o:['Олівчик','Pencil','AI-помічник · тексти і сценарії','AI helper · texts and scripts','oliv'],
+ b:['Сонька','Sunny','AI-помічниця · маршрут дня','AI helper · your daily route','bug'],
+ h:['Дощик','Raindrop','AI-помічник · клієнти і гроші','AI helper · clients and money','hmara'],
+ g:['Ліля','Lily','AI-помічниця · сітка і контент-план','AI helper · grid and content plan','lilia']};
+var EX=[['малюю портрети на замовлення','для тих, хто шукає подарунок зі змістом','I paint custom portraits','people looking for a meaningful gift'],
+ ['знімаю сімейні фотосесії','для мам з маленькими дітьми','I shoot family photo sessions','moms with little kids'],
+ ['роблю манікюр','для дівчат, які хочуть охайні нігті без кожного тижня в салоні','I do manicures','women who want neat nails without weekly salon visits'],
+ ['печу торти на замовлення','для тих, хто святкує вдома','I bake custom cakes','people celebrating at home']];
+var cur='k',last=null;
+var tpick=document.getElementById('tpick');if(!tpick)return;
+var tout=document.getElementById('tout'),tact=document.getElementById('tact'),twho=document.getElementById('twho'),taud=document.getElementById('taud');
+function setH(h){cur=h;var x=HL[h];document.getElementById('tav').src='img/rk/face-'+x[4]+'.svg';document.getElementById('tnm').textContent=T(x[0],x[1]);document.getElementById('trl').textContent=T(x[2],x[3]);
+ tpick.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.h===h)})}
+tpick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setH(b.dataset.h);if(twho.value.trim())run()});
+document.querySelector('.tex').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=EX[+b.dataset.ex];twho.value=T(x[0],x[2]);taud.value=T(x[1],x[3]);run()});
+document.getElementById('tform').addEventListener('submit',function(e){e.preventDefault();run()});
+document.getElementById('tmore').addEventListener('click',function(){run()});
+
+function row(n,c,html){return '<div class="row2" style="--c:'+c+'"><em>'+n+'</em><span>'+html+'</span></div>'}
+var COL=['#7350c0','#f70358','#ff7e31','#01c6fc','#1291eb','#feb830','#fe3343'];
+var IDEAS=[['10 секунд процесу без слів, а в кінці результат','10 seconds of process, no words, result at the end'],
+ ['До і після: одна робота, один день','Before and after: one piece, one day'],
+ ['3 питання, які мені ставлять перед замовленням','3 questions clients ask before ordering'],
+ ['З чого складається ціна однієї роботи','What the price of one piece is made of'],
+ ['Реакція клієнта на готовий результат','A client reacting to the finished result'],
+ ['День зі мною: від кави до відправки замовлення','A day with me: from coffee to shipping an order'],
+ ['Міф про мою сферу, в який вірять усі','A myth about my field everyone believes'],
+ ['Що я зробила б інакше, якби починала зараз','What I would do differently if I started today'],
+ ['Розпаковка матеріалів, з якими я працюю','Unboxing the materials I work with'],
+ ['Помилка, яка коштувала мені замовлення','A mistake that cost me an order'],
+ ['Як виглядає моє робоче місце о 23:00','What my workspace looks like at 11 pm'],
+ ['Відгук, який я перечитую, коли опускаються руки','The review I reread when I want to give up']];
+var TYP=[['Рілс','Reel'],['Карусель','Carousel'],['Пост','Post']];
+var HOOKS=[['Мені сказали, що це не робота, а хобі','They told me this is a hobby, not a job'],
+ ['Скільки насправді коштує те, що я роблю за 3 години?','How much is 3 hours of my work really worth?'],
+ ['Я майже відмовилась від цього замовлення','I almost turned this order down'],
+ ['Ніхто не бачить, що відбувається до того, як ти отримуєш результат','Nobody sees what happens before you get the result']];
+function who(){return twho.value.trim()||T('займаюсь творчістю','do creative work')}
+function aud(){return taud.value.trim()||T('для людей, які цінують мою роботу','people who value my work')}
+function gridHTML(titles){return '<div class="tgrid">'+titles.map(function(t,i){return '<div style="background-image:url('+BG[(i*3+Math.floor(Math.random()*10))%10]+');animation-delay:'+(i*.07)+'s"><img src="'+FC[(i+Math.floor(Math.random()*9))%9]+'" alt=""><span>'+esc(t)+'</span></div>'}).join('')+'</div>'}
+function build(){var w=esc(who()),a=esc(aud());
+ if(cur==='k'){var rub=[[T('Процес і закулісся','Process and behind the scenes'),30],[T('Результати і відгуки','Results and reviews'),25],[T('Корисне для клієнта','Useful for the client'),25],[T('М’який продаж','Soft selling'),20]];
+  return {t:T('Склала стратегію! Ось коротко, а повну версію запишу в твій конструктор','Your strategy is ready! Here is the short version, the full one goes into your builder'),
+   h:'<div class="tres"><h4>'+T('Твоя міні-стратегія','Your mini strategy')+'</h4>'+
+   row('01',COL[0],'<b>'+T('Позиціонування','Positioning')+':</b> '+T('«','“')+w+T('» ','” for ')+a+'. '+T('Твоя сила в тому, що людина бачить процес і довіряє тобі ще до покупки','Your strength: people see the process and trust you before they buy'))+
+   row('02',COL[1],'<b>'+T('Рубрики','Content pillars')+':</b>'+rub.map(function(r,i){return '<div style="margin-top:8px;--c:'+COL[i]+'">'+r[0]+' · '+r[1]+'%<div class="bar"><i data-w="'+r[1]*3+'"></i></div></div>'}).join(''))+
+   row('03',COL[2],'<b>'+T('Ритм','Rhythm')+':</b> '+T('3 рілс і 2 каруселі на тиждень, сторіз щодня','3 reels and 2 carousels a week, stories every day'))+
+   row('04',COL[3],'<b>'+T('Ціль на 30 днів','30-day goal')+':</b> '+T('перші заявки з блогу через кодове слово в рілс','first leads from your blog through a code word in reels'))+'</div>'}}
+ if(cur==='r'){var id=pick(IDEAS,5);return {t:T('Тримай 5 ідей для рілс! Обирай ту, від якої хочеться знімати вже сьогодні','Here are 5 reel ideas! Pick the one you want to film today'),
+   h:'<div class="tres"><h4>'+T('Ідеї для тебе','Ideas for you')+'</h4>'+id.map(function(x,i){return row('0'+(i+1),COL[i],T(x[0],x[1]))}).join('')+'</div>'}}
+ if(cur==='o'){var hk=pick(HOOKS,1)[0];return {t:T('Написав сценарій рілс на 30 секунд. Можеш читати з телефона прямо під час зйомки','I wrote a 30-second reel script. You can read it from your phone while filming'),
+   h:'<div class="tres"><h4>'+T('Сценарій рілс','Reel script')+'</h4>'+
+   row(T('Хук','Hook'),COL[1],'«'+T(hk[0],hk[1])+'!»')+
+   row('2',COL[0],T('Покажи процес: руки, матеріали, деталі. Скажи, що ти ','Show the process: hands, materials, details. Say that you ')+'«'+w+'»'+T(', і що за кожною роботою стоять години, яких ніхто не бачить',' and that every piece takes hours nobody sees'))+
+   row('3',COL[2],T('Поясни, кому це потрібно: ','Explain who it is for: ')+a+T('. Одна жива деталь з реального замовлення','. One real detail from an actual order'))+
+   row('CTA',COL[3],T('«Хочеш так само? Напиши мені в директ слово ХОЧУ!»','“Want the same? DM me the word WANT!”'))+'</div>'}}
+ if(cur==='b'){var D=T('Пн Вт Ср Чт Пт Сб Нд','Mon Tue Wed Thu Fri Sat Sun').split(' ');var it=[T('Зняти рілс про процес','Film a process reel'),T('Відповісти всім у директ','Reply to all DMs'),T('Карусель з корисним','Useful carousel'),T('Сторіз: день зі мною','Stories: a day with me'),T('Рілс до і після','Before and after reel'),T('Вихідний, тільки сад і прогулянка','Day off, just the garden and a walk'),T('15 хвилин спланувати тиждень','15 minutes to plan the week')];
+  return {t:T('Склала план на тиждень! Один фокус на день, нічого зайвого','Your week is planned! One focus a day, nothing extra'),h:'<div class="tres"><h4>'+T('Твій тиждень','Your week')+'</h4>'+D.map(function(d,i){return row(d,COL[i%7],it[i])}).join('')+'</div>'}}
+ if(cur==='h'){return {t:T('Ось як блог почне приносити тобі клієнтів','Here is how your blog will start bringing clients'),h:'<div class="tres"><h4>'+T('Дощ із заявок','A rain of leads')+'</h4>'+
+   row('01',COL[3],T('У кожному рілс кодове слово: «напиши ХОЧУ, і я надішлю…»','A code word in every reel: “DM me WANT and I’ll send…”'))+
+   row('02',COL[4],T('Автовідповідь з подарунком і питанням, що саме людині треба','An auto-reply with a gift and a question about what they need'))+
+   row('03',COL[1],T('Сторіз раз на тиждень: відгук, ціна, вільні дати','Stories once a week: a review, the price, open dates'))+
+   row('04',COL[2],T('Записуй кожну заявку в ob., і Дощик покаже, що працює найкраще','Log every lead in ob. and Raindrop shows what works best'))+'</div>'}}
+ var g=pick(IDEAS,9).map(function(x){return T(x[0],x[1])});
+ return {t:T('Заповнила сітку на 9 постів. У застосунку можна поміняти порядок і завантажити свої фото','I filled a 9-post grid. In the app you can reorder it and upload your own photos'),h:gridHTML(g)};
+}
+function run(){if(!twho.value.trim()){twho.focus();twho.placeholder=T('Напиши хоча б кілька слів про себе','Write at least a few words about yourself');return}
+ var me='<div class="bub me">'+esc(twho.value.trim())+(taud.value.trim()?', '+esc(taud.value.trim()):'')+'</div>';
+ tout.innerHTML=me+'<div class="typing"><i></i><i></i><i></i></div>';tact.hidden=true;
+ setTimeout(function(){var r=build();last={h:cur,who:twho.value.trim(),aud:taud.value.trim()};
+  var extra=(cur==='k'||cur==='r')?'<div class="bub">'+T('А так це може виглядати у твоїй сітці:','And this is how it could look in your grid:')+'</div>'+gridHTML(pick(IDEAS,6).map(function(x){return T(x[0],x[1])})):'';
+  tout.innerHTML=me+'<div class="bub">'+r.t+'</div>'+r.h+extra;tact.hidden=false;
+  setTimeout(function(){tout.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.dataset.w+'%'})},60);
+  try{sessionStorage.setItem('ob_try',JSON.stringify(last))}catch(e){}
+  if(innerWidth<1000)tout.scrollIntoView({block:'nearest',behavior:'smooth'})},900)}
+window.obTryLang=function(){setH(cur);if(last)run()};
+
+/* ---------- grid showcase ---------- */
+var GT=[['Історія: як я почала','My story: how I started','Опубліковано','Published','#7350c0'],['Процес: мій ранок','Process: my morning','Опубліковано','Published','#7350c0'],['Ціна однієї роботи','The price of one piece','Готово','Ready','#01c6fc'],
+ ['До і після','Before and after','Готово','Ready','#01c6fc'],['Відгук Марини','Maryna’s review','Чернетка','Draft','#f70358'],['3 питання клієнтів','3 client questions','Ідея','Idea','#feb830'],
+ ['День зі мною','A day with me','Ідея','Idea','#feb830'],['Розпаковка','Unboxing','Чернетка','Draft','#f70358'],['Міф про мою сферу','A myth about my field','Ідея','Idea','#feb830'],
+ ['Робоче місце о 23:00','Workspace at 11 pm','Готово','Ready','#01c6fc'],['Продаж: запрошую','Sale: you are invited','Ідея','Idea','#feb830'],['Реакція клієнта','Client reaction','Чернетка','Draft','#f70358']];
+var sg=document.getElementById('sgrid');
+function drawGrid(){if(!sg)return;sg.innerHTML=GT.map(function(g,i){return '<div draggable="true" data-i="'+i+'" style="background-image:url('+BG[i%10]+');animation-delay:'+(i*.06)+'s"><i style="background:'+g[4]+(g[4]==='#7350c0'?';color:#fff':'')+'">'+T(g[2],g[3])+'</i><img src="'+FC[i%9]+'" alt=""><span>'+T(g[0],g[1])+'</span></div>'}).join('')}
+if(sg){drawGrid();var dragI=null;
+ sg.addEventListener('dragstart',function(e){var d=e.target.closest('[data-i]');if(d)dragI=+d.dataset.i});
+ sg.addEventListener('dragover',function(e){e.preventDefault()});
+ sg.addEventListener('drop',function(e){e.preventDefault();var d=e.target.closest('[data-i]');if(!d||dragI===null)return;var j=+d.dataset.i,x=GT.splice(dragI,1)[0];GT.splice(j,0,x);dragI=null;drawGrid()});
+ new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)sg.classList.add('in')})},{threshold:.2}).observe(sg)}
+
+/* ---------- quiz ---------- */
+var QQ=[[['Що найчастіше відбувається з твоїм блогом?','What usually happens with your blog?'],[['Ідей багато, але не знаю, з чого почати','Lots of ideas, but no idea where to start','k'],['Не знаю, що знімати','I don’t know what to film','r'],['Знімаю, але ніхто не купує','I post, but nobody buys','h'],['Починаю і кидаю','I start and then give up','b']]],
+ [['Ти сідаєш написати допис. Що далі?','You sit down to write a post. What happens next?'],[['Пишу годину, а потім видаляю','I write for an hour, then delete it','o'],['Відкладаю на завтра','I put it off until tomorrow','b'],['Не розумію, про що писати','I don’t know what to write about','r'],['Пишу, але звучить не як я','I write, but it doesn’t sound like me','o']]],
+ [['Як у тебе з планами?','How do you get on with plans?'],[['Пишу план і забуваю про нього','I write a plan and forget it','b'],['Не планую взагалі','I don’t plan at all','k'],['План є, сил немає','I have a plan but no energy','i'],['Плани є, але вони не ведуть до продажів','I have plans, but they don’t lead to sales','h']]],
+ [['Що найбільше зупиняє тебе проявлятися?','What stops you from showing up the most?'],[['Страшно, що засудять','I’m scared of being judged','i'],['Не знаю, як говорити про продаж','I don’t know how to talk about selling','h'],['Не розумію маркетинг','I don’t understand marketing','p'],['Не вистачає часу','I don’t have time','b']]],
+ [['Чого ти хочеш за місяць?','What do you want in a month?'],[['Систему і спокій у голові','A system and a calm mind','k'],['Перших клієнтів з блогу','First clients from my blog','h'],['Регулярний контент без мук','Regular content without pain','r'],['Повірити в себе','To believe in myself','i']]]];
+var QR={k:['konbi','Конбі','Konbi','Тобі бракує не ідей, а системи. Конбі складе стратегію з твоєї анкети, розкладе рубрики і ритм, і ти нарешті знатимеш, що робити кожного дня','You don’t lack ideas, you lack a system. Konbi builds a strategy from your profile, sets pillars and rhythm, and you finally know what to do every day','Заповни анкету і скажи «склади мені стратегію»','Fill in your profile and say “build my strategy”','Starter'],
+ r:['ronbi','Ронбі','Ronbi','Тобі потрібен потік ідей, які легко зняти. Ронбі ловить ідеї голосом і щотижня дає теми для рілс саме для твоєї справи','You need a flow of ideas that are easy to film. Ronbi catches ideas by voice and gives you reel topics for your work every week','Скажи Ронбі, чим займаєшся, і забери 5 ідей на тиждень','Tell Ronbi what you do and get 5 ideas for the week','Starter'],
+ o:['oliv','Олівчик','Pencil','Тобі важко писати, і це нормально. Олівчик пише хуки, сценарії і дописи твоїми словами, а ти тільки правиш','Writing is hard for you, and that’s okay. Pencil writes hooks, scripts and posts in your words, you only edit','Попроси перший сценарій рілс на 30 секунд','Ask for your first 30-second reel script','Professional'],
+ b:['bug','Сонька','Sunny','Тобі підійде м’який планер. Сонька дає один фокус на день, слухає голосом і не сварить, якщо щось не вийшло','A gentle planner suits you. Sunny gives you one focus a day, listens by voice and never scolds you','Натисни мікрофон і розкажи, що в тебе сьогодні','Tap the mic and say what you have today','Starter'],
+ h:['hmara','Дощик','Raindrop','Тобі потрібні не перегляди, а заявки. Дощик налаштує кодові слова, автовідповіді і покаже, що реально продає','You need leads, not views. Raindrop sets up code words and auto-replies and shows what really sells','Додай у наступний рілс кодове слово','Add a code word to your next reel','Professional'],
+ i:['iskra','Іскра','Spark','Спочатку треба повернути сили і віру в себе. Іскра працює зі страхом проявлятися і синдромом самозванця, а щоденник показує, як ти ростеш','First you need your energy and self-belief back. Spark helps with the fear of showing up and impostor syndrome, and your diary shows your growth','Запиши в щоденник одну перемогу за сьогодні','Write one win from today in your diary','Professional'],
+ p:['pyt','Питайко','Asky','Тобі потрібні прості пояснення без заумних слів. Питайко дає короткі уроки, конспекти і квіз щотижня','You need simple explanations without jargon. Asky gives short lessons, notes and a weekly quiz','Пройди перший урок «З чого почати блог»','Take the first lesson “Where to start your blog”','Starter']};
+var QI={"k": "Конбі", "r": "Ронбі", "o": "Олівчиком", "b": "Сонькою", "h": "Дощиком", "i": "Іскрою", "p": "Питайком"};
+var qz=document.getElementById('qz'),qi=0,sc={};
+function qDraw(){if(!qz)return;if(qi>=QQ.length)return qRes();var q=QQ[qi];
+ qz.innerHTML='<div class="qtop"><span>'+(qi+1)+' / '+QQ.length+'</span><div class="qbar"><i style="width:'+(qi/QQ.length*100)+'%"></i></div></div><h3>'+T(q[0][0],q[0][1])+'</h3><div class="qopts">'+q[1].map(function(o,i){return '<button data-k="'+o[2]+'"><em>'+'ABCD'[i]+'</em>'+T(o[0],o[1])+'</button>'}).join('')+'</div>'}
+function qRes(){var best='k',bv=-1;Object.keys(sc).forEach(function(k){if(sc[k]>bv){bv=sc[k];best=k}});var r=QR[best];
+ try{sessionStorage.setItem('ob_quiz',best)}catch(e){}
+ qz.innerHTML='<div class="qres"><img src="img/rk/face-'+r[0]+'.svg" alt=""><div><small>'+T('Твій перший помічник','Your first helper')+'</small><h3>'+T(r[1],r[2])+'</h3><p>'+T(r[3],r[4])+'</p><div class="qstep"><b>'+T('Перший крок','First step')+':</b> '+T(r[5],r[6])+'</div><div class="qstep"><b>'+T('Формат','Plan')+':</b> '+r[7]+T(', з нього варто почати',' is the best place to start')+'</div><div class="row"><a class="btn hot" href="app/">'+T('Почати з ','Start with ')+T(QI[best],r[2])+' <span class="ar">→</span></a><button class="btn line" id="qagain">'+T('Пройти ще раз','Take it again')+'</button></div></div></div>'}
+if(qz){qz.addEventListener('click',function(e){var b=e.target.closest('.qopts button');if(b){sc[b.dataset.k]=(sc[b.dataset.k]||0)+1+(qi===4?.5:0);qi++;qDraw();return}
+ if(e.target.closest('#qagain')){qi=0;sc={};qDraw()}});qDraw()}
+
+/* ---------- i18n ---------- */
+var D=window.OB_EN||{};
+function norm(s){return s.replace(/ /g,' ').replace(/\s+/g,' ').trim()}
+var ATTR=['placeholder','aria-label','title','alt'];
+function walk(root,to){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return 2;return n.nodeValue.trim()?1:2}});var n,L=[];while(n=w.nextNode())L.push(n);
+ L.forEach(function(n){if(to==='en'){var k=norm(n.nodeValue);if(D[k]){if(n.__ua==null)n.__ua=n.nodeValue;var lead=n.nodeValue.match(/^\s*/)[0],tr=n.nodeValue.match(/\s*$/)[0];n.nodeValue=lead+D[k]+tr}}else if(n.__ua!=null){n.nodeValue=n.__ua;n.__ua=null}});
+ root.querySelectorAll('*').forEach(function(el){ATTR.forEach(function(a){var v=el.getAttribute(a);if(!v)return;var key='__ua_'+a;if(to==='en'){var k=norm(v);if(D[k]){if(el[key]==null)el[key]=v;el.setAttribute(a,D[k])}}else if(el[key]!=null){el.setAttribute(a,el[key]);el[key]=null}})})}
+var MO=new MutationObserver(function(ms){if(LANG!=='en')return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)walk(n,'en');else if(n.nodeType===3&&n.parentNode)walk(n.parentNode,'en')})})});
+MO.observe(document.body,{childList:true,subtree:true});
+window.obTr=function(root){if(LANG==='en')walk(root||document.body,'en')};
+function setLang(l){LANG=l;try{localStorage.setItem('ob_lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'uk';
+ walk(document.body,l);document.title=l==='en'?'ob.content · blogging for creative people':'ob.content · блогінг для творчих людей';
+ var b=document.getElementById('lang');if(b)b.textContent=l==='en'?'UA':'EN';
+ drawGrid();qDraw();setH(cur);if(last)run();if(window.obSiteLang)window.obSiteLang()}
+var lb=document.getElementById('lang');if(lb)lb.addEventListener('click',function(){setLang(LANG==='en'?'uk':'en')});
+if(LANG==='en')setTimeout(function(){setLang('en')},0);else if(lb)lb.textContent='EN';
 })();
 </script>
 </body>
