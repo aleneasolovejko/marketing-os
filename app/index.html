@@ -261,6 +261,24 @@ html body.night .bx.lvl{background-color:#1c1828;background-blend-mode:normal}
 .rkmail.on{opacity:1;transform:translate(-50%,0)}
 .rkm-in{display:flex;gap:14px;background:#fff;border-radius:26px;padding:18px;box-shadow:0 30px 60px -20px rgba(60,30,120,.45),inset 0 0 0 1px #f0edf8}
 .rkm-in img{width:44px;height:44px;flex:none}.rkm-in small{color:var(--rk-mute);font:500 12px Onest;text-transform:uppercase;letter-spacing:.05em}.rkm-in b{display:block;font:400 20px 'Playfair Display',serif;margin:2px 0}.rkm-in p{margin:0 0 10px;font-size:15px;color:#4a4660}
+</style><style id="rk-lines">
+.rk-lines{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#app{position:relative;z-index:1}
+.rk-lines svg{position:absolute;inset:0;width:100%;height:100%}
+.rk-lines path{fill:none;stroke-width:22;stroke-linecap:round;opacity:.42;stroke-dasharray:700 500;animation:rkflow 18s linear infinite}
+.rk-lines .l2{stroke-width:16;opacity:.28;animation-duration:24s;animation-direction:reverse}
+.rk-lines .l3{stroke-width:12;opacity:.22;stroke-dasharray:420 380;animation-duration:15s}
+@keyframes rkflow{to{stroke-dashoffset:-2400}}
+.rk-lines img{position:absolute;opacity:.9}
+.rk-lines .rc{width:54px;right:3vw;top:38vh;animation:rkpeek 9s ease-in-out infinite}
+.rk-lines .ry{width:46px;left:calc(240px + 2vw);bottom:12vh;animation:rkpeek 11s ease-in-out infinite reverse}
+.rk-lines .rb{width:30px;animation:rkbug 32s linear infinite}
+@keyframes rkpeek{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes rkbug{0%{left:-40px;top:70vh;transform:rotate(80deg)}25%{left:30vw;top:62vh;transform:rotate(100deg)}50%{left:60vw;top:76vh;transform:rotate(70deg)}75%{left:85vw;top:66vh;transform:rotate(95deg)}100%{left:105vw;top:72vh;transform:rotate(85deg)}}
+html body .main h1:after,html body .rkt-head h1:after{content:"";display:block;width:120px;height:16px;margin-top:8px;background:url(../img/rk/wave.svg) repeat-x 0 0/40px 8px;animation:rkwv 2.4s linear infinite}
+@keyframes rkwv{to{background-position:40px 0}}
+@media(max-width:800px){.rk-lines path{stroke-width:16;opacity:.22}.rk-lines .ry{left:4vw;bottom:90px}.rk-lines .rc{width:40px}}
+@media(prefers-reduced-motion:reduce){.rk-lines *,.main h1:after{animation:none!important}}
 </style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
@@ -4233,5 +4251,5 @@ check();ping(true);setInterval(function(){ping(false)},4000);
 })();
 </script>
 <script id="rk-deco-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-deco')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-deco';d.setAttribute('aria-hidden','true');d.innerHTML='<img class="d1" src="'+P+'rib-crimson.svg" alt=""><img class="d2" src="'+P+'rib-sky.svg" alt=""><img class="d3" src="'+P+'char-red.svg" alt=""><img class="d4" src="'+P+'char-yellow.svg" alt="">';document.body.appendChild(d)}function sync(){if(document.getElementById('app'))return;document.body.classList.toggle('night',!document.documentElement.classList.contains('mg-day'))}function go(){add();sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}if(document.body)go();else addEventListener('DOMContentLoaded',go)})();</script>
-</body>
+<script id="rk-lines-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-lines')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-lines';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rl1" x1="0" x2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset=".5" stop-color="#7350c0"/><stop offset="1" stop-color="#f70358"/></linearGradient><linearGradient id="rl2" x1="0" x2="1"><stop offset="0" stop-color="#ff7e31"/><stop offset="1" stop-color="#ffc638"/></linearGradient><linearGradient id="rl3" x1="0" x2="1"><stop offset="0" stop-color="#f70358"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs><path class="l1" d="M-100 180 C 240 40, 420 360, 720 220 S 1180 20, 1560 200" stroke="url(#rl1)"/><path class="l2" d="M-80 760 C 200 620, 520 940, 860 780 S 1300 600, 1540 740" stroke="url(#rl2)"/><path class="l3" d="M1500 420 C 1220 560, 1080 300, 820 470 S 360 700, -120 520" stroke="url(#rl3)"/></svg><img class="rc" src="'+P+'char-red.svg" alt=""><img class="ry" src="'+P+'char-yellow.svg" alt=""><img class="rb" src="'+P+'ladybug.svg" alt="">';document.body.appendChild(d)}if(document.body)add();else addEventListener('DOMContentLoaded',add)})();</script></body>
 </html>
