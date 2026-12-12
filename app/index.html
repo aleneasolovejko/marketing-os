@@ -123,8 +123,8 @@ html body.night:not(.x):not(.y) .main .gcard h2{color:#fff!important}html body.n
 /* бенто: карта дня, картка-послання */
 html body:not(.night) .main .dmap{background:linear-gradient(160deg,#fff,#f3efff)!important}
 .dmap{position:relative}.dmap:after{content:"";position:absolute;right:20px;top:18px;width:44px;height:38px;background:url(../img/rk/face-konbi.svg) center/contain no-repeat;animation:rkbob 3.6s ease-in-out infinite reverse}
-html body .gtb{background:radial-gradient(70% 60% at 20% 10%,#ffb0d0,transparent 60%),radial-gradient(70% 60% at 90% 30%,#b99bff,transparent 60%),radial-gradient(80% 70% at 60% 100%,#ffb36b,transparent 60%),linear-gradient(160deg,#f70358,#7350c0)!important;border:0!important;outline:2px solid rgba(255,255,255,.55)!important;outline-offset:-12px!important}
-html body:not(.x):not(.y) .main .gtb b,html body:not(.x):not(.y) .main .gtb small,html body:not(.x):not(.y) .main .gtb i{color:#fff!important}
+html body .ogtb{background:radial-gradient(70% 60% at 20% 10%,#ffb0d0,transparent 60%),radial-gradient(70% 60% at 90% 30%,#b99bff,transparent 60%),radial-gradient(80% 70% at 60% 100%,#ffb36b,transparent 60%),linear-gradient(160deg,#f70358,#7350c0)!important;border:0!important;outline:2px solid rgba(255,255,255,.55)!important;outline-offset:-12px!important}
+html body:not(.x):not(.y) .main .ogtb b,html body:not(.x):not(.y) .main .ogtb small,html body:not(.x):not(.y) .main .ogtb i{color:#fff!important}
 html body .dpath li.cur i{background:var(--rk-hot)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 6px rgba(223,3,113,.15)!important}
 html body .dpath li.ok i,html body .rk i,html body .troute i{background:linear-gradient(135deg,#ffd85a,#ff9a1f)!important;color:#3a1d00!important}
 html body .tcat.on,html body .gchip.on,html body .fchip.on{background:var(--rk-hot)!important;color:#fff!important;border-color:transparent!important}
@@ -775,6 +775,30 @@ body.night .gscene{background:linear-gradient(180deg,hsl(220 40% 18%),hsl(258 35
 .vgen{display:flex;gap:6px;padding:20px}.vgen i{width:12px;height:12px;border-radius:50%;background:#7350c0;animation:obdot 1s infinite}.vgen i:nth-child(2){animation-delay:.15s}.vgen i:nth-child(3){animation-delay:.3s}
 .vlist{display:grid;gap:8px;margin-bottom:14px}.vlist div{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(115,80,192,.06);font:400 15px Onest,sans-serif}.vlist b{font:700 14px Onest,sans-serif;color:#7350c0;min-width:48px}
 </style>
+<style id="ob8">
+.obgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start;padding-bottom:50px}
+.ghead{border-radius:28px;padding:18px;position:sticky;top:16px;display:grid;gap:14px}
+.gpf{display:flex;gap:12px;align-items:center}.gav{width:76px;height:86px;flex:none;border-radius:24px;background:radial-gradient(circle at 40% 30%,#fff,hsl(338 100% 92%))}.gpf b{font:800 18px Onest,sans-serif;letter-spacing:-.02em}.gpf small{display:block;font:400 13px Onest,sans-serif;opacity:.6}
+.gnum{display:flex;gap:12px;margin-top:6px;font:400 12px Onest,sans-serif;opacity:.8}.gnum b{font-size:15px;display:block}
+.gact{display:flex;flex-wrap:wrap;gap:8px}.gup{cursor:pointer;background:#fff;color:#16141f;border:1.5px solid rgba(115,80,192,.2)}
+.gleg{display:flex;flex-wrap:wrap;gap:10px;font:500 12px Onest,sans-serif}.gleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.gtabs,.gswitch{display:flex;gap:6px;margin-bottom:12px}.gtabs>*,.gswitch>*{font:600 14px Onest,sans-serif;padding:9px 16px;border-radius:99px;border:0;background:rgba(115,80,192,.08);color:inherit;cursor:pointer}.gtabs .on,.gswitch .on{background:#16141f;color:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:22px;overflow:hidden;max-width:620px}
+.ogt{position:relative;aspect-ratio:4/5;background:center/cover;cursor:pointer;overflow:hidden;border:0;transition:transform .2s,filter .2s}
+.ogt:hover{filter:brightness(1.05)}.ogt.drag{opacity:.4}
+.ogt:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(22,20,31,.65))}
+.ogch{position:absolute;left:50%;top:44%;width:56%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.ogty{position:absolute;right:8px;top:8px;z-index:2;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ogst{position:absolute;left:8px;top:8px;z-index:2;font:600 10px Onest,sans-serif;padding:4px 7px;border-radius:99px;color:#16141f}
+.ogtb{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;color:#fff}.ogtb b{display:block;font:600 12px/1.2 Onest,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ogtb small{font:400 10px Onest,sans-serif;opacity:.8}
+.ognew{background:rgba(115,80,192,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7350c0}.ognew:after{display:none}.ognew span{font:300 44px Onest,sans-serif}
+.gedit{display:grid;grid-template-columns:200px 1fr;gap:16px}.gimg{aspect-ratio:4/5;border-radius:20px;background:center/cover;display:flex;align-items:flex-end;padding:10px;cursor:pointer;position:relative}.gimg span{background:rgba(255,255,255,.9);border-radius:12px;padding:8px;font:600 12px Onest,sans-serif;color:#16141f}
+.gedit .seg3{flex-wrap:wrap}
+.obx.gr{background:linear-gradient(160deg,hsl(258 70% 92%),hsl(198 100% 92%))}.minig{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,22px);gap:2px}.minig i{width:22px;height:27px;background:center/cover;border-radius:3px}
+@media(max-width:900px){.obgrid{grid-template-columns:1fr}.ghead{position:static}.gedit{grid-template-columns:1fr}.gimg{max-width:200px}.obrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="ob9">[data-act="sample"],.demo,.lnk[data-act="sample"]{display:none!important}</style>
+<style id="ob10">.tmgo{border:0;background:linear-gradient(135deg,#7350c0,#f70358);color:#fff;font:600 17px Onest,sans-serif;padding:17px 24px;border-radius:99px;cursor:pointer;box-shadow:0 14px 30px -14px #f70358}</style>
 <style id="rk-noserif">html body #app em,html body #app i:not([class]){font-style:normal}</style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
@@ -5071,6 +5095,49 @@ document.addEventListener('click',e=>{const t=e.target.closest('#vbig,#vgen,#vsa
  if(t.id==='vsave'){wsx();const td=today();WS.dplan[td]=WS.dplan[td]||[];S.obv.items.forEach(x=>WS.dplan[td].push({id:wid('b'),t:x.t,title:x.title}));try{saveWS()}catch(x){}S.obv={};toast('День спланований! Почни з першого пункту');go('today')}
  if(t.id==='vclr'){S.obv={};renderApp()}});
 (function(){const o=spaceHTML;spaceHTML=function(){return o().replace('<button class="lnk2" data-view="me">Мій профіль →</button>','<button class="lnk2" data-view="voice">🎙 Спланувати голосом</button>')}})();
+
+/* ===== СІТКА: контент-план як стрічка Instagram ===== */
+const OBGT={reel:['Рілс','▶'],car:['Карусель','❐'],post:['Пост','■'],st:['Сторіс','◔']};
+const OBGS={idea:['Ідея',OBC.y],draft:['Чернетка',OBC.o],ready:['Готово',OBC.c],pub:['Опубліковано',OBC.p]};
+function obGrid(){RKS();if(!WS.rk.grid){const st=(()=>{try{return obChat&&null}catch(e){return null}})();const R=['Історія','Процес','Користь','До і після','Продаж'],BG=['bg7','bg4','bg6','bg2','bg3','bg9','bg5','bg8','bg1'],CH=['face-ronbi','face-konbi','face-lilia','face-hmara','face-iskra','face-pyt'],T=['reel','car','post','reel','car','reel','post','car','reel'],S0=['idea','draft','ready','idea','draft','idea','ready','idea','pub'];
+ const d=new Date();WS.rk.grid=BG.map((b,i)=>{const x=new Date(d);x.setDate(d.getDate()+i*2);return {id:uid(),img:'',bg:b,ch:CH[i%CH.length],type:T[i],date:lkey(x),title:R[i%R.length]+': '+['як я почала','мій ранок','3 помилки','одна робота','запрошую'][i%5],cap:'',st:S0[i],sample:1}})}return WS.rk.grid}
+function gTile(p,i){const t=OBGT[p.type]||OBGT.post,s=OBGS[p.st]||OBGS.idea,bg=p.img?`url('${p.img}')`:`url('${ROOT}img/rk/bg/${p.bg||'bg7'}.jpg')`;
+ return `<div class="ogt" draggable="true" data-gi="${i}" style="background-image:${bg}">${!p.img?`<img class="ogch" src="${RKI}${p.ch||'face-ronbi'}.svg" alt="">`:''}<span class="ogty">${t[1]}</span><span class="ogst" style="background:${s[1]}">${s[0]}</span><div class="ogtb"><b>${esc(p.title||'Без назви')}</b><small>${p.date?p.date.slice(8)+'.'+p.date.slice(5,7):''} · ${t[0]}</small></div></div>`}
+function SEC_grid(){const G=obGrid(),pf=(WS.rk.profile||{}),ig=pf.ig||'@мій_блог',n={idea:0,draft:0,ready:0,pub:0};G.forEach(p=>n[p.st]=(n[p.st]||0)+1);
+ return `${wtop('grid',{proj:false,title:'Сітка'})}<div class="obgrid"><section class="ghead glass"><div class="gpf"><div class="gav">${meSVG('happy','gr')}</div><div><b>${esc(ig)}</b><small>${esc(pf.who||'твій блог')}</small><div class="gnum"><span><b>${G.length}</b> у плані</span><span><b>${n.ready}</b> готово</span><span><b>${n.pub}</b> вийшло</span></div></div></div>
+ <div class="gact"><button class="pill hot" data-gadd="1">+ Пост</button><button class="pill" data-gai="1">Конбі, заплануй 9 постів</button><label class="pill gup">Завантажити фото<input type="file" accept="image/*" multiple data-gup="1" hidden></label></div>
+ <div class="gleg">${Object.entries(OBGS).map(([k,v])=>`<span><i style="background:${v[1]}"></i>${v[0]} ${n[k]||0}</span>`).join('')}</div></section>
+ <div class="gwrap"><div class="gtabs"><span class="on">▦ Сітка</span><button data-view="plan">Календар</button></div><div class="ggrid" id="ggrid">${G.map(gTile).join('')}<button class="ogt ognew" data-gadd="1"><span>+</span><small>Новий пост</small></button></div><p class="hint">Перетягуй плитки, щоб побачити, як виглядатиме стрічка. Натисни на плитку, щоб змінити фото, текст, дату і статус</p></div></div>`}
+SEC.grid=SEC_grid;OBV2C.grid='konbi';WORKT[0][1].unshift(['grid','Сітка Instagram']);WDESC.grid='Контент-план з картинками, як стрічка';IC.grid='<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>';
+function gEdit(i){const G=obGrid(),isNew=i<0,p=isNew?{id:uid(),type:'reel',st:'idea',date:today(),title:'',cap:'',img:'',bg:'bg'+(1+Math.floor(Math.random()*10)),ch:'face-ronbi'}:Object.assign({},G[i]);
+ const el=document.createElement('div');el.className='rkset';const draw=()=>{el.innerHTML=`<div class="box"><div class="top3"><span>${isNew?'Новий пост':'Пост'}</span><button class="x3" data-x="1">×</button></div>
+ <div class="gedit"><label class="gimg" style="background-image:${p.img?`url('${p.img}')`:`url('${ROOT}img/rk/bg/${p.bg}.jpg')`}"><input type="file" accept="image/*" hidden data-gimg="1"><span>${p.img?'Змінити фото':'Завантажити фото або відео-обкладинку'}</span></label>
+ <div class="ff"><label>Тип<div class="seg3">${Object.entries(OBGT).map(([k,v])=>`<button class="${p.type===k?'on':''}" data-gtype="${k}">${v[0]}</button>`).join('')}</div></label>
+ <label>Назва<input name="title" value="${esc(p.title)}" placeholder="Напр. Рілс: мій ранок"></label><label>Дата<input type="date" name="date" value="${p.date}"></label>
+ <label>Текст або сценарій<textarea name="cap" rows="4" placeholder="Хук, текст, хештеги">${esc(p.cap||'')}</textarea></label>
+ <label>Статус<div class="seg3">${Object.entries(OBGS).map(([k,v])=>`<button class="${p.st===k?'on':''}" data-gst="${k}">${v[0]}</button>`).join('')}</div></label></div></div>
+ <div class="nav3">${isNew?'<span></span>':'<button class="bk" data-gdel="1">Видалити</button>'}<button class="nx" data-gok="1">Зберегти</button></div></div>`};draw();document.body.appendChild(el);
+ const sync=()=>{['title','date','cap'].forEach(k=>{const f=el.querySelector(`[name=${k}]`);if(f)p[k]=f.value})};
+ el.addEventListener('change',e=>{if(!e.target.dataset.gimg)return;sync();obImg(e.target.files[0],u=>{p.img=u;delete p.sample;draw()})});
+ el.onclick=e=>{const t=e.target.closest('button');if(!t)return;sync();const D=t.dataset;if(D.x){el.remove();return}if(D.gtype){p.type=D.gtype;draw()}if(D.gst){p.st=D.gst;draw()}
+  if(D.gdel){G.splice(i,1);try{saveWS()}catch(x){}el.remove();renderApp()}if(D.gok){delete p.sample;if(isNew)G.unshift(p);else G[i]=p;try{saveWS()}catch(x){}el.remove();renderApp();toast('Збережено в сітці')}}}
+function obImg(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,720/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gadd]');if(a){gEdit(-1);return}const t=e.target.closest('.ogt[data-gi]');if(t&&!t._drag){gEdit(+t.dataset.gi);return}
+ const ai=e.target.closest('[data-gai]');if(ai){const G=obGrid(),x=(WS.rk.profile||{}),R=['Історія','Процес','Користь','До і після','Продаж'],H=['як я прийшла у '+(x.who||'свою справу'),'30 секунд процесу без слів','3 помилки, які роблять '+(x.aud||'мої клієнти'),'одна робота і історія клієнта','як замовити '+(x.product||'мою послугу')];const d=new Date();
+  for(let i=0;i<9;i++){const dd=new Date(d);dd.setDate(d.getDate()+1+i*2);G.push({id:uid(),img:'',bg:'bg'+(1+i%10),ch:['face-ronbi','face-konbi','face-lilia','face-oliv','face-iskra','face-pyt'][i%6],type:['reel','car','post'][i%3],date:lkey(dd),title:R[i%5]+': '+H[i%5],cap:'',st:'idea'})}
+  try{saveWS()}catch(x){}renderApp();toast('Конбі запланував 9 постів під твої рубрики')}});
+document.addEventListener('change',e=>{if(!e.target.dataset.gup)return;const G=obGrid();[...e.target.files].forEach(f=>obImg(f,u=>{G.unshift({id:uid(),img:u,type:'post',st:'draft',date:today(),title:'Нове фото',cap:''});try{saveWS()}catch(x){}renderApp()}))});
+let OBGD=null;document.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('.ogt[data-gi]');if(t){OBGD=+t.dataset.gi;t.classList.add('drag')}});
+document.addEventListener('dragover',e=>{if(OBGD!=null&&e.target.closest('.ogt[data-gi]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const t=e.target.closest('.ogt[data-gi]');if(OBGD==null||!t)return;e.preventDefault();const G=obGrid(),to=+t.dataset.gi,[m]=G.splice(OBGD,1);G.splice(to,0,m);OBGD=null;try{saveWS()}catch(x){}renderApp()});
+document.addEventListener('dragend',()=>{OBGD=null});
+(function(){const o=SEC.plan;if(o)SEC.plan=function(){return `<div class="gswitch"><span class="on">Календар</span><button data-view="grid">▦ Сітка з картинками</button></div>`+o.apply(this,arguments)}})();
+(function(){const o=spaceHTML;spaceHTML=function(){return o().replace('<button class="obx mm" data-view="mind">','<button class="obx gr" data-view="grid"><span class="k">Сітка · Конбі</span><b>Мій контент-план</b><small>як стрічка Instagram</small><div class="minig">'+obGrid().slice(0,6).map(p=>`<i style="background-image:url('${p.img||ROOT+'img/rk/bg/'+(p.bg||'bg7')+'.jpg'}')"></i>`).join('')+'</div></button><button class="obx mm" data-view="mind">')}})();
+
+/* ===== без прикладу Brow Atelier ===== */
+sample=function(){toast('Створи свій проєкт, і помічники заповнять його з твоєї анкети')};
+function obNoSamples(){try{const L=(S.projects||[]).filter(p=>isSample(p));if(L.length){L.forEach(p=>removeP(p))}}catch(e){}}
+setInterval(obNoSamples,3000);setTimeout(obNoSamples,800);
 
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
