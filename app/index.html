@@ -5794,7 +5794,7 @@ function rgb(c){if(!c)return null;var k=c.indexOf('color(')===0;var m=c.replace(
 function L(o){var f=function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(o.r)+.7152*f(o.g)+.0722*f(o.b)}
 function cr(a,b){var h=Math.max(a,b),l=Math.min(a,b);return(h+.05)/(l+.05)}
 function bgL(e){while(e&&e.nodeType===1){var s=getComputedStyle(e),c=rgb(s.backgroundColor);if(c&&c.a>.55)return L(c);
- if(s.backgroundImage&&s.backgroundImage.indexOf('gradient')>-1){var m=s.backgroundImage.match(/(rgba?|color)\([^)]+\)/g);if(m){var t=0,n=0;m.forEach(function(x){var o=rgb(x);if(o&&o.a>.55){t+=L(o);n++}});if(n)return t/n}}
+ if(s.backgroundImage&&s.backgroundImage.indexOf('gradient')>-1){var m=s.backgroundImage.match(/(rgba?|color)\([^)]+\)/g);if(m){var t=0,n=0,all=0;m.forEach(function(x){var o=rgb(x);all++;if(o&&o.a>.55){t+=L(o);n++}});if(n&&n===all)return t/n}}
  e=e.parentElement}var bs=rgb(getComputedStyle(document.body).backgroundColor);return bs&&bs.a>.5?L(bs):(document.body.classList.contains('night')?.01:1)}
 var INK='#16141f',WH='#ffffff',busy=false;
 function fix(){busy=true;
@@ -5808,8 +5808,8 @@ function fix(){busy=true;
   var dark=cr(L({r:22,g:20,b:31}),b),light=cr(1,b);el.style.setProperty('color',dark>=light?INK:WH,'important');el.setAttribute('data-obc','1');
   if(c.a<1)el.style.setProperty('opacity','1')}
  busy=false}
-var t=0;function q(){if(busy)return;clearTimeout(t);t=setTimeout(fix,120)}
-new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes'&&m.attributeName==='data-obc')continue;if(m.type==='attributes'&&m.attributeName==='style'&&m.target.hasAttribute&&m.target.hasAttribute('data-obc'))continue;q();return}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+var t=0,t2=0,t3=0;function q(){if(busy)return;clearTimeout(t);clearTimeout(t2);clearTimeout(t3);t=setTimeout(fix,120);t2=setTimeout(fix,900);t3=setTimeout(fix,2000)}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes'&&m.attributeName==='data-obc')continue;if(m.type==='attributes'&&m.attributeName==='style'&&m.target.hasAttribute&&m.target.hasAttribute('data-obc'))continue;q();return}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 window.obContrast=fix;setTimeout(fix,300);
 })();
 </script></body>
