@@ -5278,6 +5278,148 @@ function obSitesHTML(){const L=[['masterclass','Майстер-клас','Без
    const k=(av.src.match(/(face-[a-z]+)\.svg/)||[])[1];const nm=MAP[k];if(!nm)return;
    const e=n.classList.contains('typing')?'think':n.classList.contains('me')?'wow':emo(n.textContent);setTimeout(()=>{img.src=ROOT+'img/ob/emo/'+nm+'-'+e+'.svg'},60)}))}).observe(b.querySelector('.obc-m'),{childList:true})}).observe(document.body,{childList:true})})();
 
+
+/* ===== Тренажер «Не хочу слухати» ===== */
+(function(){
+const TR_CH={ronbi:{n:'Ронбі',g:'вона'},konbi:{n:'Конбі',g:'він'},iskra:{n:'Іскра',g:'вона'}};
+const TOP=['Як я знаходжу ідеї для контенту, коли зовсім немає натхнення','Помилка, яку робить кожен новачок у своїй справі','Що я зрозуміла за перший рік у своїй творчості','Чому я перестала чекати ідеального моменту','Мій ранок, коли все йде не за планом','Як я ціную свою роботу і не соромлюсь називати ціну','Річ, яку я б сказала собі на початку шляху','Як не кинути блог через тиждень','Що найбільше дратує мене в моїй ніші','Як я планую день, коли в голові сто справ'];
+const STG=[['hook','Хук','Перші 3 секунди: питання, інтрига, конфлікт','«Знаєш, чому…», «Стоп! Якщо ти…», «Ніхто не каже, що…»'],
+ ['sit','Ситуація','Сцена, в якій глядач впізнає себе','«Коли ти сидиш…», «Буває таке, що…», «Знайомо?»'],
+ ['val','Цінність','Порада, кроки, твій спосіб','«По-перше…», «Ось що я роблю…», «Секрет у тому…»'],
+ ['end','Висновок','Коротко підсумуй або пожартуй','«Тому…», «Головне…», «І все!»'],
+ ['cta','Заклик','Скажи, що зробити далі','«Напиши в коментарях…», «Збережи, щоб не загубити»']];
+const KW={
+ hook:/(^| )(чому|навіщо|скільки|знаєш|уяви|уявіть|стоп|секрет|помилк|ніхто|ніколи|правда|чесно кажучи|а що як|а що якщо|хочеш|ти теж|ти досі|перестань|не роби|why|stop|secret|never|nobody|mistake|imagine|do you)/,
+ sit:/(^| )(коли ти|коли я|буває|знайомо|сидиш|сидите|ситуаці|кожного разу|постійно|в тебе|у тебе|о третій|вранці|ввечері|прокидаєш|відкриваєш|when you|every time|you know that feeling)/,
+ val:/(^| |-)(по-перше|по перше|перше|друге|третє|четверте|секрет|фішк|лайфхак|спосіб|крок|порад|ось що|спробуй|замість|роби|треба|достатньо|головне правило|first|second|tip|step|try|instead)/,
+ end:/(^| )(тому|отже|в результаті|у результаті|висновок|головне|і все|от і все|так що|so|that's it|bottom line)/,
+ cta:/(^| )(напиши|напишіть|коментар|збережи|збережіть|підпишись|підписуйся|поділись|перешли|посилання|кодове слово|постав|comment|save|follow|share|link)/,
+ fill:/(^| )(ну|ееее*|еее*|ммм*|типу|короче|як би|якби то|значить|ну от|ой|це саме|um+|uh+|like)( |$)/g,
+ emo:/(^| )(уявляєш|капець|вау|обожнюю|ненавиджу|боже|жах|кайф|неймовірн|шок|wow|crazy|love|hate)/,
+ you:/(^| )(ти|тебе|тобі|твій|твоя|твоє|твої|тобою|you|your)( |$)/g};
+const BUB={hook:['О, і що?','Так-так, цікаво!','Ну давай, я слухаю'],sit:['Блін, це ж про мене…','Знайомо!','Ага, було таке'],val:['О, корисно!','Записую!','А це я спробую'],end:['Логічно','Ну все ясно'],cta:['Окей, напишу!','Зберігаю!'],
+ fill:['Еееее… нудно','Ну-ну…','Ммм, і?'],pause:['Ти тут?','Алло?','Гортаю далі?'],late:['Ну і?..','Ну, і до чого це?','Я вже гортаю…'],emo:['Ого!','Ахаха!','Серйозно?'],long:['Довгувато…','Я вже засинаю'],rep:['Це вже було']};
+let st=null;
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function emoOf(a){return a>=80?'yay':a>=60?'happy':a>=42?'think':a>=26?'calm':a>=12?'sly':'worry'}
+function css(){if(document.getElementById('obtrcss'))return;const s=document.createElement('style');s.id='obtrcss';s.textContent=`
+.mg-fly{display:none!important}.obtr{position:fixed;inset:0;z-index:2147483200;background:radial-gradient(120% 80% at 50% 0%,#3a2a6e 0%,#16141f 62%);color:#fff;font-family:Onest,system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch}
+.obtr *{box-sizing:border-box}.obtr .tr-th{display:flex;align-items:center;gap:10px;padding:16px 18px 6px}.obtr .tr-th b{font-size:18px;font-weight:700;flex:1}.obtr .tr-th button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+.obtr .tr-tw{max-width:560px;width:100%;margin:0 auto;padding:6px 18px 28px;display:flex;flex-direction:column;gap:14px}
+.obtr .tr-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#ffb020;color:#16141f;padding:6px 12px;border-radius:30px}
+.obtr h2{font-size:28px;line-height:1.15;font-weight:800;margin:0}.obtr h2 em{font-style:normal;background:linear-gradient(90deg,#01c6fc,#df0371 60%,#df0371);-webkit-background-clip:text;background-clip:text;color:transparent}
+.obtr p.l{margin:0;font-size:15px;line-height:1.45;color:#f4f2fa}
+.obtr .tr-card{color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px}
+.obtr .tr-chs{display:flex;gap:10px}.obtr .tr-chs button{flex:1;border:2px solid transparent;background:rgba(255,255,255,.07);border-radius:18px;padding:8px 4px;color:#fff;font:600 13px Onest}.obtr .tr-chs button img{width:64px;height:64px;display:block;margin:0 auto 2px}.obtr .tr-chs button.on{border-color:#ffb020;background:rgba(255,176,32,.14)}
+.obtr .tr-stl{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.obtr .tr-stl li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}.obtr .tr-stl li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px Onest;font-style:normal;background:#7350c0}.obtr .tr-stl li small{display:block;color:#bdb4dd;font-size:12.5px;margin-top:2px}
+.obtr .tr-topic{display:flex;gap:10px;align-items:center}.obtr .tr-topic span{flex:1;font-size:15px;font-weight:600;line-height:1.3}.obtr .tr-topic button{flex:none;border:0;border-radius:30px;padding:10px 14px;background:rgba(255,255,255,.12);color:#fff;font:600 13px Onest}
+.obtr .tr-go{border:0;border-radius:40px;padding:18px;font:700 18px Onest;color:#fff;background:linear-gradient(90deg,#7350c0,#df0371 70%,#df0371);box-shadow:0 14px 30px -12px rgba(223,3,113,.6)}
+.obtr .tr-sec{border:0;border-radius:40px;padding:14px;font:600 15px Onest;color:#fff;background:rgba(255,255,255,.1)}
+.obtr .tr-stage{position:relative;height:250px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.obtr .tr-ch{width:210px;height:210px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}.obtr .tr-ch img{width:100%;height:100%}
+.obtr .tr-ph{position:absolute;bottom:60px;left:calc(50% + 70px);font-size:44px;transition:opacity .3s,transform .3s;opacity:0;transform:translateY(20px) rotate(10deg)}
+.obtr .tr-bub{position:absolute;top:8px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;background:#fff;color:#16141f;font:700 16px Onest;padding:10px 16px;border-radius:20px;white-space:nowrap;transition:all .3s cubic-bezier(.3,1.6,.5,1)}.obtr .tr-bub:after{content:'';position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}.obtr .tr-bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.obtr .tr-meter{height:16px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden}.obtr .tr-meter i{display:block;height:100%;border-radius:10px;transition:width .4s,background .4s}
+.obtr .tr-mrow{display:flex;justify-content:space-between;font-size:13px;color:#cfc7ea;margin-bottom:6px}.obtr .tr-mrow b{color:#fff}
+.obtr .tr-chips{display:flex;flex-wrap:wrap;gap:6px}.obtr .tr-chips span{font:600 12.5px Onest;padding:7px 11px;border-radius:30px;background:rgba(255,255,255,.08);color:#bdb4dd;transition:all .3s}.obtr .tr-chips span.on{background:#01c6fc;color:#16141f;transform:scale(1.06)}
+.obtr .tr-cap{min-height:70px;max-height:130px;overflow:auto;font-size:15px;line-height:1.45;color:#ffffff}.obtr .tr-cap .f{color:#df0371;text-decoration:line-through}.obtr .tr-cap .k{color:#01c6fc;font-weight:700}.obtr .tr-cap .ph2{color:#8f86b0}
+.obtr .tr-mic{width:86px;height:86px;border-radius:50%;border:0;align-self:center;background:linear-gradient(135deg,#df0371,#df0371);color:#fff;font-size:34px;box-shadow:0 0 0 0 rgba(223,3,113,.6)}.obtr .tr-mic.rec{animation:obtrp 1.4s infinite}
+@keyframes obtrp{0%{box-shadow:0 0 0 0 rgba(223,3,113,.55)}100%{box-shadow:0 0 0 24px rgba(223,3,113,0)}}
+.obtr textarea{background:rgba(0,0,0,.25)!important;color:#fff!important;width:100%;min-height:90px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font:15px/1.4 Onest;padding:12px}
+.obtr .tr-hint{font-size:13px;color:#bdb4dd;text-align:center}
+.obtr .tr-res h3{margin:0 0 4px;font-size:22px}.obtr .tr-big{font-size:54px;font-weight:800;line-height:1}.obtr .tr-rs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.obtr .tr-rs div{background:rgba(255,255,255,.07);border-radius:16px;padding:10px;text-align:center}.obtr .tr-rs b{display:block;font-size:20px}.obtr .tr-rs small{font-size:11.5px;color:#bdb4dd}
+.obtr .tr-adv{display:flex;flex-direction:column;gap:8px}.obtr .tr-adv div{font-size:14px;line-height:1.4;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06)}.obtr .tr-adv div.ok{background:rgba(1,198,252,.12)}
+.obtrn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:22px;text-align:left;color:#fff;background:linear-gradient(120deg,#7350c0,#df0371 75%,#df0371);font-family:Onest;box-shadow:0 18px 34px -18px rgba(223,3,113,.7)}
+.obtrn img{width:58px;height:58px;flex:none}.obtrn b{display:block;font-size:16px;font-weight:700}.obtrn small{display:block;font-size:12.5px;opacity:.92;margin-top:2px;line-height:1.3}.obtrn em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:#ffb020;color:#16141f;padding:3px 8px;border-radius:20px;margin-bottom:4px;display:inline-block}`;document.head.appendChild(s)}
+function img(n,e){return `${ROOT}img/ob/emo/${n}-${e}.svg`}
+function E(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function rk(){WS.rk=WS.rk||{};WS.rk.trainer=WS.rk.trainer||{runs:[],ch:'konbi'};return WS.rk.trainer}
+function open(){css();close();const T=rk();st={ch:T.ch||'konbi',topic:pick(TOP)};const o=E('<div class="obtr" role="dialog" aria-label="Тренажер"></div>');document.body.appendChild(o);st.el=o;intro()}
+function close(){if(st){stopRec();clearInterval(st.iv)}document.querySelectorAll('.obtr').forEach(e=>e.remove())}
+function head(t){return `<div class="tr-th"><b>${t}</b><button data-trx aria-label="Закрити">✕</button></div>`}
+function intro(){const T=rk(),best=T.runs.length?Math.max(...T.runs.map(r=>r.score)):0;
+ st.el.innerHTML=head('Тренажер')+`<div class="tr-tw"><span class="tr-tag">Новинка</span><h2>Говори так, щоб <em>не гортали</em></h2>
+ <p class="l">Твій персонаж грає глядача, якому зовсім не цікаво. Він позіхає, дивиться в телефон і от-от прогорне. Розкажи йому тему за структурою рілса, і побачиш, як він оживає. Так ти вчишся говорити в кадрі без готового сценарію, як жива людина.</p>
+ <div class="tr-card"><div class="tr-mrow"><span>Хто буде слухати</span>${best?`<span>Твій рекорд: <b>${best}</b></span>`:''}</div><div class="tr-chs">${Object.keys(TR_CH).map(k=>`<button data-trch="${k}" class="${k===st.ch?'on':''}"><img src="${img(k,'sly')}" alt="">${TR_CH[k].n}</button>`).join('')}</div></div>
+ <div class="tr-card"><div class="tr-mrow"><span>Тема для розминки</span></div><div class="tr-topic"><span id="trtop">${esc(st.topic)}</span><button data-trtop>Інша</button></div></div>
+ <div class="tr-card"><div class="tr-mrow"><span>Структура рілса</span><span>30–60 секунд</span></div><ol class="tr-stl">${STG.map((s,i)=>`<li><i>${i+1}</i><span><b>${s[1]}.</b> ${s[2]}<small>${s[3]}</small></span></li>`).join('')}</ol></div>
+ <button class="tr-go" data-trgo>Почати говорити</button><p class="tr-hint">Потрібен доступ до мікрофона. Якщо його немає, можна написати текст</p></div>`}
+function run(){st.a=45;st.t0=Date.now();st.last=Date.now();st.words=[];st.text='';st.fin='';st.stg={};st.fill=0;st.youN=0;st.emoN=0;st.valN=0;st.maxPause=0;st.peak=45;st.sum=0;st.n=0;st.bubT=0;st.lateSaid=0;st.seen={};st.over=false;st.minA=45;
+ st.el.innerHTML=head(`Слухає ${TR_CH[st.ch].n}`)+`<div class="tr-tw"><div class="tr-stage"><div class="tr-bub" id="trb"></div><div class="tr-ch" id="trc"><img src="${img(st.ch,'calm')}" alt=""></div><div class="tr-ph" id="trp">📱</div></div>
+ <div><div class="tr-mrow"><span>Увага глядача</span><b id="tra">45%</b></div><div class="tr-meter"><i id="trm" style="width:45%"></i></div></div>
+ <div class="tr-chips">${STG.map(s=>`<span data-s="${s[0]}">${s[1]}</span>`).join('')}</div>
+ <div class="tr-card"><div class="tr-mrow"><span>Тема: ${esc(st.topic)}</span><span id="trtm">0:00</span></div><div class="tr-cap" id="trcap"><span class="ph2">Почни з хука: перші 3 секунди вирішують усе</span></div></div>
+ <div id="trin"></div><button class="tr-sec" data-trstop>Завершити</button></div>`;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){$i('trin').innerHTML='<button class="tr-mic rec" id="trmic" aria-label="Мікрофон">🎙</button><p class="tr-hint" id="trh">Говори вголос, я слухаю</p>';startRec(SR)}
+ else textMode();
+ st.iv=setInterval(tick,250);paint()}
+function $i(id){return document.getElementById(id)}
+function textMode(){st.txt=true;$i('trin').innerHTML='<textarea id="trta" placeholder="Мікрофон недоступний, тож пиши так, ніби говориш вголос"></textarea><p class="tr-hint">Персонаж реагує на кожне слово, поки ти пишеш</p>';
+ $i('trta').addEventListener('input',e=>feed(e.target.value,true))}
+function startRec(SR){try{const r=new SR();st.rec=r;r.lang=(document.documentElement.lang==='en')?'en-US':'uk-UA';r.continuous=true;r.interimResults=true;
+ r.onresult=ev=>{let fin='',im='';for(let i=0;i<ev.results.length;i++){const x=ev.results[i];(x.isFinal?(fin+=x[0].transcript+' '):(im+=x[0].transcript+' '))}feed((st.fin0||'')+fin+im)};
+ r.onend=()=>{if(st&&st.rec===r&&!st.over){st.fin0=(st.text||'')+' ';try{r.start()}catch(e){}}};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){st.rec=null;textMode()}};r.start()}catch(e){textMode()}}
+function stopRec(){if(st&&st.rec){const r=st.rec;st.rec=null;try{r.stop()}catch(e){}}}
+function norm(s){return ' '+s.toLowerCase().replace(/[^a-zа-яіїєґ'’0-9\- ]/gi,' ').replace(/\s+/g,' ').trim()+' '}
+function say(k){const now=Date.now();if(now-st.bubT<1400&&k!=='hook')return;st.bubT=now;const b=$i('trb');if(!b)return;b.textContent=pick(BUB[k]);b.classList.add('on');clearTimeout(st.bt);st.bt=setTimeout(()=>b.classList.remove('on'),1800)}
+function bump(d,k){st.a=Math.max(0,Math.min(100,st.a+d));if(k)say(k);const c=$i('trc');if(c&&d>0){c.style.transform+=' translateY(-14px)';setTimeout(()=>paint(),180)}}
+function feed(text,typed){if(!st||st.over)return;text=text||'';if(text.trim()===st.text.trim())return;const now=Date.now(),el=(now-st.t0)/1000;
+ const prevN=norm(st.text),N=norm(text);st.text=text;const pw=prevN.trim()?prevN.trim().split(' ').length:0,ws=N.trim()?N.trim().split(' '):[];if(ws.length>pw){const gap=(now-st.last)/1000;st.maxPause=Math.max(st.maxPause,gap);st.last=now}
+ const fresh=' '+ws.slice(Math.max(0,pw-3)).join(' ')+' ';
+ // stages
+ const head=' '+ws.slice(0,14).join(' ')+' ';
+ if(st.stg.hook==null&&KW.hook.test(head)){st.stg.hook=el;bump(el<6?28:16,'hook')}
+ const vn=(N.match(new RegExp(KW.val.source,'g'))||[]).length;if(vn>st.valN){bump(9*Math.min(2,vn-st.valN),st.valN===0?'val':null);st.valN=vn}if(st.valN>=2&&st.stg.val==null)st.stg.val=el;
+ ['sit','end','cta'].forEach(k=>{if(KW[k].test(fresh)&&st.stg[k]==null){st.stg[k]=el;bump(k==='sit'?16:12,k)}});
+ const fl=(fresh.match(KW.fill)||[]).length,fla=(N.match(KW.fill)||[]).length;if(fla>st.fill){st.fill=fla;if(fl)bump(-8,'fill')}
+ const yn=(N.match(KW.you)||[]).length;if(yn>st.youN){bump(Math.min(3,yn-st.youN)*2);st.youN=yn}
+ const en=(N.match(new RegExp(KW.emo.source,'g'))||[]).length;if(en>st.emoN){st.emoN=en;bump(8,'emo')}
+ const last=ws.slice(-8),cnt={};last.forEach(w=>{if(w.length>3)cnt[w]=(cnt[w]||0)+1});if(Object.values(cnt).some(v=>v>=3)&&!st.seen['r'+ws.length]){st.seen['r'+ws.length]=1;bump(-5,'rep')}
+ st.words=ws;caption();paint()}
+function caption(){const c=$i('trcap');if(!c)return;const ws=st.text.split(/\s+/).filter(Boolean).slice(-60);c.innerHTML=ws.map(w=>{const n=' '+w.toLowerCase().replace(/[^a-zа-яіїєґ'’\-]/gi,'')+' ';return new RegExp(KW.fill.source).test(n)?`<span class="f">${esc(w)}</span>`:(KW.hook.test(n)||KW.val.test(n)||KW.cta.test(n)||KW.sit.test(n))?`<span class="k">${esc(w)}</span>`:esc(w)}).join(' ');c.scrollTop=c.scrollHeight}
+function tick(){if(!st||st.over)return;const now=Date.now(),el=(now-st.t0)/1000,idle=(now-st.last)/1000;
+ let d=-.9;if(!st.stg.hook&&el>2)d=-1.6;if(idle>2.5)d-=1.4;const done=Object.keys(st.stg).length;if(el>25&&done<3)d-=.6;
+ st.a=Math.max(0,Math.min(100,st.a+d*.25*4/4));
+ if(idle>2.6&&!st.seen['p'+Math.floor(st.last/1000)]){st.seen['p'+Math.floor(st.last/1000)]=1;say('pause')}
+ if(!st.stg.hook&&el>5&&!st.lateSaid){st.lateSaid=1;say('late')}
+ if(el>45&&!st.seen.long&&!st.stg.cta){st.seen.long=1;say('long')}
+ st.sum+=st.a;st.n++;st.peak=Math.max(st.peak,st.a);const tm=$i('trtm');if(tm)tm.textContent=Math.floor(el/60)+':'+String(Math.floor(el%60)).padStart(2,'0');
+ paint();if(st.a<=0)finish('swipe');if(el>=90)finish('time')}
+function paint(){const a=Math.round(st.a),m=$i('trm'),c=$i('trc'),p=$i('trp');if(!m)return;$i('tra').textContent=a+'%';m.style.width=a+'%';m.style.background=a>=60?'linear-gradient(90deg,#01c6fc,#7350c0)':a>=30?'linear-gradient(90deg,#ffb020,#df0371)':'linear-gradient(90deg,#df0371,#df0371)';
+ const e=emoOf(a),im=c.querySelector('img'),src=img(st.ch,e);if(!im.src.endsWith(src.replace(/^\.\.\//,'')))im.src=src;
+ const away=a<26,lean=a>=70;c.style.transform=`translateY(${lean?-6:0}px) scale(${lean?1.08:a<12?.92:1}) rotate(${away?(a<12?-14:-7):0}deg) scaleX(${a<12?-1:1})`;
+ p.style.opacity=away?1:0;p.style.transform=away?'translateY(0) rotate(-8deg)':'translateY(20px) rotate(10deg)';
+ document.querySelectorAll('.obtr .tr-chips span').forEach(s=>s.classList.toggle('on',!!st.stg[s.dataset.s]))}
+function finish(why){if(!st||st.over)return;st.over=true;stopRec();clearInterval(st.iv);const el=Math.max(1,(Date.now()-st.t0)/1000),wpm=Math.round(st.words.length/el*60),avg=st.n?st.sum/st.n:st.a,nst=Object.keys(st.stg).length;
+ const score=Math.max(0,Math.min(100,Math.round(avg*.55+nst*8-st.fill*2+(why==='swipe'?-10:0))));const T=rk();T.runs.push({d:Date.now(),score,st:nst,fill:st.fill,sec:Math.round(el)});T.runs=T.runs.slice(-30);T.ch=st.ch;try{saveWS()}catch(e){}
+ const best=Math.max(...T.runs.map(r=>r.score)),fe=score>=75?'yay':score>=55?'happy':score>=35?'think':'worry';
+ const verdict=why==='swipe'?`${TR_CH[st.ch].n} прогорнув далі. Нічого страшного, це тренування!`.replace('прогорнув',TR_CH[st.ch].g==='вона'?'прогорнула':'прогорнув'):score>=75?'Ти втримала увагу до кінця! Так і знімай!':score>=55?'Дуже непогано! Ще трішки структури, і буде вогонь':'Глядач нудьгував. Спробуй ще раз з сильним хуком';
+ const adv=STG.map(s=>st.stg[s[0]]!=null?`<div class="ok">✓ <b>${s[1]}</b> на ${Math.round(st.stg[s[0]])} сек</div>`:`<div>✗ <b>${s[1]}</b> не прозвучав. Спробуй: ${s[3]}</div>`).join('')
+  +(st.stg.hook>4?`<div>Хук прозвучав пізно, на ${Math.round(st.stg.hook)} сек. Починай з нього одразу, без «привіт, мене звати…»</div>`:'')
+  +(st.fill?`<div>Слова-паразити: ${st.fill}. Замість «ну», «типу», «короче» краще зробити паузу</div>`:'<div class="ok">✓ Жодного слова-паразита!</div>')
+  +(st.maxPause>3?`<div>Найдовша пауза ${st.maxPause.toFixed(1)} сек. У рілсах глядач іде вже після 2–3 секунд тиші</div>`:'')
+  +(wpm&&wpm<95?`<div>Темп ${wpm} слів за хвилину. Говори трохи жвавіше, для рілса добре 130–170</div>`:wpm>190?`<div>Темп ${wpm} слів за хвилину, це швидко. Додай паузу після хука</div>`:'');
+ st.el.innerHTML=head('Результат')+`<div class="tr-tw tr-res"><div class="tr-stage" style="height:240px"><div class="tr-ch" style="transform:scale(1.05)"><img src="${img(st.ch,fe)}" alt=""></div></div>
+ <div class="tr-card" style="text-align:center"><div class="tr-big">${score}</div><h3>${verdict}</h3>${best===score&&T.runs.length>1?'<p class="l">Це твій новий рекорд!</p>':`<p class="l">Рекорд: ${best}</p>`}</div>
+ <div class="tr-rs"><div><b>${nst}/5</b><small>частин структури</small></div><div><b>${Math.round(st.peak)}%</b><small>пік уваги</small></div><div><b>${Math.round(el)} с</b><small>тривалість</small></div></div>
+ <div class="tr-adv">${adv}</div><button class="tr-go" data-trgo>Ще раз</button><button class="tr-sec" data-trnew>Нова тема</button></div>`}
+window.obTrain={open,close,feed:(t)=>feed(t,true),_st:()=>st};
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-obtrain]')){e.preventDefault();open();return}
+ if(!t.closest('.obtr'))return;
+ if(t.closest('[data-trx]')){if(st&&!st.over&&st.words&&st.words.length>3)finish('stop');else close();if(t.closest('.th')&&st&&st.over&&!t.closest('[data-trgo]'))close();return}
+ const c=t.closest('[data-trch]');if(c){st.ch=c.dataset.trch;rk().ch=st.ch;intro();return}
+ if(t.closest('[data-trtop]')){let n;do{n=pick(TOP)}while(n===st.topic);st.topic=n;$i('trtop').textContent=n;return}
+ if(t.closest('[data-trnew]')){let n;do{n=pick(TOP)}while(n===st.topic);st.topic=n;intro();return}
+ if(t.closest('[data-trgo]')){run();return}
+ if(t.closest('[data-trstop]')){finish('stop');return}});
+const BAN=()=>`<button class="obtrn" data-obtrain><img src="${img('konbi','sly')}" alt=""><span><em>НОВИНКА</em><b>Тренажер «Не хочу слухати»</b><small>Говори за структурою рілса, а персонаж чесно покаже, де йому стало нудно</small></span></button>`;
+try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf('<div class="obgoal');h=i>=0?h.slice(0,i)+BAN()+h.slice(i):BAN()+h}catch(e){}return h}}catch(e){}
+try{const o2=SEC.academy;SEC.academy=function(){let h=o2();try{css();if(!S.acad.view)h=h.replace('<!--s-->','<!--s-->'+BAN())}catch(e){}return h}}catch(e){}
+})();
+
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
 if(!S.view)S.view='today';if(S.view.startsWith('m:'))S.mod=S.view.slice(2);if(!S.scope)S.scope='all';
