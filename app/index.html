@@ -3,15 +3,15 @@
 <head><script>try{if(!localStorage.getItem("mg_theme"))localStorage.setItem("mg_theme","day")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ronbi Konbi · Alena Solovejko</title>
-<meta name="description" content="Ronbi Konbi — робочий простір маркетолога від Alena Solovejko: від брифу до звіту в одній системі">
-<link rel="icon" href="../img/rk/r-mark.svg" type="image/svg+xml">
+<title>ob.content · Alena Solovejko</title>
+<meta name="description" content="ob.content — робочий простір маркетолога від Alena Solovejko: від брифу до звіту в одній системі">
+<link rel="icon" href="../img/ob/ob.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ronbi Konbi">
+<meta name="apple-mobile-web-app-title" content="ob.content">
 <style>
 /* Чистий стиль сайту майстер-класу: світлий папір, тонкі лінії, Onest,system-ui,sans-serif + IBM Plex Sans Light, бордо і золото як акценти */
 @font-face{font-family:Onest,system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -103,8 +103,8 @@ html body.night #tabbar button.on:not(.tseal),html body:not(.night) #tabbar butt
 html body.night #tabbar button{color:#cfcae0!important}
 html body .tabbar .tseal svg,html body .tabbar .tseal img{opacity:0}
 html body .tabbar .tseal{position:relative}
-html body .tabbar .tseal:after{content:"";position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:url(../img/rk/r-mark.svg) center/62% no-repeat,#fff;box-shadow:0 10px 24px -8px rgba(223,3,113,.55),inset 0 0 0 2px rgba(115,80,192,.15)}
-html body.night .tabbar .tseal:after{background:url(../img/rk/r-mark.svg) center/62% no-repeat,#1e1a2b}
+html body .tabbar .tseal:after{content:"";position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:url(../img/ob/ob.svg) center/64% no-repeat,#fff;box-shadow:0 10px 24px -8px rgba(223,3,113,.55),inset 0 0 0 2px rgba(115,80,192,.15)}
+html body.night .tabbar .tseal:after{background:url(../img/ob/ob.svg) center/64% no-repeat,#1e1a2b}
 /* ---------- сьогодні: світла картка з кулею-помічником ---------- */
 html body:not(.x):not(.y) .main .gcard{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(248,240,255,.92) 55%,rgba(255,236,244,.92))!important;color:var(--rk-ink)!important;border:1px solid #fff;box-shadow:0 30px 60px -34px rgba(176,23,154,.45)!important;padding:26px 26px 24px!important;min-height:220px}
 html body:not(.x):not(.y) .main .gcard h2,html body:not(.x):not(.y) .main .gcard p{color:var(--rk-ink)!important;max-width:30ch}
@@ -300,11 +300,11 @@ html body .rk3 .rkt-bento .bx em{font:400 13px Onest,sans-serif!important;font-s
 html body .rk3 .rkt-bento .map{grid-row:span 2;grid-column:span 2;background:#fff!important}
 html body .rk3 .rkt-bento .msg{grid-column:span 2;background:linear-gradient(120deg,hsl(258 90% 90%),hsl(330 100% 90%))!important}
 html body .rk3 .rkt-bento .lvl{background:hsl(22 100% 88%)!important}
-html body .rk3 .rkt-bento .hab{background:hsl(140 60% 85%)!important}
+html body .rk3 .rkt-bento .hab{background:hsl(193 100% 88%)!important}
 html body .rk3 .rkt-bento .pln{background:hsl(198 95% 86%)!important}
 html body .rk3 .rkt-bento .brd{background:hsl(340 100% 90%)!important;grid-row:span 2}
-html body .rk3 .rkt-bento .foc{background:#ffd56b!important}
-html body .rk3 .rkt-bento .meetb{background:#7fe3ff!important}
+html body .rk3 .rkt-bento .foc{background:#ffd36b!important}
+html body .rk3 .rkt-bento .meetb{background:#7ddcff!important}
 html body .rk3 .rkt-bento .podb{background:#16141f!important;color:#fff!important}
 html body .rk3 .rkt-bento .cli{grid-column:span 2;background:linear-gradient(135deg,#7350c0,#f70358)!important;color:#fff!important}
 html body .rk3 .rkt-bento .bar{background:rgba(22,20,31,.12)!important}
@@ -324,8 +324,8 @@ html body .side{background:transparent!important;box-shadow:none!important;borde
 html body .side>.slogo,html body .side>#snav{display:none!important}
 .rk3rail{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;width:84px;background:#16141f;border-radius:30px;padding:14px 0;overflow-y:auto;scrollbar-width:none}
 .rk3rail::-webkit-scrollbar{display:none}
-.rlogo{width:56px;height:56px;border-radius:18px;background:linear-gradient(140deg,#8a6bff,#7350c0);display:grid;place-items:center;flex:none}
-.rlogo img{width:34px;filter:brightness(0) invert(1)}
+.rlogo{width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#fe3343,#ff7e31 55%,#ffc638);display:grid;place-items:center;flex:none}
+.rlogo img{width:40px}
 .rb{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#cfc9e6;flex:none;position:relative;transition:.25s;background:transparent;border:0;cursor:pointer}
 .rb svg{width:24px;height:24px}
 .rb:hover{background:#262236;color:#fff}
@@ -383,7 +383,7 @@ html body #app .rkimp h3{font:700 24px Onest,sans-serif!important;letter-spacing
 .ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .ucard{border:0;border-radius:24px;padding:16px 18px;text-align:left;cursor:pointer;color:#16141f;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:transform .3s}
 .ucard:hover{transform:translateY(-4px)}
-.ucard.c1{background:#ff8e7a}.ucard.c2{background:#b79cff}.ucard.c3{background:#7fe3ff}.ucard.c4{background:#ffd56b}
+.ucard.c1{background:#ff8a5c}.ucard.c2{background:#a68be0}.ucard.c3{background:#7ddcff}.ucard.c4{background:#ffd36b}
 .ucard .uh{display:flex;justify-content:space-between;align-items:center}
 .ucard .uh small{font:500 12px Onest,sans-serif;opacity:.7}
 .ucard .go{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(22,20,31,.5);display:grid;place-items:center;font-size:15px}
@@ -398,7 +398,7 @@ html body #app .rkimp h3{font:700 24px Onest,sans-serif!important;letter-spacing
 .sx{background:#16141f;color:#f3f0ff;border:0;border-radius:24px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:200px}
 .sx>small{font:500 13px Onest,sans-serif;opacity:.7}
 .gauge{--p:50;position:relative;width:150px;height:76px;margin:4px auto 0;overflow:hidden}
-.gauge:before{content:"";position:absolute;inset:0 0 -76px 0;border-radius:50%;background:conic-gradient(from -90deg,#7fe36e 0 calc(var(--p)*1.8deg),#3a3550 0 180deg,transparent 0);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px);mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px)}
+.gauge:before{content:"";position:absolute;inset:0 0 -76px 0;border-radius:50%;background:conic-gradient(from -90deg,#01c6fc 0 calc(var(--p)*1.8deg),#3a3550 0 180deg,transparent 0);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px);mask:radial-gradient(circle at 50% 50%,transparent 52px,#000 53px)}
 .gauge b{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:800 26px Onest,sans-serif;letter-spacing:-.04em}
 .gauge em{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 11px Onest,sans-serif;font-style:normal;opacity:.6}
 .sl{display:flex;gap:16px;margin-top:auto;font:400 12px Onest,sans-serif;opacity:.8}.sl b{font:700 18px Onest,sans-serif;display:block;opacity:1}
@@ -406,7 +406,7 @@ html body #app .rkimp h3{font:700 24px Onest,sans-serif!important;letter-spacing
 .bubs span{position:absolute;border-radius:50%;display:grid;place-items:center;font:800 Onest,sans-serif;letter-spacing:-.03em}
 .bubs .b1{width:88px;height:88px;left:30%;top:0;background:#ffd23f;color:#16141f;font-size:22px}
 .bubs .b2{width:54px;height:54px;left:12%;top:30px;background:#3a3550;font-size:16px}
-.bubs .b3{width:46px;height:46px;left:62%;top:40px;background:#b79cff;color:#16141f;font-size:15px}
+.bubs .b3{width:46px;height:46px;left:62%;top:40px;background:#a68be0;color:#16141f;font-size:15px}
 .bars{display:flex;align-items:flex-end;gap:10px;height:90px}
 .bars i{flex:1;background:#4a4466;border-radius:8px 8px 4px 4px;min-height:8px}
 .bars i.p{background:repeating-linear-gradient(135deg,#f70358 0 6px,#ff7e31 6px 12px)}
@@ -427,15 +427,15 @@ html body #app .prc:before,html body #app .prc:after{display:none!important}
 html body #app .prc .prim{background-image:none!important;border:0!important;box-shadow:none!important;border-radius:20px!important;position:relative;overflow:hidden}
 html body #app .prc .prim:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;height:70%;background:center bottom/contain no-repeat;transition:transform .4s}
 html body #app .prc:hover .prim:after{transform:translateY(-6px) rotate(-4deg)}
-html body #app .prc:nth-of-type(5n+1) .prim{background:#ffd56b!important}html body #app .prc:nth-of-type(5n+1) .prim:after{background-image:url(../img/rk/face-konbi.svg)}
-html body #app .prc:nth-of-type(5n+2) .prim{background:#b79cff!important}html body #app .prc:nth-of-type(5n+2) .prim:after{background-image:url(../img/rk/face-kvitka.svg)}
-html body #app .prc:nth-of-type(5n+3) .prim{background:#ff8e7a!important}html body #app .prc:nth-of-type(5n+3) .prim:after{background-image:url(../img/rk/face-ronbi.svg)}
-html body #app .prc:nth-of-type(5n+4) .prim{background:#7fe3ff!important}html body #app .prc:nth-of-type(5n+4) .prim:after{background-image:url(../img/rk/face-hmara.svg)}
-html body #app .prc:nth-of-type(5n+5) .prim{background:hsl(140 60% 82%)!important}html body #app .prc:nth-of-type(5n+5) .prim:after{background-image:url(../img/rk/face-bug.svg);width:30%}
+html body #app .prc:nth-of-type(5n+1) .prim{background:#ffd36b!important}html body #app .prc:nth-of-type(5n+1) .prim:after{background-image:url(../img/rk/face-konbi.svg)}
+html body #app .prc:nth-of-type(5n+2) .prim{background:#a68be0!important}html body #app .prc:nth-of-type(5n+2) .prim:after{background-image:url(../img/rk/face-kvitka.svg)}
+html body #app .prc:nth-of-type(5n+3) .prim{background:#ff8a5c!important}html body #app .prc:nth-of-type(5n+3) .prim:after{background-image:url(../img/rk/face-ronbi.svg)}
+html body #app .prc:nth-of-type(5n+4) .prim{background:#7ddcff!important}html body #app .prc:nth-of-type(5n+4) .prim:after{background-image:url(../img/rk/face-hmara.svg)}
+html body #app .prc:nth-of-type(5n+5) .prim{background:hsl(193 100% 84%)!important}html body #app .prc:nth-of-type(5n+5) .prim:after{background-image:url(../img/rk/face-bug.svg);width:30%}
 html body #app .prc .prim .chipg,html body #app .prc .chipg{background:#16141f!important;color:#fff!important;border:0!important;backdrop-filter:none!important}
 html body #app .prc b,html body #app .prc h3,html body #app .prc strong{font-family:Onest,sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;font-style:normal!important}
 html body #app .prc em,html body #app .prc .price,html body #app .prc i{font-family:Onest,sans-serif!important;font-style:normal!important;font-weight:600!important;color:#f70358!important;-webkit-text-fill-color:#f70358!important}
-html body #app .ppage{background-image:none!important;background:linear-gradient(120deg,#b79cff,#ff8e7a)!important}
+html body #app .ppage{background-image:none!important;background:linear-gradient(120deg,#a68be0,#ff8a5c)!important}
 /* одна мова іконок: пласкі кольорові кружечки */
 html body #app .wt{border:0!important;box-shadow:none!important;background:#fff!important;border-radius:24px!important}
 html body.night #app .wt{background:#1b1830!important}
@@ -443,7 +443,7 @@ html body #app .wt:before,html body #app .wt:after{display:none!important}
 html body #app .wt .jw,html body #app .ico3{background:hsl(258 90% 92%)!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#16141f!important;border-radius:16px!important}
 html body #app .wt .jw:before,html body #app .wt .jw:after{display:none!important}
 html body #app .wt .jw svg{stroke:#16141f!important;color:#16141f!important}
-html body #app .wtiles.g0 .jw{background:#ffd56b!important}html body #app .wtiles.g1 .jw{background:#b79cff!important}html body #app .wtiles.g2 .jw{background:#7fe3ff!important}html body #app .wtiles.g3 .jw{background:#ff8e7a!important}html body #app .wtiles.g4 .jw{background:hsl(140 60% 82%)!important}
+html body #app .wtiles.g0 .jw{background:#ffd36b!important}html body #app .wtiles.g1 .jw{background:#a68be0!important}html body #app .wtiles.g2 .jw{background:#7ddcff!important}html body #app .wtiles.g3 .jw{background:#ff8a5c!important}html body #app .wtiles.g4 .jw{background:hsl(193 100% 84%)!important}
 html body #app .wt b{font-family:Onest,sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;font-style:normal!important}
 html body #app .wgh{font-family:Onest,sans-serif!important;font-weight:700!important}
 html body #app .wgh:after{background:linear-gradient(90deg,#7350c0,#f70358,transparent)!important}
@@ -488,11 +488,158 @@ html body #app .wgh:after{background:linear-gradient(90deg,#7350c0,#f70358,trans
 @media(max-width:560px){.mods3{grid-template-columns:1fr}.heros{grid-template-columns:repeat(3,1fr)}.rkset .box{padding:22px 18px 18px;border-radius:26px}.rkset .pk{width:54px;top:52px;right:14px}}
 </style>
 <style id="rk31b">html body img.ah-orb,html body .ah-orb{display:none!important}</style>
+<style id="ob1">
+:root{--obp:#7350c0;--obm:#f70358;--obr:#fe3343;--oby:#ffc638;--obo:#ff7e31;--obc:#01c6fc;--obb:#1291eb;--obhot:linear-gradient(120deg,#7350c0,#f70358 55%,#ff7e31)}
+.glass{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 20px 50px -30px rgba(115,80,192,.45)}
+body.night .glass{background:rgba(30,26,52,.55)!important;border-color:rgba(255,255,255,.1)!important}
+.chip3{display:inline-block;font:600 12px Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:#16141f;color:#fff}
+/* кнопка помічника */
+.obfab{position:fixed;right:22px;bottom:24px;z-index:90;width:72px;height:72px;border-radius:50%;border:0;padding:8px;cursor:pointer;background:radial-gradient(circle at 30% 25%,#fff,color-mix(in srgb,var(--oc,#7350c0) 22%,#fff));box-shadow:0 16px 34px -12px var(--oc,#7350c0),0 0 0 4px rgba(255,255,255,.7);animation:obfl 4s ease-in-out infinite}
+.obfab img{width:100%;height:100%;object-fit:contain}
+.obfab .bub{position:absolute;right:80px;top:50%;transform:translateY(-50%);background:#16141f;color:#fff;font:500 13px Onest,sans-serif;padding:9px 13px;border-radius:14px 14px 4px 14px;white-space:nowrap;opacity:0;transition:.3s;pointer-events:none}
+.obfab:hover .bub{opacity:1}
+@keyframes obfl{50%{transform:translateY(-6px)}}
+@media(max-width:820px){.obfab{bottom:104px;right:14px;width:60px;height:60px}}
+/* чат */
+.obchat{position:fixed;right:22px;bottom:24px;z-index:9998;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100vh - 48px));background:#fff;color:#16141f;border-radius:30px;box-shadow:0 40px 90px -30px rgba(22,20,31,.55);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.obchat.on{transform:none;opacity:1;pointer-events:auto}
+@media(max-width:600px){.obchat{right:8px;left:8px;width:auto;bottom:8px;height:calc(100vh - 70px);border-radius:26px}}
+.obc-h{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--oc,#7350c0) 22%,#fff),#fff);border-bottom:1px solid #f0edf7}
+.obc-h b{display:block;font:800 20px Onest,sans-serif;letter-spacing:-.03em}.obc-h small{font:400 13px Onest,sans-serif;color:#5b5670}
+.obc-av{width:62px;height:62px;flex:none;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 20px -10px var(--oc,#7350c0)}
+.obc-av img{width:100%;height:100%;object-fit:contain;transform-origin:50% 90%}
+.obchat.talk .obc-av img{animation:obtalk .32s ease-in-out infinite alternate}
+@keyframes obtalk{0%{transform:scale(1,1) rotate(-2deg)}100%{transform:scale(1.05,.95) rotate(2deg)}}
+.obchat.talk .obc-av{box-shadow:0 0 0 4px color-mix(in srgb,var(--oc,#7350c0) 30%,#fff),0 8px 20px -10px var(--oc,#7350c0);animation:obring 1s ease-in-out infinite}
+@keyframes obring{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--oc,#7350c0) 12%,transparent),0 8px 20px -10px var(--oc,#7350c0)}}
+.obc-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:#f2eff9;font-size:22px;cursor:pointer;color:#16141f}
+.obc-m{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#faf9fd}
+.obc-m .msg{max-width:88%;padding:12px 14px;border-radius:20px 20px 20px 6px;background:#fff;font:400 15px/1.45 Onest,sans-serif;box-shadow:0 6px 16px -12px rgba(22,20,31,.4);animation:obpop .3s}
+.obc-m .msg.me{align-self:flex-end;background:#16141f;color:#fff;border-radius:20px 20px 6px 20px}
+.obc-m .msg ul,.obc-m .msg ol{margin:8px 0 0 18px}.obc-m .msg li{margin:3px 0}
+.obc-m .typing{display:flex;gap:5px;padding:14px 16px}.obc-m .typing i{width:8px;height:8px;border-radius:50%;background:var(--oc,#7350c0);animation:obdot 1s infinite}.obc-m .typing i:nth-child(2){animation-delay:.15s}.obc-m .typing i:nth-child(3){animation-delay:.3s}
+@keyframes obdot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes obpop{from{opacity:0;transform:translateY(8px)}}
+.obc-m .doc{background:color-mix(in srgb,var(--oc,#7350c0) 8%,#fff);border-radius:14px;padding:12px;margin-top:4px}.obc-m .doc h4{font:800 16px Onest,sans-serif;margin-bottom:6px}.obc-m .doc p{margin:6px 0}
+.obc-m .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.obc-m .acts button{border:0;background:#16141f;color:#fff;font:500 13px Onest,sans-serif;padding:9px 14px;border-radius:99px;cursor:pointer}.obc-m .acts button:disabled{opacity:.4}
+.obc-c{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}.obc-c::-webkit-scrollbar{display:none}
+.obc-c button{flex:none;border:1.5px solid #ece8f6;background:#fff;font:500 13px Onest,sans-serif;padding:9px 13px;border-radius:99px;cursor:pointer;color:#16141f}
+.obc-f{display:flex;gap:8px;align-items:flex-end;padding:12px 14px 14px}
+.obc-f textarea{flex:1;resize:none;border:1.5px solid #ece8f6;border-radius:20px;padding:12px 14px;font:400 15px Onest,sans-serif;outline:0;max-height:120px;color:#16141f;background:#fff}
+.obc-mic,.obc-s{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.obc-mic{background:#f2eff9;color:#16141f}.obc-s{background:var(--obhot);color:#fff}.obc-mic svg,.obc-s svg{width:20px;height:20px}
+/* налаштування: доповнення */
+.obset .m3 .adot{width:12px;height:12px;border-radius:50%;flex:none;position:static}.obset .m3 .sw{margin-left:auto}
+.obset .m3[data-lock]{opacity:.9}
+.ff{display:grid;gap:12px}.ff label{display:grid;gap:6px;font:600 14px Onest,sans-serif;color:#16141f}
+.ff input,.ff textarea{width:100%;border:1.5px solid #ece8f6;border-radius:14px;padding:12px 14px;font:400 15px Onest,sans-serif;color:#16141f;background:#fff;outline:0}
+.ff input:focus,.ff textarea:focus{border-color:#7350c0}
+.vi{display:flex;gap:8px}.mic3{width:46px;flex:none;border:0;border-radius:14px;background:#f2eff9;cursor:pointer;font-size:18px}
+.qq{display:grid;gap:10px}.qq>b{font:700 18px/1.3 Onest,sans-serif;letter-spacing:-.02em;margin-bottom:4px;color:#16141f}
+.opt.ok{border-color:#01c6fc!important;background:hsl(193 100% 94%)!important}.opt.no{border-color:#fe3343!important;background:hsl(355 100% 95%)!important}
+.qr{display:grid;gap:8px;max-height:300px;overflow:auto}.qr div{padding:12px 14px;border-radius:14px;background:hsl(355 100% 96%);font:400 14px/1.4 Onest,sans-serif;color:#16141f}.qr div.ok{background:hsl(193 100% 94%)}.qr b{display:block;margin-bottom:4px}
+.pln3{display:grid;gap:12px;max-height:46vh;overflow:auto;padding-right:4px}
+.pa{border:1.5px solid #ece8f6;border-radius:18px;padding:12px}.pa h4{display:flex;align-items:center;gap:8px;font:700 16px Onest,sans-serif;margin-bottom:6px;color:#16141f}.pa h4 i{width:10px;height:10px;border-radius:50%}
+.pg{display:flex;align-items:center;gap:10px;padding:7px 0;font:500 14px Onest,sans-serif;color:#16141f;flex-wrap:wrap}.pg small{color:#5b5670;font-weight:400}
+.pg .tg{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfc9e6;background:#fff;cursor:pointer;font-weight:700;color:#16141f}.pg.on .tg{background:var(--obhot);border:0;color:#fff}
+.nn{display:flex;align-items:center;gap:6px;margin-left:auto}.nn button{width:28px;height:28px;border-radius:50%;border:0;background:#f2eff9;cursor:pointer;color:#16141f}.nn b{min-width:20px;text-align:center}
+.hr span{display:block}.hr span b{display:block;font:700 13px Onest,sans-serif}
+.obset .heros{grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.obset .heros{grid-template-columns:repeat(4,1fr);gap:6px}.obset .hr{padding:10px 2px;font-size:10px}.obset .hr img{width:42px;height:42px}}
+/* Сьогодні: ряд ob */
+.obrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.obx{position:relative;overflow:hidden;border:0;border-radius:24px;padding:16px;min-height:150px;text-align:left;cursor:pointer;color:#16141f;display:flex;flex-direction:column;gap:4px;transition:transform .3s}
+.obx:hover{transform:translateY(-4px)}
+.obx .k{font:600 11px Onest,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.65}.obx b{font:800 22px/1.1 Onest,sans-serif;letter-spacing:-.03em;max-width:72%}.obx small{font:400 12.5px/1.3 Onest,sans-serif;opacity:.75;max-width:66%}
+.obx img,.obx .fl{position:absolute;right:-6px;bottom:-8px;width:76px}
+.obx.gd{background:linear-gradient(160deg,hsl(193 100% 90%),hsl(258 70% 90%))}.obx.ls{}.obx.qz{background:hsl(44 100% 86%)}.obx.mm{background:hsl(338 100% 92%)}
+html body #app .obx b{color:#16141f!important;font-family:Onest,sans-serif!important}
+@media(max-width:900px){.obrow{grid-template-columns:repeat(2,minmax(0,1fr))}.obx b{font-size:18px}}
+/* сад */
+.obg,.obls{display:grid;gap:16px;padding-bottom:40px}
+.obg-top{position:relative;border-radius:30px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;overflow:hidden;background:linear-gradient(135deg,hsl(258 70% 92%),hsl(338 100% 94%) 60%,hsl(44 100% 90%))!important}
+body.night .obg-top{background:linear-gradient(135deg,hsl(258 35% 22%),hsl(338 40% 22%))!important}
+.obg-top h2{font:800 clamp(30px,4vw,46px)/1.05 Onest,sans-serif!important;letter-spacing:-.04em!important;margin:12px 0 8px}
+.obg-top h2 em{background:var(--obhot);-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.obg-top p{font:400 15px/1.5 Onest,sans-serif;max-width:560px;opacity:.85}
+.drops{position:relative;z-index:2;background:#fff;border-radius:24px;padding:16px 22px;text-align:center;color:#16141f;box-shadow:0 14px 30px -18px rgba(18,145,235,.6)}
+.drops b{display:block;font:800 40px/1 Onest,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,#1291eb,#01c6fc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.drops small{font:500 12px Onest,sans-serif;opacity:.6}.drops .dr{position:absolute;right:-8px;top:-10px;font-size:22px}
+.obg-top .lil{position:absolute;right:150px;bottom:-14px;width:90px;opacity:.95}
+@media(max-width:700px){.obg-top{grid-template-columns:1fr}.obg-top .lil{right:12px;top:12px;bottom:auto;width:60px}.drops{justify-self:start}}
+.pbx{background:#fff;border-radius:28px;padding:20px;border:1px solid rgba(115,80,192,.08)}
+body.night .pbx{background:#1b1830;color:#f3f0ff}
+.ph3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}.ph3 small{font:400 13px Onest,sans-serif;opacity:.6}
+html body #app .ph3 h3{font:800 22px Onest,sans-serif!important;letter-spacing:-.03em!important}
+.care{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cr{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(115,80,192,.12);background:transparent;border-radius:18px;padding:12px 14px;cursor:pointer;text-align:left;color:inherit;transition:.25s}
+.cr i{width:12px;height:12px;border-radius:50%;flex:none}.cr b{display:block;font:600 15px Onest,sans-serif}.cr small{font:400 12px Onest,sans-serif;opacity:.6}.cr em{margin-left:auto;font:600 12px Onest,sans-serif;font-style:normal;white-space:nowrap;color:#1291eb}
+.cr.on{background:linear-gradient(135deg,hsl(193 100% 92%),hsl(205 85% 92%));border-color:transparent;color:#16141f}.cr.on em{color:#16141f;font-size:18px}
+.plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.plot{border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:linear-gradient(180deg,hsl(193 100% 95%) 0 55%,hsl(22 60% 72%) 55%);border:0;color:#16141f;font:600 14px Onest,sans-serif}
+.plot.s1{background:linear-gradient(180deg,hsl(193 100% 95%) 0 55%,hsl(22 55% 55%) 55%)}.plot.s2{background:linear-gradient(180deg,hsl(193 100% 95%) 0 55%,hsl(20 40% 32%) 55%)}.plot.s3{background:linear-gradient(180deg,hsl(258 70% 94%) 0 55%,hsl(270 45% 30%) 55%)}
+.plot .fl{width:120px;height:120px}.plot b{background:#fff;padding:4px 10px;border-radius:99px;font-size:13px}
+.plot .fl .flw{width:100%;height:100%;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.flw .spk{animation:spk 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.flw .s2{animation-delay:-.8s}@keyframes spk{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+.gb{width:80%;height:8px;border-radius:9px;background:rgba(255,255,255,.6);overflow:hidden}.gb i{display:block;height:100%;background:linear-gradient(90deg,#01c6fc,#7350c0);border-radius:9px;transition:width .6s}
+.plot .hole{display:block;width:60px;height:16px;border-radius:50%;background:rgba(0,0,0,.25);margin:90px auto 0}
+.plot.add{background:transparent;border:2px dashed rgba(115,80,192,.3);justify-content:center;cursor:pointer;min-height:200px}.plot.add span{font:300 40px Onest,sans-serif}.plot.add b{background:none}
+.plot .pill,.it3,.cr{font-family:Onest,sans-serif}
+.pill{border:0;background:#16141f;color:#fff;font:500 13px Onest,sans-serif;padding:10px 14px;border-radius:99px;cursor:pointer}.pill.hot{background:var(--obhot)}.pill.sm{padding:7px 10px;font-size:12px}.pill:disabled{opacity:.35;cursor:default}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it3{border:1.5px solid rgba(115,80,192,.12);background:transparent;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;color:inherit;transition:.25s}
+.it3:not(:disabled):hover{transform:translateY(-3px);border-color:#7350c0}.it3:disabled{opacity:.45;cursor:default}
+.it3 .fl{width:70px;height:70px}.it3 b{font:600 13px/1.2 Onest,sans-serif}.it3 small{font:400 11.5px Onest,sans-serif;opacity:.65}
+.sl{width:60px;height:40px;border-radius:12px;margin:15px 0}.sl.s1{background:hsl(22 55% 55%)}.sl.s2{background:hsl(20 40% 32%)}.sl.s3{background:linear-gradient(135deg,hsl(270 45% 30%),#7350c0)}
+.ft{width:36px;height:54px;border-radius:10px 10px 14px 14px;margin:8px 0}.ft.f0{background:linear-gradient(#ffc638,#ff7e31)}.ft.f1{background:linear-gradient(#01c6fc,#1291eb)}.ft.f2{background:linear-gradient(#f70358,#7350c0)}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cf{border-radius:20px;padding:10px;text-align:center;background:rgba(115,80,192,.06);font:600 12px/1.2 Onest,sans-serif}.cf .fl{width:70px;height:70px;margin:0 auto;filter:grayscale(1) brightness(.3);opacity:.25}.cf.on .fl{filter:none;opacity:1}.cf small{display:block;opacity:.6}
+/* уроки */
+.oblesson{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;border-radius:28px;padding:16px;margin-bottom:18px;background:linear-gradient(135deg,hsl(258 70% 94%),hsl(205 85% 94%))!important}
+body.night .oblesson{background:linear-gradient(135deg,hsl(258 35% 20%),hsl(205 40% 18%))!important}
+.oblesson .vid{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#16141f}.oblesson .vid iframe,.oblesson .vid video{width:100%;height:100%;border:0;display:block}
+.oblesson .vid.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;background:rgba(255,255,255,.6);color:#16141f;border:2px dashed rgba(115,80,192,.35)}
+.oblesson .vid.ph.adm{border-color:#f70358;background:repeating-linear-gradient(135deg,rgba(247,3,88,.06) 0 12px,transparent 12px 24px),rgba(255,255,255,.7)}
+.oblesson .vid.ph img{width:70px}.oblesson .vid.ph b{font:800 18px Onest,sans-serif;letter-spacing:-.02em}.oblesson .vid.ph small{font:400 13px Onest,sans-serif;opacity:.7}
+html body #app .oblesson h3{font:800 24px/1.15 Onest,sans-serif!important;letter-spacing:-.03em!important;margin:10px 0}
+.oblesson details{margin:8px 0}.oblesson summary{cursor:pointer;font:600 15px Onest,sans-serif}.oblesson .nt{font:400 14px/1.55 Onest,sans-serif;margin-top:8px;max-height:220px;overflow:auto}
+.oblesson .lb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.oblesson .lq{margin-top:12px}
+.oblesson .opt,.qcard .opt{width:100%}
+.qres{padding:14px;border-radius:16px;background:#fff;font:500 15px Onest,sans-serif;color:#16141f}.qres b{font-size:22px;margin-right:6px}
+@media(max-width:800px){.oblesson{grid-template-columns:1fr}}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.lc{border:0;border-radius:22px;padding:16px;text-align:left;cursor:pointer;background:#fff;color:#16141f;display:flex;flex-direction:column;gap:6px;min-height:120px;transition:.25s}
+body.night .lc{background:#1b1830;color:#f3f0ff}
+.lc:hover{transform:translateY(-3px)}.lc .st{align-self:flex-start;font:600 11px Onest,sans-serif;padding:5px 9px;border-radius:99px;background:hsl(258 70% 92%);color:#16141f;text-transform:uppercase;letter-spacing:.04em}.lc.has .st{background:hsl(44 100% 84%)}.lc.done .st{background:hsl(193 100% 88%)}
+.lc b{font:700 16px/1.25 Onest,sans-serif;letter-spacing:-.02em}.lc small{font:400 12px Onest,sans-serif;opacity:.6;margin-top:auto}
+.qweek{display:flex;align-items:center;gap:14px;border:0;border-radius:24px;padding:14px 18px;cursor:pointer;text-align:left;color:inherit}
+.qweek img{width:54px}.qweek b{display:block;font:800 20px Onest,sans-serif;letter-spacing:-.03em}.qweek small{font:400 13px Onest,sans-serif;opacity:.7}.qweek em{margin-left:auto;font-style:normal;font-size:22px}
+.qcard{border-radius:28px;padding:24px;display:grid;gap:10px;max-width:720px}
+html body #app .qcard h3{font:800 24px/1.2 Onest,sans-serif!important;letter-spacing:-.03em!important;margin:6px 0 8px}
+.qcard .opt{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:18px;border:1.5px solid rgba(115,80,192,.15);background:#fff;font:600 16px Onest,sans-serif;text-align:left;cursor:pointer;color:#16141f}
+.qcard .opt i{width:20px;height:20px;border-radius:50%;border:2px solid #cfc9e6;flex:none}
+/* майндмапа */
+.obmind{display:grid;gap:12px}
+.mtool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-radius:22px;padding:10px;position:sticky;top:10px;z-index:5}
+.mtool select{border:1.5px solid rgba(115,80,192,.2);border-radius:99px;padding:9px 14px;font:600 14px Onest,sans-serif;background:#fff;color:#16141f}
+.mcols{display:flex;gap:6px;padding:0 4px}.mc{width:26px;height:26px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.mcanvas{position:relative;height:calc(100vh - 220px);min-height:460px;border-radius:28px;overflow:hidden;background:#fbfaff radial-gradient(circle,rgba(115,80,192,.16) 1.2px,transparent 1.3px) 0 0/22px 22px;touch-action:none;cursor:grab}
+body.night .mcanvas{background:#141224 radial-gradient(circle,rgba(255,255,255,.1) 1.2px,transparent 1.3px) 0 0/22px 22px}
+.mlayer{position:absolute;left:0;top:0;transform-origin:0 0}
+.mlines{position:absolute;left:-3000px;top:-3000px;width:6000px;height:6000px;overflow:visible;pointer-events:none}
+.mlines path{fill:none;stroke-width:4;stroke-linecap:round;transform:translate(3000px,3000px)}
+.mnode{position:absolute;transform:translate(-50%,-50%);min-width:120px;max-width:240px;padding:14px 18px;border-radius:18px;font:600 15px/1.3 Onest,sans-serif;color:#16141f;cursor:move;box-shadow:0 10px 24px -14px rgba(22,20,31,.5);text-align:center;user-select:none}
+.mnode span{outline:0;display:block;cursor:text;user-select:text}
+.mnode.root{font:800 20px Onest,sans-serif;padding:20px 26px;color:#fff;background:var(--obhot)!important;border-radius:24px}
+.mnode.sel{box-shadow:0 0 0 3px #16141f,0 10px 24px -14px rgba(22,20,31,.5)}
+.c-p{background:hsl(258 70% 88%)}.c-m{background:hsl(338 100% 88%)}.c-y{background:hsl(44 100% 80%)}.c-c{background:hsl(193 100% 84%)}.c-o{background:hsl(22 100% 84%)}.c-b{background:hsl(205 85% 84%)}.c-r{background:hsl(355 100% 88%)}
+.mhint{position:absolute;left:16px;bottom:14px;font:400 12px Onest,sans-serif;opacity:.55}
+</style>
 <style id="rk-noserif">html body #app em,html body #app i:not([class]){font-style:normal}</style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
 <header class="top"><div class="wrap">
-<a class="logo" href="#home"><img src="../img/rk/r-mark.png" alt="">Ronbi <em>Konbi</em></a>
+<a class="logo" href="#home"><img src="../img/rk/r-mark.png" alt="">ob.<em>content</em></a>
 <nav><a href="#home" data-nav="home"><span class="nl">Про платформу</span><span class="ns">Платформа</span></a><a href="#app" data-nav="app"><span class="nl">Мій кабінет</span><span class="ns">Кабінет</span></a></nav>
 </div></header>
 
@@ -618,7 +765,7 @@ footer .logo{justify-content:center;color:var(--ink);font-size:24px;margin-botto
 <details class="faq"><summary>Чи працює з телефону?</summary><p>Так, кабінет адаптований під телефон, тож бриф можна заповнити прямо на дзвінку з клієнтом</p></details>
 <details class="faq"><summary>Чи буде англійська версія?</summary><p>Так, після того, як ми перевіримо платформу на українському ринку</p></details>
 </div></section>
-<footer><div class="logo"><img src="../img/ladybug.svg" alt="">Alena <em>Solovejko</em></div>Ronbi Konbi · пілотна версія</footer>
+<footer><div class="logo"><img src="../img/ladybug.svg" alt="">Alena <em>Solovejko</em></div>ob.content · пілотна версія</footer>
 </main>
 
 <style>
@@ -2250,7 +2397,7 @@ body.gated .tabbar,body.gated .mfab{display:none}
 
 
 <section id="app"><div class="ws">
-<aside class="side"><a class="slogo" href="../"><img class="rkw" src="../img/rk/ronbikonbi.svg" alt="Ronbi Konbi"></a><nav id="snav"></nav></aside>
+<aside class="side"><a class="slogo" href="../"><img class="rkw" src="../img/ob/ob.svg" alt="ob.content"></a><nav id="snav"></nav></aside>
 <div class="main" id="main"></div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Головне меню"></nav>
@@ -2601,7 +2748,7 @@ if(id==='biz'||id==='price'){const u=ue(p),c=u.cur;let t=`Мої цифри за
 if(id==='price'){const r=rate(p);t=`Моя мінімальна ставка: ${money(r.rate,r.cur)} за годину.\nПослуги: ${(p.t.svc||[]).filter(x=>x.name).map(x=>`${x.name}: ${x.hours||'—'} год, зараз ${x.market||'—'}`).join('; ')}`}return t.replace(/<[^>]+>/g,'')}
 if(id==='an'){const w=wkRows(p);return w.length?'Показники по тижнях:\n'+w.map(r=>`${r.w}: охоплення ${r.reach}, підписники ${r.subs}, заявки ${r.leads}, продажі ${r.sales}, дохід ${r.rev}`).join('\n'):''}
 if(id==='pm'){const t=tasks(p);return t.length?'Поточні задачі:\n'+t.map(x=>`${x.task} · ${x.who||''} · ${x.due||''} · ${x.st||''}`).join('\n'):''}return ''}
-function buildPrompt(p,task,extra){return `Ти мій помічник-маркетолог. Я працюю в платформі Ronbi Konbi за методологією Alena Solovejko.\n\n${RULES}\n\nКонтекст проєкту:\n${ctx(p)||'(ще не заповнено)'}${extra?'\n\n'+extra:''}\n\nЗавдання: ${task}`}
+function buildPrompt(p,task,extra){return `Ти мій помічник-маркетолог. Я працюю в платформі ob.content за методологією Alena Solovejko.\n\n${RULES}\n\nКонтекст проєкту:\n${ctx(p)||'(ще не заповнено)'}${extra?'\n\n'+extra:''}\n\nЗавдання: ${task}`}
 function claudeHTML(p,m){const ps=PROMPTS[m.id]||[];if(!ps.length)return '';const i=Math.min(S.pi||0,ps.length-1);
 return `<div class="card claude"><h2>Працювати з Claude</h2><p class="hint">Обери задачу, скопіюй готовий запит з контекстом твого проєкту і встав його в Claude. Запит можна змінити перед копіюванням</p><div class="row" style="margin-bottom:10px">${ps.map((t,j)=>`<button class="fchip ${j===i?'on':''}" data-pi="${j}">${esc(t[0])}</button>`).join('')}</div><textarea id="cprompt" class="cp" aria-label="Запит для Claude">${esc(buildPrompt(p,ps[i][1],extraFor(p,m.id)))}</textarea><div class="row" style="margin-top:10px"><button class="pill g sm" data-act="copyprompt">Копіювати запит</button><a class="pill sm" href="https://claude.ai/new" target="_blank" rel="noopener">Відкрити Claude</a></div></div>`}
 
@@ -2650,7 +2797,7 @@ ${sec('Рубрики',tbl([['r','Рубрика'],['type','Тип'],['why','Н�
 ${sec('Контент-план',tbl([['date','Дата'],['plat','Платформа'],['type','Тип'],['title','Тема']],posts))}
 ${sec('Воронка',tbl([['stage','Етап'],['offer','Що пропонуємо'],['price','Ціна'],['entry','Як потрапляють']],fl(p.t.fun,['offer'])))}
 ${sec('Цілі',tbl([['k','Метрика'],['plan','План']],fl(p.t.kpi,['k'])))}
-<p class="pfoot">Зроблено в Ronbi Konbi</p>`}
+<p class="pfoot">Зроблено в ob.content</p>`}
 
 /* ---------- niche templates ---------- */
 const TPL={
@@ -2700,7 +2847,7 @@ const AGENTS=[
 const AGF={hunt:HUNT,fmt:['1080×1350 пост','1080×1080 пост','1080×1920 сторіс']};
 function agCheck(a,v){const t=String(v||'').trim();if(!t)return {ok:false,msg:''};if(a[3]==='hunt'||a[3]==='fmt')return {ok:true};if(a[3]==='num'&&!/\d/.test(t))return {ok:false,msg:'Додай цифру: скільки, коли, на скільки'};if(t.length<a[2])return {ok:false,msg:`Розпиши детальніше, ще хоча б ${a[2]-t.length} знаків`};const vg=VAGUE.filter(w=>t.toLowerCase().includes(w));if(vg.length&&t.length<a[2]*2.5)return {ok:false,msg:'Звучить загально. Заміни «'+vg[0]+'…» конкретикою: хто, що саме, приклад'};return {ok:true}}
 function brandText(p){const f=p.f;return [f.brand_voice&&'Як говорить бренд: '+f.brand_voice,f.brand_ban&&'Ніколи не пишемо: '+f.brand_ban,f.brand_colors&&'Кольори: '+f.brand_colors,f.brand_fonts&&'Шрифти: '+f.brand_fonts,f.brand_refs&&'Референси: '+f.brand_refs].filter(Boolean).join('\n')}
-function agPrompt(p,ag){const ans=(p.aga||{})[ag.id]||{};return `Ти агент «${ag.n}» у платформі Ronbi Konbi за методологією Alena Solovejko. Ти допомагаєш людині, а не працюєш замість неї: спирайся тільки на її відповіді, приклади і слова.${ag.instr?'\n\nІнструкції агента від людини:\n'+ag.instr:''}\n\n${RULES}\n\nКонтекст проєкту:\n${ctx(p)||'(ще не заповнено)'}\n\n${brandText(p)?'Голос і стиль бренду:\n'+brandText(p)+'\n\n':''}${ag.id==='analyst'?extraFor(p,'an')+'\n\n':''}${ag.id==='strat'?extraFor(p,'biz')+'\n\n':''}Відповіді людини:\n${ag.q.map(q=>`${q[1]}: ${ans[q[0]]||(q[3]==='brand'?brandText(p):'')||'—'}`).join('\n')}\n\nЗавдання: ${ag.out}\n\nВажливо: не вигадуй факти, цифри, відгуки і кейси. Де їх бракує, постав [вставити] і скажи, що саме потрібно від людини. Якщо інформації замало для якісного результату, спершу постав до 3 уточнювальних питань.`}
+function agPrompt(p,ag){const ans=(p.aga||{})[ag.id]||{};return `Ти агент «${ag.n}» у платформі ob.content за методологією Alena Solovejko. Ти допомагаєш людині, а не працюєш замість неї: спирайся тільки на її відповіді, приклади і слова.${ag.instr?'\n\nІнструкції агента від людини:\n'+ag.instr:''}\n\n${RULES}\n\nКонтекст проєкту:\n${ctx(p)||'(ще не заповнено)'}\n\n${brandText(p)?'Голос і стиль бренду:\n'+brandText(p)+'\n\n':''}${ag.id==='analyst'?extraFor(p,'an')+'\n\n':''}${ag.id==='strat'?extraFor(p,'biz')+'\n\n':''}Відповіді людини:\n${ag.q.map(q=>`${q[1]}: ${ans[q[0]]||(q[3]==='brand'?brandText(p):'')||'—'}`).join('\n')}\n\nЗавдання: ${ag.out}\n\nВажливо: не вигадуй факти, цифри, відгуки і кейси. Де їх бракує, постав [вставити] і скажи, що саме потрібно від людини. Якщо інформації замало для якісного результату, спершу постав до 3 уточнювальних питань.`}
 SP.agents=p=>agentsHTML(p);
 function agentsHTML(p){const ag=allAg().find(a=>a.id===S.ag);return `${tierNote()}<div class="agprin"><div><b>Агенти не працюють без тебе</b><p>Штучний інтелект не знає твоїх клієнтів, не відчуває тренди і не розуміє психологію людей так, як ти. Агент питає, перевіряє і допомагає швидше, але сенси, приклади і фінальне рішення — твої</p></div></div>
 <div class="agl">${allAg().map(a=>{const ans=(p.aga||{})[a.id]||{},ok=a.q.filter(q=>agCheck(q,q[3]==='brand'?(ans[q[0]]||brandText(p)):ans[q[0]]).ok).length;return `<button class="agc ${a.id===S.ag?'on':''}" data-ag="${a.id}"><b>${a.n}</b><span>${esc(a.d)}</span><small>${a.mine?'<i class="mine">Мій агент</i> ':''}${ok} з ${a.q.length} відповідей</small></button>`}).join('')}<button class="agc add" data-act="newagent"><b>+ Підключити свого агента</b><span>Свої інструкції, питання, етапи і чекліст. Наприклад, твій агент для монтажу чи дизайну</span></button></div>${S.build?builderHTML():ag?agWork(p,ag):''}
@@ -2741,7 +2888,7 @@ async function saveMine(){try{localStorage.setItem('mos_myagents',JSON.stringify
 const lns=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
 function toAgent(m){return {id:m.id,mine:true,n:m.name,d:m.desc||m.kind||'Мій агент',mode:m.mode,instr:m.instr,q:lns(m.q).map((x,i)=>['q'+i,x,20]),stages:lns(m.st),rv:lns(m.rv).length?lns(m.rv):['Я перевірила результат повністю'],out:'Виконай роботу за інструкціями агента вище, спираючись на відповіді людини.'}}
 const allAg=()=>[...AGENTS,...S.mine.map(toAgent)];
-function tierNote(){return `<div class="tiern"><span class="tag">Professional і Studio</span><p>AI-агенти працюють через твою власну підписку Claude. Її ти оплачуєш окремо, у ціну Ronbi Konbi вона не входить. На час пілоту агенти відкриті для всіх тестувальниць</p></div>`}
+function tierNote(){return `<div class="tiern"><span class="tag">Professional і Studio</span><p>AI-агенти працюють через твою власну підписку Claude. Її ти оплачуєш окремо, у ціну ob.content вона не входить. На час пілоту агенти відкриті для всіх тестувальниць</p></div>`}
 function builderHTML(){const m=S.build;const opt=(a,c)=>a.map(([v,l])=>`<option value="${v}" ${v===c?'selected':''}>${l}</option>`).join('');
 return `<div class="agw" id="agw"><h3>${m.id&&S.mine.some(x=>x.id===m.id)?'Налаштувати агента':'Підключити свого агента'}</h3><p class="hint">Опиши, як працює твій агент: інструкції, що він має спитати, етапи і що ти перевіряєш у кінці. Можна почати з шаблону і змінити під себе</p>
 <div class="row" style="margin-bottom:12px">${Object.entries(AGT).map(([k,t])=>`<button class="fchip" data-agtpl="${k}">Шаблон: ${t.name}</button>`).join('')}</div>
@@ -2789,7 +2936,7 @@ ${sec('Показники по тижнях',tbl([['w','Тиждень'],['reach
 ${sec('Контент місяця',tbl([['date','Дата'],['plat','Платформа'],['type','Тип'],['title','Тема'],['status','Статус']],posts.map(x=>({...x,date:dfmt(x.date)}))))}
 ${sec('Висновки',para('Що спрацювало',f.good)+para('Що не спрацювало',f.bad)+para('Наступна гіпотеза',f.next))}
 ${tot?sec('Години роботи',`<p>${fmt(tot)} годин цього місяця</p>`+tbl([['date','Дата'],['task','Що зроблено'],['h','Годин']],hrs.map(r=>({...r,date:dfmt(r.date)})))):''}
-<p class="pfoot">Зроблено в Ronbi Konbi</p>`}
+<p class="pfoot">Зроблено в ob.content</p>`}
 function approveView(d){document.body.classList.add('anketa');const el=document.createElement('section');el.id='anketa';el.className='band';const st={};
 el.innerHTML=`<div class="wrap aq"><img src="../img/ladybug.svg" alt="" class="aqm"><p class="crumb">Погодження контенту${d.n?` · <b>${esc(d.n)}</b>`:''}</p><h1>План на <em>${esc(d.m||'')}</em></h1><p class="lead">Подивіться кожен пост. Натисніть «Погоджую» або напишіть, що змінити. Наприкінці надішліть посилання з відповідями своїй SMM-спеціалістці</p>
 <div class="apl">${(d.posts||[]).map(x=>`<div class="apc" data-i="${esc(x.i)}"><small>${esc(x.d)} · ${esc(x.p)} · ${esc(x.ty)}</small><b>${esc(x.t)}</b>${x.n?`<p>${esc(x.n)}</p>`:''}<div class="row"><button class="fchip" data-s="ok">Погоджую</button><button class="fchip" data-s="fix">Потрібні правки</button></div><textarea rows="2" placeholder="Що змінити" style="display:none"></textarea></div>`).join('')}</div>
@@ -2938,7 +3085,7 @@ async function pipeRun(p){const ag=allAg().find(a=>a.id===S.ag);if(!S.sample||!a
 const hist=[];for(let j=0;j<=pp.i;j++){hist.push({role:'user',content:pipeMsg(p,ag,j,pp)});if(j<pp.i&&pp.out&&pp.out[j])hist.push({role:'assistant',content:pp.out[j]})}
 try{const r=await S.sample(hist,{signal:S.agctl.signal,cache:false,onText:({text})=>{S.agst.result=text;const o=$('#agout');if(o)o.textContent=text}});pp.out=pp.out||{};pp.out[pp.i]=r.text;S.agst={result:r.text};save(p)}
 catch(e){S.agst={result:(e&&e.text)||''};if(e&&e.code!=='cancelled')toast('Агент не зміг відповісти, спробуй ще раз')}renderApp()}
-/* Magic kit · Ronbi Konbi & Блогвартс
+/* Magic kit · ob.content & Блогвартс
    Спільна магія для сайту, застосунку, каталогу і Блогвартсу:
    тема день/ніч з круговим переходом, іскри від дотику, чарівна паличка за курсором,
    сова з листом і золотий снич, 3D-нахил карток з перламутровим відблиском,
@@ -3226,7 +3373,7 @@ const tipOfDay=()=>TIPS.length?TIPS[Math.floor(Date.now()/864e5)%TIPS.length]:''
 /* верх розділу */
 function wtop(v,o){o=o||{};const dt=new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'});
 const sel=o.proj===false?'':`<label class="psel">${ico('projects')}<select id="psel" aria-label="Проєкт">${o.proj==='one'?'':`<option value="all" ${!S.scope||S.scope==='all'?'selected':''}>Усі проєкти</option>`}${live().map(p=>`<option value="${esc(p.id)}" ${(o.proj==='one'?cur()&&cur().id===p.id:S.scope===p.id)?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__new">+ Новий проєкт</option></select></label>`;
-const crumb=(!['today','academy','club','work','folio','profile','habits','planner','music','leads'].includes(v))?`<button class="crumb" data-view="work">← Робота</button>`:'';return `${crumb}<div class="wtop"><div><span class="kick">${ico("agents")}${MAG[v]||"Ronbi Konbi"}</span><small class="wdate">${dt}</small><h1>${o.title||navName(v)}</h1></div><div class="wact">${sel}${o.act||''}${mgTools()}</div></div>`}
+const crumb=(!['today','academy','club','work','folio','profile','habits','planner','music','leads'].includes(v))?`<button class="crumb" data-view="work">← Робота</button>`:'';return `${crumb}<div class="wtop"><div><span class="kick">${ico("agents")}${MAG[v]||"ob.content"}</span><small class="wdate">${dt}</small><h1>${o.title||navName(v)}</h1></div><div class="wact">${sel}${o.act||''}${mgTools()}</div></div>`}
 function mgTools(){let on=true;try{on=localStorage.getItem('mg_sound')!=='off'}catch(e){}return `<span class="mgtools"><button class="mg-sbtn ${on?'':'off'}" data-act="snd" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>${on?'<path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18 7a7 7 0 0 1 0 10"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg></button><button class="mg-tbtn" data-act="theme" aria-label="День або ніч"><b></b></button></span>`}
 function needProj(v){return `${wtop(v,{proj:false})}<div class="empty">${seal()}<h1>Спершу <em>проєкт</em></h1><p class="lead">Проєкт = один клієнт або твій власний блог. Створи його або відкрий приклад, щоб побачити, як усе працює</p><div class="row" style="justify-content:center"><button class="pill g" data-act="new">Створити проєкт</button><button class="pill" data-act="sample">Відкрити приклад</button></div></div>`}
 
@@ -3430,7 +3577,7 @@ function tplRefresh(){const cv=$('#tplcv');if(cv)tplDraw(cv)}
 function shootTZ(p){const L=(p.t.shoot||[]).filter(s=>s.date>=today()||!s.date).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1),s=L[0]||(p.t.shoot||[])[0]||{};const li=v=>lines(String(v||'').replace(/;\s*/g,'\n')).map(x=>`<li>${esc(x)}</li>`).join('');
 return `<div class="pcover"><img src="../img/seal.svg" alt=""><p class="pk">ТЗ на зйомку</p><h1>${esc(p.client||p.name)}</h1><p>${esc(dfmt(s.date))}${s.time?' · '+esc(s.time):''}</p></div><section class="ps"><h2>Логістика</h2><p><b>Де:</b> ${esc(s.place||'—')}</p><p><b>Хто:</b> ${esc(s.who||'—')}</p></section><section class="ps"><h2>Настрій і референси</h2><p>${esc(s.refs||'—')}</p><p><b>Tone of voice:</b> ${esc(p.f.tov||'—')}</p></section><section class="ps"><h2>Шот-лист</h2><ol>${li(s.shots)||'<li>—</li>'}</ol></section><section class="ps"><h2>Взяти з собою</h2><ul>${li(s.take)||'<li>—</li>'}</ul></section><section class="ps"><h2>Здача матеріалу</h2><p>Вихідники і відібрані кадри в папку проєкту протягом 3 днів після зйомки</p></section>`}
 function caseHTML(p){const pub=(p.cal||[]).filter(x=>x.status==='Опубліковано'),wk=wkRows(p),last=wk[wk.length-1]||{},first=wk[0]||{};
-return `<div class="pcover"><img src="../img/seal.svg" alt=""><p class="pk">Кейс</p><h1>${esc(p.client||p.name)}</h1><p>${esc(p.niche||'')}</p></div><section class="ps"><h2>Задача</h2><p>${esc(p.f.goal||p.f.product||'—')}</p></section><section class="ps"><h2>Що зробили</h2><ul><li>Розпаковка і портрет клієнта</li><li>Стратегія і драбина Ханта</li><li>${pub.length} опублікованих дописів</li>${(p.scr||[]).length?`<li>${p.scr.length} сценаріїв</li>`:''}</ul></section>${wk.length?`<section class="ps"><h2>Цифри</h2><p>Охоплення: ${fmt(num(first.reach))} → <b>${fmt(num(last.reach))}</b></p><p>Нові підписники за останній тиждень: <b>${fmt(num(last.subs))}</b></p><p>Заявки за останній тиждень: <b>${fmt(num(last.leads))}</b></p></section>`:''}<section class="ps"><h2>Роботи</h2><ul>${pub.slice(-8).map(x=>`<li>${esc(dfmt(x.date))} · ${esc(x.title)}</li>`).join('')||'<li>—</li>'}</ul></section><section class="ps"><h2>Контакти</h2><p>${esc(p.f.author||WS.prof.name||'')} · Ronbi Konbi</p></section>`}
+return `<div class="pcover"><img src="../img/seal.svg" alt=""><p class="pk">Кейс</p><h1>${esc(p.client||p.name)}</h1><p>${esc(p.niche||'')}</p></div><section class="ps"><h2>Задача</h2><p>${esc(p.f.goal||p.f.product||'—')}</p></section><section class="ps"><h2>Що зробили</h2><ul><li>Розпаковка і портрет клієнта</li><li>Стратегія і драбина Ханта</li><li>${pub.length} опублікованих дописів</li>${(p.scr||[]).length?`<li>${p.scr.length} сценаріїв</li>`:''}</ul></section>${wk.length?`<section class="ps"><h2>Цифри</h2><p>Охоплення: ${fmt(num(first.reach))} → <b>${fmt(num(last.reach))}</b></p><p>Нові підписники за останній тиждень: <b>${fmt(num(last.subs))}</b></p><p>Заявки за останній тиждень: <b>${fmt(num(last.leads))}</b></p></section>`:''}<section class="ps"><h2>Роботи</h2><ul>${pub.slice(-8).map(x=>`<li>${esc(dfmt(x.date))} · ${esc(x.title)}</li>`).join('')||'<li>—</li>'}</ul></section><section class="ps"><h2>Контакти</h2><p>${esc(p.f.author||WS.prof.name||'')} · ob.content</p></section>`}
 function SEC_pres(){const p=cur();if(!p)return needProj('pres');ensure(p);const D=[['strat','SMM-стратегія','Бренд, аудиторія, tone of voice, рубрики, контент-план, KPI. З брифу і стратегії проєкту'],['report','Звіт за місяць','Що вийшло, цифри, висновки і години. З плану й аналітики'],['tz','ТЗ на зйомку','Логістика, настрій, шот-лист і що взяти. З картки найближчої зйомки'],['case','Кейс проєкту','Задача, що зроблено, цифри і роботи. Для портфоліо чи клієнта']];
 return `${wtop('pres',{proj:'one'})}<p class="hint">Платформа сама підставляє дані з проєкту «${esc(p.name)}». Натисни, перевір і збережи як PDF</p><div class="presg">${D.map(([k,t,d])=>`<button class="presc" data-pres="${k}"><span class="pk2">${ico('report')}</span><b>${t}</b><small>${d}</small><em>Відкрити PDF →</em></button>`).join('')}</div>`}
 SEC.pres=SEC_pres;
@@ -3465,7 +3612,7 @@ async function cloudLoad(first){try{S.col=sbCol();const snap=await S.col.get();c
 function cloudUser(u){S.me={id:u.id,email:u.email};const m=u.user_metadata||{};const d={name:m.name||'',email:u.email,instagram:m.instagram||''};try{localStorage.setItem('mos_user',JSON.stringify(d))}catch(e){}if(d.name&&!WS.prof.name){WS.prof.name=d.name.split(' ')[0];saveWS()}}
 function gateShow(on,msg){const g=document.getElementById('mosGate');if(!g)return;g.style.display=on?'flex':'none';if(on&&!g.dataset.env){g.dataset.env=1;let seen=0;try{seen=sessionStorage.getItem('mos_env')}catch(e){}if(!seen&&!Magic.reduced&&!navigator.webdriver){g.classList.add('envwait');const E=g.querySelector('.genv');let go=false;const open=()=>{if(go)return;go=true;try{sessionStorage.setItem('mos_env',1)}catch(e){}g.classList.remove('envwait');g.classList.add('envplay');const sl=g.querySelector('.envseal'),r=sl.getBoundingClientRect();setTimeout(()=>{Magic.sound('seal');Magic.burst(r.left+r.width/2,r.top+r.height/2,40,true)},380);setTimeout(()=>Magic.sound('paper'),700);setTimeout(()=>Magic.sound('open'),1350);setTimeout(()=>{g.classList.remove('envplay');g.classList.add('envdone')},2900)};E.addEventListener('click',open);E.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open()});E.tabIndex=0}else g.classList.add('envdone')}document.body.classList.toggle('gated',on);const e=document.getElementById('mosGateE');if(e&&msg!=null){e.textContent=msg;e.style.display=msg?'block':'none';e.classList.toggle('ok',/лист|Готово/.test(msg))}}
 function gateMode(m){const f=document.getElementById('mosGateF');if(!f)return;const b=document.querySelector(`[data-gt="${m}"]`);if(b)b.click();if(m==='newpass'){f.elements.name.style.display=f.elements.instagram.style.display=f.elements.email.style.display='none';f.dataset.np='1';document.getElementById('mosGateB').textContent='Зберегти новий пароль';gateShow(true,'Придумай новий пароль')}}
-const AUTHERR=e=>{const m=(e&&e.message)||'';return /already registered|already been registered/i.test(m)?'Ця пошта вже зареєстрована. Натисни «Я вже маю доступ»':/Invalid login/i.test(m)?'Невірна пошта або пароль':/not confirmed/i.test(m)?'Спершу підтверди пошту: відкрий лист від Ronbi Konbi':/at least 6|Password should/i.test(m)?'Пароль має бути від 6 символів':/rate limit|too many/i.test(m)?'Забагато спроб. Спробуй за кілька хвилин':/fetch|network/i.test(m)?'Немає інтернету. Спробуй ще раз':'Не вдалося: '+m};
+const AUTHERR=e=>{const m=(e&&e.message)||'';return /already registered|already been registered/i.test(m)?'Ця пошта вже зареєстрована. Натисни «Я вже маю доступ»':/Invalid login/i.test(m)?'Невірна пошта або пароль':/not confirmed/i.test(m)?'Спершу підтверди пошту: відкрий лист від ob.content':/at least 6|Password should/i.test(m)?'Пароль має бути від 6 символів':/rate limit|too many/i.test(m)?'Забагато спроб. Спробуй за кілька хвилин':/fetch|network/i.test(m)?'Немає інтернету. Спробуй ще раз':'Не вдалося: '+m};
 async function cloudEnter(u,first){cloudUser(u);gateShow(false,'');try{window.mosHook&&mosHook.setName((u.user_metadata?.name||'').split(' ')[0])}catch(e){}await cloudLoad(first)}
 window.mosCloud={on:CLOUD,
  async submit(mode,f,send,src){const v=k=>(f.elements[k]&&f.elements[k].value||'').trim(),pw=f.elements.password.value,B=document.getElementById('mosGateB'),bt=B.textContent;const busy=x=>{B.disabled=x;B.textContent=x?'Хвилинку…':bt};
@@ -3491,7 +3638,7 @@ function SEC_team(){const p=cur();if(!CLOUD||!S.me)return `${wtop('team',{proj:f
  return `${wtop('team',{proj:'one'})}<form id="teamf" class="pc"><h3>Запросити в «${esc(p.name)}»</h3><p class="hint">Клієнт, дизайнер чи відеограф реєструється з цією поштою і одразу бачить проєкт</p><div class="qopts"><input type="email" name="email" class="sel grow" placeholder="Пошта людини" required><select name="role" class="sel"><option value="editor">Редактор: може змінювати</option><option value="viewer">Перегляд: лише дивиться</option></select><button class="pill g" type="submit">Запросити</button></div></form>
  <div class="pc"><h3>У команді</h3><ul class="fll"><li><span class="fic">${ico('profile')}</span><div><b>${esc(S.me.email)}</b><small><span>Власниця</span></small></div></li>${L.map(m=>`<li><span class="fic">${ico('profile')}</span><div><b>${esc(m.email)}</b><small><span>${RL[m.role]||m.role}</span></small></div><button class="pill sm" data-tinv="${esc(m.email)}">${ico('copy')} Запрошення</button><button class="x" data-tdel="${esc(m.email)}" aria-label="Прибрати">${ico('x')}</button></li>`).join('')}</ul>${L.length?'':'<p class="hint" style="margin:8px 0 0">Поки що тільки ти</p>'}</div>`}
 SEC.team=SEC_team;
-const invText=(p,em)=>`Привіт! Запрошую тебе в проєкт «${p.name}» у Ronbi Konbi. Зареєструйся з поштою ${em} тут: ${APP_URL}`;
+const invText=(p,em)=>`Привіт! Запрошую тебе в проєкт «${p.name}» у ob.content. Зареєструйся з поштою ${em} тут: ${APP_URL}`;
 
 /* файли в сховищі */
 async function fileUp(p,file){if(file.size>50*1024*1024){toast('Файл більший за 50 МБ. Додай посиланням');return}const path=`${p.id}/${Date.now().toString(36)}-${file.name.replace(/[^\w.\-]+/g,'_')}`;toast('Завантажую…');const r=await sb.storage.from('files').upload(path,file,{contentType:file.type||undefined});if(r.error){toast('Не вдалося завантажити: '+r.error.message);return}const ty=/^image/.test(file.type)?'Фото':/^video/.test(file.type)?'Відео':'Документ';(p.t.files=p.t.files||[]).push({name:file.name,url:'sb:'+path,type:ty,size:file.size});save(p);renderApp();toast('Файл у сховищі проєкту')}
@@ -3546,7 +3693,7 @@ function postHTML(p){const lk=S.club.lk[p.id]||0,cc=S.club.cc[p.id]||0,mine=p.au
  <b class="lkc">${lk?`${lk} ${lk%10===1&&lk%100!==11?'вподобання':'вподобань'}`:'Стань першою, хто вподобає'}</b>
  ${(p.image||!short)&&(p.body||p.title)?`<p class="cap"><b>${esc(p.author_name||'')}</b> ${p.title?`<em>${esc(p.title)}</em> `:''}${linky(p.body)}</p>`:''}
  ${cc?`<button class="cml" data-cmo="${p.id}">Переглянути коментарі (${cc})</button>`:`<button class="cml" data-cmo="${p.id}">Додати коментар…</button>`}</article>`}
-function SEC_club(){if(!CLOUD||!S.me)return needAcc('club','Спільнота Ronbi Konbi');if(!S.club.loaded){clubLoad();return `${wtop('club',{proj:false})}<div class="igwrap"><div class="igsk"></div><div class="igsk"></div></div>`}
+function SEC_club(){if(!CLOUD||!S.me)return needAcc('club','Спільнота ob.content');if(!S.club.loaded){clubLoad();return `${wtop('club',{proj:false})}<div class="igwrap"><div class="igsk"></div><div class="igsk"></div></div>`}
  const C=S.club,u=meU(),P=C.posts,st=P.filter(p=>(p.kind==='update'||p.kind==='article')&&(p.status||'ok')==='ok').slice(0,12),tab=C.tab;
  const vis=p=>(p.status||'ok')==='ok',rev=P.filter(p=>p.status==='review'),myRev=rev.filter(p=>S.me&&p.author===S.me.id);
  const list=tab==='rev'?rev:tab==='art'?P.filter(p=>p.kind==='article'&&(vis(p)||myRev.includes(p))):tab==='q'?P.filter(p=>p.kind==='question'&&vis(p)):P.filter(p=>p.kind!=='article'&&vis(p));
@@ -3575,7 +3722,7 @@ function clubOv(){let x=document.getElementById('clubx');if(!x){x=document.creat
 async function folioLoad(){if(!S.me)return;const [a,b]=await Promise.all([sb.from('profiles').select('*').eq('id',S.me.id).maybeSingle(),sb.from('works').select('*').eq('author',S.me.id).order('created_at',{ascending:false})]);const u=meU();S.folio.prof=a.data||{name:u.name||'',ig:u.instagram||'',role:'SMM',city:'',bio:'',price:'',tg:'',open:true,avatar:null,_new:true};S.folio.works=b.data||[];S.folio.loaded=true;if(S.view==='folio')renderApp()}
 function SEC_folio(){if(!CLOUD||!S.me)return needAcc('folio','Твоє портфоліо');const F=S.folio;if(!F.loaded){folioLoad();return `${wtop('folio',{proj:false})}<div class="igsk"></div>`}const p=F.prof;
  return `${wtop('folio',{proj:false})}<div class="fohero"><label class="foava">${F.ava||p.avatar?`<img src="${esc(F.ava||p.avatar)}" alt="">`:ini(p.name)}<i>${ico('cam')}</i><input type="file" accept="image/*" id="avaup" hidden></label><div><h2>${esc(p.name||'Твоє ім’я')}</h2><p>${esc([p.role,p.city].filter(Boolean).join(' · ')||'Хто ти і де працюєш')}</p>${p._new?'':`<a class="pill sm" href="${EXP_URL}?u=${S.me.id}" target="_blank" rel="noopener">${ico('link')} Як бачать клієнти</a>`}</div><span class="fostat"><b>${F.works.length}</b><small>робіт</small></span></div>
- <form id="proff" class="pc"><h3>Профіль експерта</h3><p class="hint">Його бачать клієнти в каталозі експертів Ronbi Konbi</p><div class="fgrid"><label class="f">Ім’я<input name="name" value="${esc(p.name)}" required></label><label class="f">Спеціалізація<select name="role" class="sel">${CATS.map(c=>`<option ${p.role===c?'selected':''}>${c}</option>`).join('')}</select></label><label class="f">Місто або «онлайн»<input name="city" value="${esc(p.city)}" placeholder="Київ, онлайн"></label><label class="f">Вартість від<input name="price" value="${esc(p.price)}" placeholder="від $300 / міс"></label><label class="f">Instagram<input name="ig" value="${esc(p.ig)}" placeholder="@nickname"></label><label class="f">Telegram<input name="tg" value="${esc(p.tg)}" placeholder="@nickname"></label></div><label class="f" style="margin-top:12px">Про себе<textarea name="bio" rows="3" placeholder="З ким працюєш і який результат даєш">${esc(p.bio)}</textarea></label><label class="ck" style="margin-top:10px"><input type="checkbox" name="open" ${p.open?'checked':''}>Відкрита до нових проєктів</label><button class="pill g" type="submit" style="margin-top:14px">Зберегти профіль</button></form>
+ <form id="proff" class="pc"><h3>Профіль експерта</h3><p class="hint">Його бачать клієнти в каталозі експертів ob.content</p><div class="fgrid"><label class="f">Ім’я<input name="name" value="${esc(p.name)}" required></label><label class="f">Спеціалізація<select name="role" class="sel">${CATS.map(c=>`<option ${p.role===c?'selected':''}>${c}</option>`).join('')}</select></label><label class="f">Місто або «онлайн»<input name="city" value="${esc(p.city)}" placeholder="Київ, онлайн"></label><label class="f">Вартість від<input name="price" value="${esc(p.price)}" placeholder="від $300 / міс"></label><label class="f">Instagram<input name="ig" value="${esc(p.ig)}" placeholder="@nickname"></label><label class="f">Telegram<input name="tg" value="${esc(p.tg)}" placeholder="@nickname"></label></div><label class="f" style="margin-top:12px">Про себе<textarea name="bio" rows="3" placeholder="З ким працюєш і який результат даєш">${esc(p.bio)}</textarea></label><label class="ck" style="margin-top:10px"><input type="checkbox" name="open" ${p.open?'checked':''}>Відкрита до нових проєктів</label><button class="pill g" type="submit" style="margin-top:14px">Зберегти профіль</button></form>
  <div class="pc"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Мої роботи</h3><button class="pill g sm" data-act="wadd">${ico('plus')} Додати роботу</button></div>
  ${F.add?`<form id="workf" class="wform"><label class="phpick wide ${F.files.length?'has':''}">${F.files.length?`<span class="thumbs">${F.files.map(f=>`<img src="${f.url}" alt="">`).join('')}</span>`:`${ico('cam')}<span>Обкладинка і до 6 фото роботи</span>`}<input type="file" accept="image/*" id="workimgs" multiple hidden></label><div class="fgrid"><label class="f">Назва<input name="title" required placeholder="Ребрендинг кав’ярні Kava"></label><label class="f">Категорія<select name="category" class="sel">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label></div><label class="f">Що зробила<textarea name="body" rows="3" placeholder="Задача, підхід, що саме робила"></textarea></label><label class="f">Результат<input name="result" placeholder="+12 000 підписників за 3 місяці"></label><label class="f">Посилання<input name="link" placeholder="https://instagram.com/…"></label><div class="row"><button class="pill g" type="submit">Опублікувати роботу</button><button class="pill" type="button" data-act="wcancel">Скасувати</button></div></form>`:''}
  ${F.works.length?`<div class="wgrid">${F.works.map(w=>`<div class="wcard">${w.cover?`<img src="${esc(w.cover)}" alt="" loading="lazy">`:'<i class="artph"></i>'}<div><b>${esc(w.title)}</b><small>${esc(w.category)}${w.result?' · '+esc(w.result):''}</small></div><button class="x" data-wdel="${w.id}" aria-label="Видалити">${ico('x')}</button></div>`).join('')}</div>`:F.add?'':`<div class="empty sm"><h2>Покажи свої найкращі кейси</h2><p class="lead">Клієнти обирають очима: обкладинка, задача і цифри результату</p></div>`}</div>`}
@@ -3610,7 +3757,7 @@ function SEC_academy(){if(CLOUD&&S.me&&!S.acad.loaded){acadLoad()}const A=S.acad
  if(A.view)return prodPage(PRODUCTS.find(p=>p.id===A.view));
  const mine=PRODUCTS.filter(p=>A.access.has(p.id)||(p.id==='blogvarts'&&hasAcc('blogvarts')&&!S.isAdmin));
  return `<div class="acad">
- <section class="ahero" style="background-image:url(${ART('aura-hero.jpg')})"><img class="ah-orb o1" src="${ART('orb-gold.png')}" alt=""><img class="ah-orb o2" src="${ART('orb-wine.png')}" alt=""><div class="ahx"><span class="chipg">Академія Ronbi Konbi</span><h1>Вчись <em>і заробляй</em> на блозі</h1><p>Майстер-класи, інтенсиви, Блогвартс і все, що я створила, в одному місці. Почни з безкоштовного</p><div class="row"><button class="pill g" data-prod="masterclass">Безкоштовний майстер-клас</button><button class="pill glass" data-prod="blogvarts">Про Блогвартс</button></div></div><figure class="ahp"><img src="${ROOT}img/alena-about.jpg" alt="Alena Solovejko"><figcaption><b>Alena Solovejko</b><small>5+ років у SMM · авторка методології</small></figcaption></figure></section>
+ <section class="ahero" style="background-image:url(${ART('aura-hero.jpg')})"><img class="ah-orb o1" src="${ART('orb-gold.png')}" alt=""><img class="ah-orb o2" src="${ART('orb-wine.png')}" alt=""><div class="ahx"><span class="chipg">Академія ob.content</span><h1>Вчись <em>і заробляй</em> на блозі</h1><p>Майстер-класи, інтенсиви, Блогвартс і все, що я створила, в одному місці. Почни з безкоштовного</p><div class="row"><button class="pill g" data-prod="masterclass">Безкоштовний майстер-клас</button><button class="pill glass" data-prod="blogvarts">Про Блогвартс</button></div></div><figure class="ahp"><img src="${ROOT}img/alena-about.jpg" alt="Alena Solovejko"><figcaption><b>Alena Solovejko</b><small>5+ років у SMM · авторка методології</small></figcaption></figure></section>
  <a class="castlec" href="../castle/"><span class="cst"><b>Замок <em>BLOGVARTS</em></b><small>Гра-навчання в 3D: ходи замком, заходь у класи, збирай артефакти</small><i>Увійти до замку →</i></span></a>
  ${mine.length?`<h2 class="ah2">Мої <em>курси</em></h2><div class="prg">${mine.map(p=>prodCard(p)).join('')}</div>`:''}
  <h2 class="ah2">Шлях <em>учня</em></h2><div class="path3">${[['01','Майстер-клас','Безкоштовно, наживо','masterclass'],['02','Інтенсив','Перші продажі за 7 днів','intensive'],['03','Блогвартс','Повне навчання','blogvarts']].map(([n,t,s,id])=>`<button class="pstep" data-prod="${id}"><span>${n}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
@@ -4091,7 +4238,7 @@ window.__tpl={TCAT,TVAR,draw:(cv,o)=>tplDrawX(cv,o)};
 wrapT=function(ctx,text,maxW){const t=String(text||'').replace(/(^|[ ])([^ ]{1,2}) +/g,'$1$2 ').replace(/(^|[ ])([^ ]{1,2}) +/g,'$1$2 '),words=t.split(/ +/),L=[];let line='';words.forEach(w=>{const tst=line?line+' '+w:w;if(ctx.measureText(tst).width>maxW&&line){L.push(line);line=w}else line=tst});if(line)L.push(line);return L};
 (function(){let tm=0;new MutationObserver(()=>{const m=document.querySelector('canvas[data-mini]:not([data-done])');if(!m)return;clearTimeout(tm);tm=setTimeout(()=>{document.querySelectorAll('canvas[data-mini]').forEach(x=>x.dataset.done=1);tplRefresh()},60)}).observe(document.body,{childList:true,subtree:true})})();
 
-/* ================= Ronbi Konbi: щоденник, стікери, дошка натхнення, зустрічі, подкасти ================= */
+/* ================= ob.content: щоденник, стікери, дошка натхнення, зустрічі, подкасти ================= */
 function RKS(){wsx();WS.rk=WS.rk||{};const r=WS.rk;r.diary=r.diary||{};r.board=r.board||[];r.rsvp=r.rsvp||{};return r}
 /* --- стікери --- */
 const STK=[['red','<img src="'+ROOT+'img/rk/face-ronbi.svg" alt="">'],['yel','<img src="'+ROOT+'img/rk/face-konbi.svg" alt="">'],['r','<img src="'+ROOT+'img/rk/r-mark.svg" alt="">'],['k','<img src="'+ROOT+'img/rk/k-mark.svg" alt="">'],['bug','<img src="'+ROOT+'img/ladybug.svg" alt="">'],
@@ -4156,7 +4303,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!['diaryf','boa
  else if(f.id==='evf'){const kind=f.dataset.kind;const row={kind,title:v('title'),place:v('place'),link:v('link'),descr:v('descr'),starts_at:v('starts_at')?new Date(v('starts_at')).toISOString():null};const r=await sb.from('rk_events').insert(row);if(r.error){toast('Не збереглось: запусти в Supabase частину 11');return}toast('Опубліковано');Object.values(S.rkev||{}).forEach(o=>o.req=0);renderApp()}
 });
 
-/* ================= Ronbi Konbi 2.0: новий головний екран, без 3D ================= */
+/* ================= ob.content 2.0: новий головний екран, без 3D ================= */
 try{Magic.tilt=function(){}}catch(e){}
 const RKI=ROOT+'img/rk/';
 spaceHTML=function(){wsx();const u=meU(),n=(u.name||WS.prof.name||'').split(' ')[0],td=today(),H=WS.habits,hd=H.filter(h=>h.days&&h.days[td]).length,pct=H.length?Math.round(hd/H.length*100):0,pl=(WS.dplan[td]||[]).slice().sort((a,b)=>a.t<b.t?-1:1),nowT=new Date().toTimeString().slice(0,5),nx=pl.find(b=>!b.done&&b.t>=nowT)||pl.find(b=>!b.done);
@@ -4196,7 +4343,7 @@ function rkRail(){try{const s=document.querySelector('.side');if(!s)return;const
  let r=s.querySelector('.rk3rail');if(!r){r=document.createElement('div');r.className='rk3rail';s.appendChild(r)}
  const MAINV=['today','academy','club','work'],inWork=!MAINV.includes(v)&&!['folio','profile'].includes(v);
  const b=(k,ic,l)=>`<button class="rb ${(v===k||(k==='work'&&inWork))?'on':''}" data-view="${k}" data-tip="${l}" aria-label="${l}">${ico(ic)}</button>`;
- r.innerHTML=`<a class="rlogo" href="../" aria-label="Ronbi Konbi"><img src="${RKI}r-mark.svg" alt=""></a><button class="rb plus" data-act="sheet" data-tip="Додати" aria-label="Додати">+</button><i class="rsep"></i>
+ r.innerHTML=`<a class="rlogo" href="../" aria-label="ob.content"><img src="${ROOT}img/ob/ob-white.svg" alt=""></a><button class="rb plus" data-act="sheet" data-tip="Додати" aria-label="Додати">+</button><i class="rsep"></i>
  ${b('today','today','Сьогодні')}${b('academy','academy','Навчання')}${b('club','club','Люди')}${b('work','projects','Створення')}<i class="rsep"></i>
  <div class="rteam">${RKTEAM.map(t=>`<button class="rp" data-view="${t[2]}" data-tip="${t[1]}" aria-label="${t[1]}"><img src="${RKI}${t[0]}.svg" alt=""></button>`).join('')}</div>
  <div class="rbot"><button class="rb" data-rkset="1" data-tip="Налаштувати під себе" aria-label="Налаштувати під себе"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>${b('folio','folio','Портфоліо')}${b('profile','profile','Профіль')}</div>`}catch(e){}}
@@ -4273,9 +4420,346 @@ function rkSetup(force){if(document.querySelector('.rkset'))return;const cur=(WS
 const _sp3=spaceHTML;spaceHTML=function(){let h=_sp3();const u=(WS.rk&&WS.rk.ui)||null;
  if(u&&u.hero&&u.hero!=='face-ronbi'){const t=RKTEAM.find(x=>x[0]===u.hero);h=h.split('face-ronbi.svg').join(u.hero+'.svg').replace('Ронбі слухає',(t?t[1].split(' · ')[0]:'Помічник')+' слухає')}
  h=h.replace('<button class="addb" data-act="sheet">+ Додати</button>','<button class="cfgb" data-rkset="1">Налаштувати під себе</button><button class="addb" data-act="sheet">+ Додати</button>');
- setTimeout(()=>{rkApplyUI();if(!(WS.rk&&WS.rk.ui)&&!document.querySelector('.rkset')&&!document.body.classList.contains('gated'))rkSetup(false)},700);return h};
+ setTimeout(()=>{rkApplyUI();if(!(WS.rk&&WS.rk.ui)&&!document.querySelector('.rkset')&&window.obCanSetup&&obCanSetup())rkSetup(false)},700);return h};
 document.addEventListener('click',e=>{if(e.target.closest('[data-rkset]'))rkSetup(true)});
 (function(){const E='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221%22 height=%221%22/%3E';window.VEC=window.VEC||{};['orb-gold.png','orb-wine.png','orb-pearl.png','orb-rose.png','glow-orb.png'].forEach(k=>{window.VEC[k]=E})})();
+
+/* ================= ob.content 1.0 ================= */
+const OBC={p:'#7350c0',m:'#df0371',r:'#df0371',y:'#ffb020',o:'#df0371',c:'#01c6fc',b:'#1291eb'};
+const OBT={p:'hsl(258 70% 90%)',m:'hsl(338 100% 92%)',r:'hsl(355 100% 92%)',y:'hsl(44 100% 88%)',o:'hsl(22 100% 90%)',c:'hsl(193 100% 90%)',b:'hsl(205 85% 90%)'};
+/* команда персонажів з іменами і ролями */
+const OBTEAM=[
+ {id:'ronbi',f:'face-ronbi',n:'Ронбі',r:'ідеї і творчість',d:'Слухає голос, ловить ідеї, допомагає з контентом',v:'ideas',c:'r'},
+ {id:'konbi',f:'face-konbi',n:'Конбі',r:'система і стратегія',d:'Тримає структуру: стратегія, розпаковка, план',v:'m:strat',c:'y'},
+ {id:'lilia',f:'face-kvitka',n:'Ліля',r:'твій сад',d:'Росте разом з тобою, коли ти виконуєш свій план',v:'garden',c:'p'},
+ {id:'sonka',f:'face-bug',n:'Сонька',r:'маршрут дня',d:'Веде крок за кроком і нагадує м’яко',v:'planner',c:'o'},
+ {id:'doshchyk',f:'face-hmara',n:'Дощик',r:'клієнти і гроші',d:'Приносить дощ із заявок, клієнтів і грошей',v:'leads',c:'b'},
+ {id:'iskra',f:'face-iskra',n:'Іскра',r:'настрій і підтримка',d:'Щоденник, установки, психологічна підтримка',v:'diary',c:'m'},
+ {id:'pytaiko',f:'face-pyt',n:'Питайко',r:'уроки і квізи',d:'Короткі уроки, конспекти й квізи щотижня',v:'lessons',c:'p'},
+ {id:'olivchyk',f:'face-oliv',n:'Олівчик',r:'тексти і сценарії',d:'Пише хуки, сценарії рілс і дописи',v:'m:scripts',c:'m'}];
+const OBMAIN=OBTEAM.slice(0,5);
+RKTEAM.length=0;OBMAIN.forEach(t=>RKTEAM.push([t.f,t.n+' · '+t.r,t.v]));
+const obT=id=>OBTEAM.find(t=>t.id===id)||OBTEAM[0];
+const OBV2C={today:'ronbi',ideas:'ronbi',texts:'olivchyk','m:scripts':'olivchyk','m:script':'olivchyk',tpl:'olivchyk',plan:'ronbi',feed:'ronbi',shoots:'ronbi',
+ 'm:brief':'konbi','m:persona':'konbi','m:strat':'konbi','m:cjm':'konbi','m:funnel':'konbi','m:content':'konbi','m:pm':'konbi','m:biz':'doshchyk','m:price':'doshchyk','m:an':'doshchyk','m:dash':'doshchyk',
+ leads:'doshchyk',projects:'doshchyk',report:'doshchyk',club:'doshchyk',meet:'doshchyk',pods:'doshchyk',
+ garden:'lilia',habits:'lilia',hero:'lilia',rank:'lilia',planner:'sonka',tasks:'sonka',focus:'sonka',hours:'sonka',
+ diary:'iskra',board:'ronbi',mind:'ronbi',academy:'pytaiko',lessons:'pytaiko',quiz:'pytaiko',dean:'pytaiko'};
+function obChar(v){v=v||S.view||'today';const u=(WS.rk&&WS.rk.ui)||{};if(v==='today'&&u.heroId)return obT(u.heroId);return obT(OBV2C[v]||'ronbi')}
+WORKT.unshift(['ob.content',[['lessons','Уроки'],['garden','Мій сад'],['mind','Майндмапа'],['quiz','Квіз тижня'],['diary','Щоденник']]]);
+Object.assign(WDESC,{lessons:'Короткі уроки, конспект і квіз',garden:'Виконуй план і вирощуй себе',mind:'Думки гілками, як у Miro',quiz:'5 питань і фідбек',diary:'Настрій і установки'});
+
+/* ===== РЕЄСТРАЦІЯ: налаштування під себе ===== */
+const OBAREAS=[
+ ['blog','Блогінг','Системно вести блог і продавати',OBC.m,true],
+ ['disc','Дисципліна і план','Тримати свій план без вигорання',OBC.p],
+ ['sport','Спорт','Рух і енергія для контенту',OBC.c],
+ ['food','Харчування','Їжа, вода, ресурс',OBC.o],
+ ['mind','Установки і психологія','Страх проявлятися, синдром самозванця',OBC.r],
+ ['crea','Креатив','Натхнення і творчий потік',OBC.y],
+ ['sys','Система і структура','Розуміти, що і навіщо робиш',OBC.b],
+ ['comm','Підтримка спільноти','Свої люди поруч',OBC.p]];
+const OBGOALS={
+ blog:[['Публікації','week',3,'дописів на тиждень'],['Сторіс','day',1,'раз на день'],['Одна ідея в банк','day',1,'на день']],
+ disc:[['Головна задача дня','day',1,'щодня'],['Огляд тижня','week',1,'раз на тиждень']],
+ sport:[['Тренування','week',3,'на тиждень'],['Прогулянка','day',1,'щодня']],
+ food:[['Вода','day',6,'склянок на день'],['Їжа без поспіху','day',1,'щодня']],
+ mind:[['Щоденник 3 хвилини','day',1,'щодня'],['Одна підтримка собі','day',1,'щодня']],
+ crea:[['15 хвилин творчості','day',1,'щодня'],['Новий референс','week',3,'на тиждень']],
+ sys:[['План на завтра','day',1,'щовечора'],['Перегляд стратегії','week',1,'раз на тиждень']],
+ comm:[['Підтримати когось','week',2,'на тиждень'],['Зустріч спільноти','week',1,'на тиждень']]};
+const OBQ0=[
+ ['Що важливіше на старті блогу?',['Гарна стрічка','Розуміти, кому і навіщо пишеш','Купити рекламу'],1,'Стрічка без розуміння людини не продає. Спершу кому і навіщо, потім красиво'],
+ ['Скільки публікацій на тиждень реально тримати творчій людині?',['Стільки, скільки витримаєш стабільно','Щодня по три','Коли є натхнення'],0,'Стабільність важливіша за кількість. Краще два дописи щотижня, ніж сім і пауза на місяць'],
+ ['Навіщо потрібні рубрики?',['Щоб було красиво','Щоб не вигадувати щоразу з нуля','Їх ніхто не помічає'],1,'Рубрики знімають муки вибору: ти знаєш, про що говорити в понеділок і в п’ятницю'],
+ ['Що таке ситуативка?',['Сцена, у якій людина впізнає себе','Новина дня','Реклама продукту'],0,'Ситуативка показує знайому сцену, і людина думає «це ж я». Так з’являється довіра'],
+ ['Коли згадувати продукт у блозі?',['Тільки на запуску','Регулярно, м’яко, через історії і результати','Ніколи, це соромно'],1,'Продажі живуть у звичайному контенті. Художник не має голодати!']];
+function obSetup(force){if(document.querySelector('.rkset'))return;RKS();const cur=WS.rk.ui||{},pf=WS.rk.profile||{};
+ let s={areas:(cur.areas||['blog','disc','mind','crea']).slice(),pf:Object.assign({},pf),rdug:cur.rdug||'',qa:[],plan:(WS.rk.plan||[]).map(x=>Object.assign({},x)),hero:cur.heroId||'ronbi',acc:cur.acc||'berry',theme:document.body.classList.contains('night')?'night':'day',panel:cur.panel!==false},step=0;
+ const N=['Для чого тобі ob.content','Про тебе і твій блог','Як ти плануєш','Квіз на старті','Твій власний план','Хто буде поруч'];
+ const el=document.createElement('div');el.className='rkset obset';document.body.appendChild(el);
+ const goalsFor=a=>(OBGOALS[a]||[]).map(g=>({a,t:g[0],per:g[1],n:g[2],u:g[3]}));
+ function syncPlan(){const keep=s.plan.filter(x=>s.areas.includes(x.a));s.areas.forEach(a=>{if(!keep.some(x=>x.a===a))goalsFor(a).slice(0,2).forEach(g=>keep.push(g))});s.plan=keep}
+ function draw(){let b='';
+  if(step===0)b=`<h2>Привіт! Тут ти <em>налаштовуєш усе під себе</em></h2><p>Головне в ob.content це блогінг, який приносить клієнтів. Але блог тримається, коли є ресурс, дисципліна і підтримка. Обери, над чим хочеш працювати</p><div class="mods3">${OBAREAS.map(a=>`<button class="m3 ${s.areas.includes(a[0])?'on':''}" data-area="${a[0]}" ${a[4]?'data-lock="1"':''}><span class="adot" style="background:${a[3]}"></span><span><b>${a[1]}</b><small>${a[2]}</small></span><span class="sw"></span></button>`).join('')}</div>`;
+  if(step===1)b=`<h2>Розкажи <em>про себе</em></h2><p>Один раз заповниш, і помічники все робитимуть за тебе: стратегію, розпаковку, контент-план. Можна голосом</p><div class="ff">${[['who','Чим ти займаєшся','Напр. малюю портрети, роблю манікюр, шию сукні'],['product','Що продаєш або хочеш продавати','Послуга, курс, товар'],['aud','Для кого це','Хто твої клієнти, якими словами вони себе описують'],['goal','Чого хочеш за 3 місяці','Напр. 5 клієнтів на місяць з Instagram'],['ig','Твій Instagram','@нікнейм']].map(([k,l,ph])=>`<label>${l}<span class="vi"><input data-pf="${k}" value="${esc(s.pf[k]||'')}" placeholder="${ph}"><button type="button" class="mic3" data-mic="${k}" aria-label="Надиктувати">🎙</button></span></label>`).join('')}</div>`;
+  if(step===2)b=`<h2>Як тобі <em>легше планувати</em>?</h2><p>ob.content не класичний планер. Він зроблений і для людей з РДУГ: голос замість списків, один фокус на день, маленькі кроки і м’які нагадування без сорому</p><div class="opts">${[['yes','У мене РДУГ або схоже, мені треба м’яко'],['some','Іноді розфокус, хочу простіше'],['no','Мені підходить звичайний план']].map(o=>`<button class="opt ${s.rdug===o[0]?'on':''}" data-rdug="${o[0]}"><i></i>${o[1]}</button>`).join('')}</div>`;
+  if(step===3){const qi=s.qa.length;if(qi<OBQ0.length){const q=OBQ0[qi];b=`<h2>Квіз: <em>${qi+1} з ${OBQ0.length}</em></h2><p>Ніяких рівнів і оцінок. Просто подивимось, з чого тобі цікаво почати</p><div class="qq"><b>${q[0]}</b>${q[1].map((o,i)=>`<button class="opt" data-qa="${i}"><i></i>${o}</button>`).join('')}</div>`}
+   else{const ok=s.qa.filter((x,i)=>x===OBQ0[i][2]).length;b=`<h2>Готово! <em>${ok} з ${OBQ0.length}</em></h2><p>${ok>=4?'Ти вже багато розумієш. Помічники допоможуть зібрати це в систему':ok>=2?'Хороша база! Короткі уроки закриють прогалини за кілька тижнів':'Супер, що ти тут! Почнемо з коротких уроків, без заумних слів'}</p><div class="qr">${OBQ0.map((q,i)=>`<div class="${s.qa[i]===q[2]?'ok':''}"><b>${q[0]}</b><span>${q[3]}</span></div>`).join('')}</div>`}}
+  if(step===4){syncPlan();b=`<h2>Склади <em>свій план</em></h2><p>Ти сама вирішуєш, що і як часто. Ніяких «ти зараз новачок». За кожен виконаний пункт Ліля дає краплі для твого саду</p><div class="pln3">${s.areas.map(a=>{const A=OBAREAS.find(x=>x[0]===a);return `<div class="pa"><h4><i style="background:${A[3]}"></i>${A[1]}</h4>${goalsFor(a).map(g=>{const on=s.plan.find(x=>x.a===a&&x.t===g.t);return `<div class="pg ${on?'on':''}"><button class="tg" data-pg="${a}|${g.t}">${on?'✓':'+'}</button><span>${g.t}</span>${on?`<span class="nn"><button data-pn="${a}|${g.t}|-1">−</button><b>${on.n}</b><button data-pn="${a}|${g.t}|1">+</button></span><small>${g.u}</small>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
+  if(step===5)b=`<h2>Хто буде <em>поруч</em>?</h2><p>Твій головний помічник на екрані «Сьогодні». Решта команди теж працює, кожен у своєму розділі</p><div class="heros">${OBTEAM.map(t=>`<button class="hr ${s.hero===t.id?'on':''}" data-hero="${t.id}"><img src="${RKI}${t.f}.svg" alt=""><span><b>${t.n}</b>${t.r}</span></button>`).join('')}</div>
+   <div class="row3"><b>Тема</b><div class="seg3"><button class="${s.theme==='day'?'on':''}" data-th="day">День</button><button class="${s.theme==='night'?'on':''}" data-th="night">Ніч</button></div></div>
+   <div class="row3"><b>Колір акценту</b><div class="accs">${RKACC.map(a=>`<button class="ac ${s.acc===a[0]?'on':''}" data-acc="${a[0]}" title="${a[1]}" style="background:linear-gradient(135deg,${a[2]},${a[3]})"></button>`).join('')}</div></div>
+   <div class="row3"><b>Бокова панель з календарем</b><div class="seg3"><button class="${s.panel?'on':''}" data-pnl="1">Так</button><button class="${!s.panel?'on':''}" data-pnl="0">Ні</button></div></div>`;
+  const dis=(step===2&&!s.rdug)||(step===3&&s.qa.length<OBQ0.length);
+  el.innerHTML=`<div class="box"><div class="top3"><div class="dots">${N.map((n,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><span>${step+1} з ${N.length} · ${N[step]}</span>${force||WS.rk.ui?'<button class="x3" data-x="1" aria-label="Закрити">×</button>':''}</div>${b}
+  <div class="nav3">${step?'<button class="bk">Назад</button>':'<span></span>'}${step===3&&s.qa.length<OBQ0.length?'<span></span>':`<button class="nx" ${dis?'disabled':''}>${step<N.length-1?'Далі':'Готово, мій простір'}</button>`}</div><img class="pk" src="${RKI}${obT(step===3?'pytaiko':step===4?'lilia':step===1?'konbi':step===2?'sonka':s.hero).f}.svg" alt=""></div>`}
+ draw();
+ el.addEventListener('input',e=>{const k=e.target.dataset.pf;if(k)s.pf[k]=e.target.value});
+ el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const D=t.dataset;
+  if(D.x){el.remove();return}
+  if(D.mic){const inp=el.querySelector(`[data-pf="${D.mic}"]`);voiceStart(inp,()=>{s.pf[D.mic]=inp.value});return}
+  if(D.area&&!D.lock){s.areas=s.areas.includes(D.area)?s.areas.filter(x=>x!==D.area):s.areas.concat(D.area)}
+  if(D.rdug)s.rdug=D.rdug;
+  if(D.qa!=null&&step===3){s.qa.push(+D.qa)}
+  if(D.pg){const [a,tt]=D.pg.split('|'),i=s.plan.findIndex(x=>x.a===a&&x.t===tt);if(i>=0)s.plan.splice(i,1);else{const g=goalsFor(a).find(x=>x.t===tt);s.plan.push(g)}}
+  if(D.pn){const [a,tt,dd]=D.pn.split('|'),g=s.plan.find(x=>x.a===a&&x.t===tt);if(g)g.n=Math.max(1,Math.min(14,g.n+(+dd)))}
+  if(D.hero)s.hero=D.hero;if(D.acc)s.acc=D.acc;if(D.pnl)s.panel=D.pnl==='1';
+  if(D.th){s.theme=D.th;try{localStorage.setItem('mg_theme',s.theme)}catch(x){}document.body.classList.toggle('night',s.theme==='night');document.documentElement.classList.toggle('mg-day',s.theme==='day')}
+  if(t.classList.contains('bk')){step--;if(step===3)s.qa=[]}
+  if(t.classList.contains('nx')){if(step<N.length-1)step++;else{obSave(s);el.remove();return}}
+  draw()})}
+function obSave(s){RKS();const mods=['plan','ideas','learn','clients','club','strat','diary'].concat(s.areas.includes('disc')||s.rdug!=='no'?['focus']:[]);
+ WS.rk.ui={heroId:s.hero,hero:obT(s.hero).f,mods,acc:s.acc,panel:s.panel,areas:s.areas,rdug:s.rdug,dense:false};WS.rk.profile=s.pf;WS.rk.plan=s.plan;WS.rk.q0=s.qa;
+ wsx();s.plan.filter(g=>g.per==='day').forEach(g=>{const nm=g.n>1?`${g.t} · ${g.n}`:g.t;if(!WS.habits.some(h=>h.name===nm))WS.habits.push({id:wid('h'),name:nm,days:{},ob:g.a})});
+ try{saveWS()}catch(x){}rkApplyUI();try{go('today')}catch(x){}try{toast('Твій простір готовий!')}catch(x){}
+ setTimeout(()=>obChat.open('Привіт! Я '+obT(s.hero).n+'. Я вже знаю про тебе головне. Хочеш, одразу складу стратегію блогу?',['Склади мені стратегію','Зроби контент-план на тиждень','Почнемо з уроку']),900)}
+rkSetup=function(force){obSetup(force)};
+
+/* ===== AI-ПОМІЧНИК: персонаж, який розмовляє ===== */
+window.OB_AI_URL=window.OB_AI_URL||'';/* сюди підставиться адреса Edge Function, коли її розгорнуть */
+const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null;
+ const pf=()=>(WS.rk&&WS.rk.profile)||{};
+ const P=()=>{const p=pf();return {who:p.who||'твоя творча справа',prod:p.product||'твій продукт',aud:p.aud||'твої люди',goal:p.goal||'стабільні заявки з блогу'}};
+ function chips(v){v=v||S.view||'today';const st=v.startsWith('m:')||['projects','leads'].includes(v);
+  if(st)return ['Склади мені стратегію','Зроби розпаковку зі мною','Заповни цей розділ за мене'];
+  if(['ideas','board','mind','plan','feed','texts','m:scripts','tpl'].includes(v))return ['Дай 5 ідей для рілс','Напиши сценарій рілс','Зроби контент-план на тиждень'];
+  if(['garden','habits','planner','tasks','focus'].includes(v))return ['Розклади мій день','Дай один маленький крок','Як заробити більше крапель?'];
+  if(v==='diary')return ['Мені страшно проявлятися','Не хочу нічого робити','Похвали мене за тиждень'];
+  if(['academy','lessons','quiz'].includes(v))return ['З якого уроку почати?','Поясни просто, що таке воронка','Перевір мене квізом'];
+  return ['Склади мені стратегію','Зроби контент-план на тиждень','Розклади мій день']}
+ function ui(){if(box)return;box=document.createElement('div');box.className='obchat';box.innerHTML=`<div class="obc-h"><div class="obc-av"><img alt=""></div><div><b class="obc-n"></b><small class="obc-r"></small></div><button class="obc-x" aria-label="Закрити">×</button></div><div class="obc-m"></div><div class="obc-c"></div><form class="obc-f"><textarea rows="1" placeholder="Напиши або надиктуй…"></textarea><button type="button" class="obc-mic" aria-label="Надиктувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="obc-s" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
+  document.body.appendChild(box);const ta=box.querySelector('textarea');
+  box.querySelector('.obc-x').onclick=()=>box.classList.remove('on');
+  box.querySelector('.obc-f').onsubmit=e=>{e.preventDefault();const t=ta.value.trim();if(!t)return;ta.value='';send(t)};
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('.obc-f').requestSubmit()}});
+  box.querySelector('.obc-mic').onclick=()=>voiceStart(ta,()=>{});
+  box.querySelector('.obc-c').onclick=e=>{const b=e.target.closest('button');if(b)send(b.dataset.t)};
+  box.querySelector('.obc-m').onclick=e=>{const b=e.target.closest('[data-obgo]');if(b){box.classList.remove('on');go(b.dataset.obgo)}const a=e.target.closest('[data-obdo]');if(a)doAct(a.dataset.obdo,a)}}
+ function head(){ch=obChar();box.querySelector('.obc-av img').src=RKI+ch.f+'.svg';box.querySelector('.obc-n').textContent=ch.n;box.querySelector('.obc-r').textContent='AI-помічник · '+ch.r;box.style.setProperty('--oc',OBC[ch.c]);
+  box.querySelector('.obc-c').innerHTML=chips().map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+ function add(who,html){const m=box.querySelector('.obc-m'),d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;m.appendChild(d);m.scrollTop=m.scrollHeight;hist.push([who,html]);if(hist.length>60)hist.shift();try{sessionStorage.setItem('ob_chat',JSON.stringify(hist.slice(-30)))}catch(e){}return d}
+ function say(html,acts){return new Promise(res=>{const m=box.querySelector('.obc-m'),t=document.createElement('div');t.className='msg ai typing';t.innerHTML='<i></i><i></i><i></i>';m.appendChild(t);m.scrollTop=m.scrollHeight;box.classList.add('talk');
+  const plain=html.replace(/<[^>]+>/g,'').length;setTimeout(()=>{t.remove();add('ai',html+(acts?`<div class="acts">${acts}</div>`:''));setTimeout(()=>box.classList.remove('talk'),Math.min(3500,500+plain*18));res()},Math.min(1400,350+plain*4))})}
+ function open(first,cs){ui();head();box.classList.add('on');if(cs)box.querySelector('.obc-c').innerHTML=cs.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  if(!box.querySelector('.msg')){try{JSON.parse(sessionStorage.getItem('ob_chat')||'[]').forEach(([w,h])=>add(w,h))}catch(e){}}
+  if(first)say(first);else if(!box.querySelector('.msg'))say(`Привіт! Я ${ch.n}, ${ch.r}. ${ch.d}. Напиши або надиктуй, що треба, і я зроблю це разом з тобою!`)}
+ /* ---- генератори без зовнішнього AI ---- */
+ function strategy(){const x=P();const rub=[['Історії','як ти прийшла до своєї справи, помилки, переломні моменти'],['Процес','як народжується твоя робота, бекстейдж'],['Користь','поради для '+x.aud+', відповіді на часті питання'],['Результати','роботи, відгуки, до і після'],['Продаж','м’які запрошення на '+x.prod]];
+  return {pos:`Я допомагаю ${x.aud} через ${x.prod}. Мій блог про ${x.who} без нудних правил і з живими історіями`,
+   msg:`${x.prod} це не просто послуга, а спосіб, як ${x.aud} отримують результат легше і з задоволенням`,
+   expert:`${x.who}: як це влаштовано зсередини і як обрати своє`,
+   hyp:`Ціль: ${x.goal}. Гіпотези: 1) рілс-сторітелінг про процес дасть охоплення, 2) сторіс з опитуваннями прогріють, 3) кодове слово в директ дасть заявки`,rub}}
+ function stratHTML(st){return `<div class="doc"><h4>Стратегія блогу</h4><p><b>Позиціонування.</b> ${esc(st.pos)}</p><p><b>Ключове повідомлення.</b> ${esc(st.msg)}</p><p><b>Експертна тема.</b> ${esc(st.expert)}</p><p><b>Цілі і гіпотези.</b> ${esc(st.hyp)}</p><p><b>Рубрики:</b></p><ul>${st.rub.map(r=>`<li><b>${r[0]}</b>: ${esc(r[1])}</li>`).join('')}</ul><p><b>Ритм.</b> ${(WS.rk.plan||[]).find(g=>g.t==='Публікації')?.n||3} дописи на тиждень, сторіс щодня, одна продажна публікація на тиждень</p></div>`}
+ function weekPlan(){const st=strategy(),d=new Date(),out=[],n=(WS.rk.plan||[]).find(g=>g.t==='Публікації')?.n||3,days=[0,2,4,1,3,5,6].slice(0,Math.min(7,n));
+  days.sort((a,b)=>a-b).forEach((k,i)=>{const x=new Date(d);x.setDate(d.getDate()+1+k);const r=st.rub[i%st.rub.length];out.push({date:lkey(x),title:`${r[0]}: ${r[1].split(',')[0]}`})});return out}
+ function ideas(){const x=P();return [`«Я ледь не кинула ${x.who}»: сторітелінг про переломний момент`,`Бекстейдж: 30 секунд процесу без слів, а в кінці результат`,`Три помилки, через які ${x.aud} переплачують або розчаровуються`,`До і після: одна робота, одна історія клієнта`,`Питання з директу, яке мені ставлять найчастіше, і чесна відповідь`]}
+ function script(){const x=P();return `<div class="doc"><h4>Сценарій рілс</h4><p><b>Хук (перші 2 секунди).</b> «Чому ${x.aud} бояться просити про те, що їм реально треба?»</p><p><b>Ситуативка.</b> Ти знову гортаєш стрічку, зберігаєш десяту роботу і думаєш «колись і собі таке зроблю». А колись не настає</p><p><b>Поворот.</b> Розповідаю, як у мене проходить ${x.prod}, і що з цього людина забирає</p><p><b>Користь.</b> Одна порада, яку можна застосувати вже сьогодні</p><p><b>Заклик.</b> Напиши в директ слово «ХОЧУ», і я розповім, як це буде у тебе</p></div>`}
+ function fillProject(st){const p=cur();if(!p)return false;ensure(p);const x=P();Object.assign(p.f,{pos:p.f.pos||st.pos,msg:p.f.msg||st.msg,expert:p.f.expert||st.expert,hyp:p.f.hyp||st.hyp,product:p.f.product||x.prod,goal:p.f.goal||x.goal});save(p);return true}
+ function doAct(a,el){
+  if(a==='strat-save'){const ok=fillProject(strategy());say(ok?'Записала в конструктор «Стратегія»! Там можна поправити кожне поле':'Спершу створи проєкт «Мій блог», і я запишу стратегію туди',ok?`<button data-obgo="m:strat">Відкрити стратегію</button>`:`<button data-obgo="projects">Створити проєкт</button>`)}
+  if(a==='plan-save'){wsx();weekPlan().forEach(w=>{WS.dplan[w.date]=WS.dplan[w.date]||[];if(!WS.dplan[w.date].some(b=>b.title===w.title))WS.dplan[w.date].push({id:wid('b'),t:'11:00',title:w.title})});try{saveWS()}catch(e){}say('Готово! Публікації вже стоять у плані на тиждень, а Ліля дасть краплі за кожну',`<button data-obgo="planner">Відкрити план</button>`)}
+  if(a==='ideas-save'){RKS();ideas().forEach(t=>WS.rk.board.unshift({id:uid(),t:t,u:'',c:'#ffb020',img:'',tags:['ідея'],d:today()}));try{saveWS()}catch(e){}say('Усі 5 ідей на дошці натхнення!',`<button data-obgo="board">Відкрити дошку</button>`)}
+  if(a==='day-save'){const td=today();wsx();(el.dataset.items||'').split('|').filter(Boolean).forEach((t,i)=>{WS.dplan[td]=WS.dplan[td]||[];WS.dplan[td].push({id:wid('b'),t:String(10+i*2).padStart(2,'0')+':00',title:t})});try{saveWS()}catch(e){}say('Розклала! Почни з першого пункту, решта почекає',`<button data-obgo="today">На головну</button>`)}
+  el.closest('.acts')&&el.closest('.acts').querySelectorAll('button[data-obdo]').forEach(b=>b.disabled=true)}
+ const UNP=[['past','Звідки ти прийшла у свою справу? Який був переломний момент?'],['present','Що ти цінуєш у своїй роботі і що тебе бісить у твоїй ніші?'],['future','Ким ти бачиш свій бренд через рік?'],['triggers','Про що ти можеш говорити годинами, бо «закипаєш»?'],['broad','Яка широка тема тобі близька поза роботою? Подорожі, материнство, психологія…']];
+ async function send(t){if(busy)return;ui();add('me',esc(t));const q=t.toLowerCase();busy=true;try{
+  if(flow&&flow.k==='unp'){const p=cur();flow.a[UNP[flow.i][0]]=t;flow.i++;if(flow.i<UNP.length){await say(UNP[flow.i][1])}else{if(p){ensure(p);Object.keys(flow.a).forEach(k=>{p.f[k]=flow.a[k]});save(p)}flow=null;await say('Дякую! Розпаковка готова'+(p?' і записана в «Бриф і розпаковка»':'')+'. З цього я вже бачу теми для блогу. Склати стратегію?',`<button data-obgo="m:brief">Відкрити розпаковку</button>`);box.querySelector('.obc-c').innerHTML='<button data-t="Склади мені стратегію">Склади мені стратегію</button>'}return}
+  if(window.OB_AI_URL&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const r=await fetch(OB_AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({char:ch&&ch.id,view:S.view,profile:pf(),plan:WS.rk.plan,messages:hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')}))})});const j=await r.json();if(j&&j.text){await say(esc(j.text).replace(/\n/g,'<br>'));return}}catch(e){}}
+  if(/стратег/.test(q)){const st=strategy();await say(`Склала стратегію з того, що ти розповіла про себе. Подивись і поправ, якщо щось не так`);await say(stratHTML(st),`<button data-obdo="strat-save">Записати в конструктор</button>`);return}
+  if(/розпаков/.test(q)){flow={k:'unp',i:0,a:{}};await say('Зробимо розпаковку разом! П’ять питань, можна відповідати голосом. '+UNP[0][1]);return}
+  if(/контент-план|контент план|на тиждень/.test(q)){const w=weekPlan();await say(`Ось план публікацій на тиждень під твої рубрики:<ul>${w.map(x=>`<li><b>${x.date.slice(8)}.${x.date.slice(5,7)}</b> ${esc(x.title)}</li>`).join('')}</ul>`,`<button data-obdo="plan-save">Додати в мій план</button>`);return}
+  if(/ідеї|ідей|ідею/.test(q)){await say(`Тримай 5 ідей:<ol>${ideas().map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`,`<button data-obdo="ideas-save">Зберегти на дошку</button>`);return}
+  if(/сценар|рілс/.test(q)){await say(script(),`<button data-obgo="m:scripts">Відкрити сценарії</button>`);return}
+  if(/розклади|мій день|план дня/.test(q)){const g=(WS.rk.plan||[]).filter(x=>x.per==='day').slice(0,4).map(x=>x.t),items=g.length?g:['Одна публікація або сторіс','Відповісти в директі','15 хвилин творчості'];await say(`Пропоную так, без перевантаження:<ol>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>Почни з першого, а решту я нагадаю`,`<button data-obdo="day-save" data-items="${esc(items.join('|'))}">Додати в сьогодні</button>`);return}
+  if(/маленьк|крок/.test(q)){await say('Відкрий застосунок камери і зніми 10 секунд свого робочого столу. Це вже контент для сторіс! Зроби це прямо зараз, а я почекаю');return}
+  if(/кропл|сад/.test(q)){await say('Краплі даються за кожен виконаний пункт твого плану: публікації, спорт, вода, щоденник, уроки і квіз тижня. За краплі купуєш землю, добрива і нові квіти',`<button data-obgo="garden">Мій сад</button>`);return}
+  if(/страшно|боюсь|соромно|самозван/.test(q)){await say('Це дуже знайоме багатьом творчим людям. Страх проявлятися не означає, що з тобою щось не так, просто ти робиш важливе для себе. Спробуй сьогодні одну маленьку сторіс без обличчя: руки, процес, голос. І запиши в щоденник, що відчула після. Я поруч!',`<button data-obgo="diary">Відкрити щоденник</button>`);return}
+  if(/не хочу|втом|вигор/.test(q)){await say('Ок, сьогодні без подвигів. Обери один пункт з плану, найлегший, і зроби його на 5 хвилин. Відпочинок теж частина системи!');return}
+  if(/похвал/.test(q)){const n=Object.values(WS.dplan||{}).flat().filter(b=>b.done).length;await say(`Ти вже виконала ${n} пунктів плану! Кожен з них це крок до свого блогу і своїх клієнтів. Я пишаюсь тобою!`);return}
+  if(/урок|почати|квіз|поясни/.test(q)){await say('Почни з уроку «Стратегія»: 5 хвилин відео, короткий конспект і квіз на 3 питання. Квіз тижня оновлюється щопонеділка',`<button data-obgo="lessons">Уроки</button><button data-obgo="quiz">Квіз тижня</button>`);return}
+  if(/заповни|розділ/.test(q)){const st=strategy();const ok=fillProject(st);await say(ok?'Заповнила порожні поля з твоєї анкети. Перевір і поправ своїми словами':'Створи спершу проєкт «Мій блог», і я заповню розділ',ok?'':`<button data-obgo="projects">Створити проєкт</button>`);if(ok)setTimeout(()=>{try{renderApp()}catch(e){}},400);return}
+  await say(`Зрозуміла! Ось що я вмію прямо зараз: скласти стратегію, зробити розпаковку, контент-план, ідеї, сценарій рілс і розкласти день. Обери кнопку нижче або напиши своїми словами`)}finally{busy=false}}
+ return {open,send,head:()=>box&&head()}})();
+
+/* ===== ГРА «САД»: вирощуй себе ===== */
+const OBFL=[
+ {id:'tulip',n:'Тюльпан творчості',p:0,c:[OBC.m,OBC.r],k:6},{id:'daisy',n:'Ромашка спокою',p:20,c:[OBC.y,OBC.o],k:12},
+ {id:'bell',n:'Дзвоник дисципліни',p:30,c:[OBC.p,OBC.b],k:5},{id:'sun',n:'Соняшник енергії',p:40,c:[OBC.y,OBC.o],k:16},
+ {id:'rose',n:'Троянда сміливості',p:60,c:[OBC.r,OBC.m],k:9},{id:'lotus',n:'Лотос підтримки',p:80,c:[OBC.c,OBC.b],k:8},
+ {id:'star',n:'Зіркоцвіт продажів',p:120,c:[OBC.o,OBC.m],k:7},{id:'magic',n:'Чарівна квітка ob.',p:200,c:[OBC.p,OBC.m],k:11}];
+const OBSOIL=[['Звичайна земля',0,1],['Пухка земля',25,1.4],['Чорнозем',60,1.8],['Чарівна земля',140,2.5]];
+const OBFERT=[['Добриво «Ранок»',10,3,1.5],['Добриво «Ріст»',25,5,2],['Еліксир Лілі',60,8,3]];
+function obG(){RKS();const g=WS.rk.garden=WS.rk.garden||{spent:0,bonus:12,soil:0,fert:0,fertX:1,plots:[{f:'tulip',g:15},{f:null,g:0},{f:null,g:0}],seeds:{tulip:1},col:{},own:{tulip:1},log:[]};return g}
+function obEarned(){wsx();RKS();let e=0;Object.values(WS.dplan||{}).forEach(L=>L.forEach(b=>{if(b.done)e+=3}));(WS.habits||[]).forEach(h=>e+=Object.values(h.days||{}).filter(Boolean).length*2);
+ e+=Object.keys(WS.rk.diary||{}).length*2;e+=Object.values(WS.rk.quiz||{}).filter(x=>x&&x.done).length*10;e+=Object.keys(WS.rk.ldone||{}).length*5;e+=Object.values(WS.rk.care||{}).reduce((a,d)=>a+Object.values(d).filter(Boolean).length*2,0);return e}
+function obDrops(){const g=obG();return Math.max(0,obEarned()+g.bonus-g.spent)}
+function flowerSVG(f,gr,big){const F=OBFL.find(x=>x.id===f)||OBFL[0],st=gr<34?0:gr<67?1:gr<100?2:3,k=F.k,R=st===3?30:st===2?20:0,id='fg'+f+(big?'b':'')+Math.round(gr);
+ let petals='';if(st>=2)for(let i=0;i<k;i++){const a=360/k*i;petals+=`<ellipse cx="50" cy="${40-R*.55}" rx="${R*.32}" ry="${R*.6}" transform="rotate(${a} 50 40)" fill="url(#${id})"/>`}
+ const stem=st===0?`<path d="M50 96 Q50 80 50 74" stroke="${OBC.c}" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="42" cy="76" rx="9" ry="5" fill="${OBC.c}" transform="rotate(-30 42 76)"/><ellipse cx="58" cy="76" rx="9" ry="5" fill="${OBC.b}" transform="rotate(30 58 76)"/>`
+  :`<path d="M50 98 Q46 70 50 ${st===1?52:44}" stroke="${OBC.b}" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="38" cy="74" rx="12" ry="6" fill="${OBC.c}" transform="rotate(-30 38 74)"/><ellipse cx="62" cy="80" rx="12" ry="6" fill="${OBC.b}" transform="rotate(30 62 80)"/>`;
+ const bud=st===1?`<ellipse cx="50" cy="46" rx="9" ry="13" fill="url(#${id})"/>`:'';
+ const face=st>=2?`<circle cx="50" cy="40" r="${R*.42}" fill="${OBC.y}"/><circle cx="45" cy="38" r="2.6" fill="#16141f"/><circle cx="55" cy="38" r="2.6" fill="#16141f"/><path d="M45 44 Q50 48 55 44" stroke="#16141f" stroke-width="2" fill="none" stroke-linecap="round"/>`:'';
+ const sp=st===3?`<path class="spk" d="M84 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="${OBC.y}"/><path class="spk s2" d="M16 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="${OBC.m}"/>`:'';
+ return `<svg class="flw st${st}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${F.c[0]}"/><stop offset="1" stop-color="${F.c[1]}"/></linearGradient></defs>${stem}${petals}${bud}${face}${sp}</svg>`}
+function careToday(){RKS();const td=today();WS.rk.care=WS.rk.care||{};return WS.rk.care[td]=WS.rk.care[td]||{}}
+function SEC_garden(){const g=obG(),dr=obDrops(),soil=OBSOIL[g.soil],plan=(WS.rk.plan||[]),ct=careToday(),A=a=>OBAREAS.find(x=>x[0]===a)||OBAREAS[0];
+ const own=Object.keys(g.col).length;
+ return `${wtop('garden',{proj:false,title:'Мій сад'})}<div class="obg">
+ <section class="obg-top glass"><div class="lt"><span class="chip3">Ліля · твій сад</span><h2>Вирощуй <em>себе</em></h2><p>Виконуєш свій план, і сад росте: блог, дисципліна, спорт, харчування, установки. Кожен пункт дає краплі. За краплі купуєш кращу землю, добрива і нові квіти для колекції</p></div>
+  <div class="drops"><b>${dr}</b><small>крапель</small><span class="dr">💧</span></div><img class="lil bob" src="${RKI}face-kvitka.svg" alt=""></section>
+ <section class="pbx"><div class="ph3"><h3>Догляд за собою сьогодні</h3><small>+2 краплі за кожен пункт</small></div>
+  ${plan.length?`<div class="care">${plan.map((p,i)=>{const k=p.a+'|'+p.t,on=!!ct[k];return `<button class="cr ${on?'on':''}" data-care="${esc(k)}"><i style="background:${A(p.a)[3]}"></i><span><b>${esc(p.t)}</b><small>${A(p.a)[1]} · ${p.n} ${esc(p.u||'')}</small></span><em>${on?'✓':'+2 💧'}</em></button>`}).join('')}</div>`:`<p class="hint">Склади свій план, і тут з’являться пункти догляду</p><button class="pill" data-rkset="1">Скласти план</button>`}</section>
+ <section class="pbx"><div class="ph3"><h3>Грядки</h3><small>${soil[0]} · ріст ×${soil[2]}${g.fert?` · добриво ×${g.fertX} ще ${g.fert} поливів`:''}</small></div>
+  <div class="plots">${g.plots.map((p,i)=>p.f?`<div class="plot s${g.soil}"><div class="fl">${flowerSVG(p.f,p.g)}</div><b>${OBFL.find(x=>x.id===p.f).n}</b><div class="gb"><i style="width:${p.g}%"></i></div>${p.g>=100?`<button class="pill hot" data-gharv="${i}">Зібрати в колекцію</button>`:`<button class="pill" data-gwater="${i}" ${dr<1?'disabled':''}>Полити · 1 💧</button>`}</div>`
+   :`<div class="plot empty s${g.soil}"><div class="fl"><span class="hole"></span></div><b>Порожня грядка</b>${Object.entries(g.seeds).filter(([k,n])=>n>0).map(([k,n])=>`<button class="pill sm" data-gplant="${i}|${k}">Посадити: ${OBFL.find(x=>x.id===k).n} (${n})</button>`).join('')||'<small class="hint">Купи насіння в магазині</small>'}</div>`).join('')}
+   <button class="plot add" data-gplot="1" ${dr<40?'disabled':''}><span>+</span><b>Нова грядка</b><small>40 💧</small></button></div></section>
+ <section class="pbx"><div class="ph3"><h3>Магазин Лілі</h3><small>у тебе ${dr} 💧</small></div><div class="shop">
+  ${OBFL.filter(f=>f.p>0).map(f=>`<button class="it3" data-gseed="${f.id}" ${dr<f.p?'disabled':''}><div class="fl">${flowerSVG(f.id,100)}</div><b>${f.n}</b><small>насіння · ${f.p} 💧</small></button>`).join('')}
+  ${OBSOIL.map((s,i)=>i>g.soil?`<button class="it3 soil" data-gsoil="${i}" ${dr<s[1]||i!==g.soil+1?'disabled':''}><div class="sl s${i}"></div><b>${s[0]}</b><small>ріст ×${s[2]} · ${s[1]} 💧</small></button>`:'').join('')}
+  ${OBFERT.map((f,i)=>`<button class="it3 fert" data-gfert="${i}" ${dr<f[1]?'disabled':''}><div class="ft f${i}"></div><b>${f[0]}</b><small>×${f[3]} на ${f[2]} поливів · ${f[1]} 💧</small></button>`).join('')}</div></section>
+ <section class="pbx"><div class="ph3"><h3>Колекція квітів</h3><small>${own} з ${OBFL.length}</small></div><div class="coll">${OBFL.map(f=>`<div class="cf ${g.col[f.id]?'on':''}"><div class="fl">${flowerSVG(f.id,100)}</div><b>${g.col[f.id]?f.n:'???'}</b>${g.col[f.id]?`<small>×${g.col[f.id]}</small>`:''}</div>`).join('')}</div></section></div>`}
+SEC.garden=SEC_garden;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-care],[data-gwater],[data-gharv],[data-gplant],[data-gseed],[data-gsoil],[data-gfert],[data-gplot]');if(!t||t.disabled)return;const g=obG(),D=t.dataset,dr=obDrops();let msg='';
+ if(D.care){const c=careToday();c[D.care]=!c[D.care];msg=c[D.care]?'+2 краплі! Ліля радіє':''}
+ if(D.gwater){const p=g.plots[+D.gwater];if(dr<1)return;g.spent+=1;const add=Math.round(12*OBSOIL[g.soil][2]*(g.fert?g.fertX:1));p.g=Math.min(100,p.g+add);if(g.fert){g.fert--;if(!g.fert)g.fertX=1}msg=p.g>=100?'Квітка розквітла! Збери її в колекцію':'Полито! +'+add+'% росту'}
+ if(D.gharv){const p=g.plots[+D.gharv];g.col[p.f]=(g.col[p.f]||0)+1;g.bonus+=8;msg='У колекції нова квітка! +8 крапель';p.f=null;p.g=0}
+ if(D.gplant){const [i,k]=D.gplant.split('|');if(g.seeds[k]>0){g.seeds[k]--;g.plots[+i]={f:k,g:5};msg='Посаджено! Поливай, виконуючи свій план'}}
+ if(D.gseed){const f=OBFL.find(x=>x.id===D.gseed);if(dr<f.p)return;g.spent+=f.p;g.seeds[f.id]=(g.seeds[f.id]||0)+1;msg='Насіння в кошику: '+f.n}
+ if(D.gsoil){const i=+D.gsoil;if(dr<OBSOIL[i][1])return;g.spent+=OBSOIL[i][1];g.soil=i;msg='Нова земля: '+OBSOIL[i][0]}
+ if(D.gfert){const f=OBFERT[+D.gfert];if(dr<f[1])return;g.spent+=f[1];g.fert=f[2];g.fertX=f[3];msg=f[0]+' діє на '+f[2]+' поливів'}
+ if(D.gplot){if(dr<40)return;g.spent+=40;g.plots.push({f:null,g:0});msg='Нова грядка готова'}
+ try{saveWS()}catch(x){}renderApp();if(msg)toast(msg)});
+
+/* ===== УРОКИ: місце для уроку на початку кожного розділу ===== */
+const OBLS=[['Старт',[['start','Як працює ob.content і з чого почати']]],
+ ['Сенси',[['m:brief','Розпаковка: про що тобі говорити в блозі'],['m:persona','Твій клієнт простими словами']]],
+ ['Стратегія',[['m:strat','Стратегія блогу за 5 хвилин'],['m:cjm','Шлях клієнта: від «хто це?» до «беру»'],['m:funnel','Воронка без складних слів'],['m:content','Рубрики, щоб не вигадувати з нуля'],['m:pm','Запуск крок за кроком']]],
+ ['Контент',[['ideas','Де брати ідеї, коли їх немає'],['plan','Контент-план, який реально виконати'],['m:scripts','Сценарій рілс: хук, ситуативка, заклик'],['texts','Тексти, які продають м’яко'],['tpl','Сторіс, що прогрівають']]],
+ ['Гроші',[['m:price','Ціна своїх послуг без сорому'],['m:biz','Скільки ти заробляєш насправді'],['leads','Де шукати перших клієнтів']]],
+ ['Результат',[['m:an','Аналітика без страху']]]];
+const OBLK={};OBLS.forEach(([c,L])=>L.forEach(([k,t])=>OBLK[k]={t,c}));
+S.obl=S.obl||null;
+async function oblLoad(){if(S.obl)return;S.obl={};try{const l=JSON.parse(localStorage.getItem('ob_lessons')||'{}');Object.assign(S.obl,l)}catch(e){}
+ if(typeof sb!=='undefined'&&sb){try{const r=await sb.from('ob_lessons').select('*');(r.data||[]).forEach(x=>S.obl[x.key]=x)}catch(e){}}
+ try{renderApp()}catch(e){}}
+function vEmbed(u){u=(u||'').trim();if(!u)return '';let m;
+ if(m=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/))return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+ if(m=u.match(/vimeo\.com\/(\d+)/))return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+ if(m=u.match(/loom\.com\/share\/(\w+)/))return `<iframe src="https://www.loom.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allowfullscreen loading="lazy"></iframe>`;
+ if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return `<video src="${esc(u)}" controls playsinline></video>`;return `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">Дивитись урок</a>`}
+function lessonHTML(key,full){const L=S.obl&&S.obl[key],meta=OBLK[key];if(!meta)return '';RKS();const done=WS.rk.ldone&&WS.rk.ldone[key],adm=!!S.isAdmin;
+ const q=(L&&L.quiz)||[];
+ const media=L&&L.video?`<div class="vid">${vEmbed(L.video)}</div>`:`<div class="vid ph ${adm?'adm':''}"><img src="${RKI}face-pyt.svg" alt=""><b>${adm?'Сюди треба завантажити урок':'Тут скоро буде короткий урок від Алени'}</b><small>${adm?'Встав посилання на відео: YouTube, Vimeo, Loom, Google Drive або mp4':'Без заумних слів, на 5 хвилин'}</small></div>`;
+ return `<section class="oblesson glass" data-lk="${key}"><div class="lm">${media}</div><div class="lt"><span class="chip3">Урок · ${esc(meta.c)}${done?' · пройдено ✓':''}</span><h3>${esc((L&&L.title)||meta.t)}</h3>
+  ${L&&L.notes?`<details ${full?'open':''}><summary>Конспект</summary><div class="nt">${esc(L.notes).replace(/\n/g,'<br>')}</div></details>`:`<p class="hint">${adm?'Додай конспект і квіз, щоб урок був повним':'Конспект і квіз з’являться разом з уроком'}</p>`}
+  <div class="lb">${q.length?`<button class="pill hot" data-lquiz="${key}">Квіз · ${q.length} питання</button>`:''}<button class="pill" data-ochat="1">Спитати ${obChar().n}</button>${adm?`<button class="pill" data-ledit="${key}">${L?'Редагувати урок':'Завантажити урок'}</button>`:''}</div>
+  <div class="lq" id="lq-${key.replace(':','_')}"></div></div></section>`}
+function lessonQuiz(key){const L=S.obl[key];if(!L)return;const box=document.getElementById('lq-'+key.replace(':','_'));let i=0,ok=0;const Q=L.quiz;
+ const draw=()=>{if(i>=Q.length){RKS();WS.rk.ldone=WS.rk.ldone||{};const first=!WS.rk.ldone[key];WS.rk.ldone[key]=Date.now();try{saveWS()}catch(e){}box.innerHTML=`<div class="qres"><b>${ok} з ${Q.length}</b> ${ok===Q.length?'Ідеально!':'Добре! Переглянь конспект ще раз'}${first?' · +5 крапель у сад 💧':''}</div>`;return}
+  const q=Q[i];box.innerHTML=`<div class="qq"><b>${esc(q.q)}</b>${q.o.map((o,j)=>`<button class="opt" data-lqa="${j}"><i></i>${esc(o)}</button>`).join('')}</div>`};
+ box.onclick=e=>{const b=e.target.closest('[data-lqa]');if(!b)return;const j=+b.dataset.lqa,q=Q[i];b.classList.add(j===q.a?'ok':'no');if(j===q.a)ok++;box.querySelectorAll('[data-lqa]').forEach(x=>x.disabled=true);setTimeout(()=>{i++;draw()},700)};draw()}
+function lessonEdit(key){const L=(S.obl&&S.obl[key])||{},meta=OBLK[key];const el=document.createElement('div');el.className='rkset';
+ el.innerHTML=`<div class="box"><div class="top3"><span>Урок · ${esc(meta.c)}</span><button class="x3" data-x="1">×</button></div><h2>${esc(meta.t)}</h2><div class="ff">
+ <label>Назва уроку<input name="title" value="${esc(L.title||meta.t)}"></label><label>Посилання на відео<input name="video" value="${esc(L.video||'')}" placeholder="YouTube, Vimeo, Loom, Google Drive або mp4"></label>
+ <label>Конспект<textarea name="notes" rows="6" placeholder="Коротко, простими словами">${esc(L.notes||'')}</textarea></label>
+ <label>Квіз: одне питання в рядку<textarea name="quiz" rows="5" placeholder="Питання ; варіант 1 ; варіант 2 ; варіант 3 ; номер правильного (1-3)">${esc((L.quiz||[]).map(q=>[q.q,...q.o,q.a+1].join(' ; ')).join('\n'))}</textarea></label></div>
+ <div class="nav3"><span></span><button class="nx" data-lsave="1">Зберегти урок</button></div></div>`;document.body.appendChild(el);
+ el.onclick=async e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.x){el.remove();return}if(!t.dataset.lsave)return;
+  const v=n=>el.querySelector(`[name=${n}]`).value.trim();const quiz=v('quiz').split('\n').map(r=>r.split(';').map(x=>x.trim())).filter(r=>r.length>=4).map(r=>{const a=Math.max(1,Math.min(r.length-2,parseInt(r[r.length-1])||1))-1;return {q:r[0],o:r.slice(1,-1),a}});
+  const row={key,title:v('title'),video:v('video'),notes:v('notes'),quiz,updated_at:new Date().toISOString()};S.obl=S.obl||{};S.obl[key]=row;
+  try{const l=JSON.parse(localStorage.getItem('ob_lessons')||'{}');l[key]=row;localStorage.setItem('ob_lessons',JSON.stringify(l))}catch(x){}
+  let cloud=false;if(typeof sb!=='undefined'&&sb){try{const r=await sb.from('ob_lessons').upsert(row);cloud=!r.error}catch(x){}}
+  el.remove();renderApp();toast(cloud?'Урок збережено для всіх!':'Урок збережено на цьому пристрої. Запусти supabase-part12.sql, щоб бачили всі')}}
+function SEC_lessons(){oblLoad();RKS();const dn=WS.rk.ldone||{},all=Object.keys(OBLK).length,d=Object.keys(dn).length;
+ return `${wtop('lessons',{proj:false,title:'Уроки'})}<div class="obls"><section class="obg-top glass"><div class="lt"><span class="chip3">Питайко · уроки</span><h2>Блогінг <em>для творчих людей</em></h2><p>Короткі зрозумілі уроки, конспект і квіз. Кожен урок стоїть на початку свого розділу, щоб одразу робити, а не тільки слухати</p></div><div class="drops"><b>${d}/${all}</b><small>пройдено</small></div><img class="lil bob" src="${RKI}face-pyt.svg" alt=""></section>
+ <button class="qweek glass" data-view="quiz"><img src="${RKI}face-pyt.svg" alt=""><span><b>Квіз тижня</b><small>5 нових питань щопонеділка і фідбек на твої відповіді</small></span><em>→</em></button>
+ ${OBLS.map(([c,L])=>`<h2 class="wgh">${c}</h2><div class="lgrid">${L.map(([k,t])=>{const X=S.obl&&S.obl[k];return `<button class="lc ${dn[k]?'done':''} ${X&&X.video?'has':'nov'}" data-view="${k==='start'?'lessons':k}" data-lopen="${k}"><span class="st">${dn[k]?'✓ пройдено':X&&X.video?'5 хв':'скоро'}</span><b>${esc((X&&X.title)||t)}</b><small>${X&&X.quiz&&X.quiz.length?'урок · конспект · квіз':'урок · конспект'}</small></button>`}).join('')}</div>`).join('')}
+ ${lessonHTML('start',true)}</div>`}
+SEC.lessons=SEC_lessons;
+
+/* ===== КВІЗ ТИЖНЯ ===== */
+const OBQB=[['Що зробити першим, якщо немає ідей?',['Чекати натхнення','Відкрити банк ідей і рубрики','Скопіювати чужий допис'],1,'Банк ідей і рубрики якраз для таких днів'],
+ ['Для чого хук у перші 2 секунди рілс?',['Щоб людина не гортала далі','Щоб було красиво','Для алгоритму хештегів'],0,'Хук зупиняє палець. Без нього навіть найкраща думка не буде побачена'],
+ ['Що таке кодове слово в директ?',['Пароль від акаунта','Слово, яке людина пише, щоб отримати матеріал або ціну','Хештег'],1,'Кодове слово перетворює перегляд на розмову, а розмову на продаж'],
+ ['Як часто нагадувати про свій продукт?',['Раз на рік','Регулярно, через історії й результати','Тільки коли питають'],1,'Люди забувають швидко. М’які нагадування щотижня це нормально'],
+ ['Що краще для творчої людини з РДУГ?',['Великий план на місяць','Один фокус на день і маленькі кроки','Нічого не планувати'],1,'Маленькі кроки і один фокус знімають перевантаження'],
+ ['Чому важлива ситуативка?',['Людина впізнає себе і довіряє','Це модно','Щоб було довше'],0,'Коли людина бачить себе у сцені, вона слухає далі'],
+ ['Що показувати в сторіс щодня?',['Лише рекламу','Процес, себе, думки, результати','Нічого, якщо нема що'],1,'Сторіс це щоденне життя бренду, без ідеальності'],
+ ['Що таке рубрика?',['Постійна тема блогу з чіткою задачею','Шрифт','Фільтр для фото'],0,'Рубрика повторюється і має свою задачу: прогріти, продати, познайомити'],
+ ['Як рахувати ціну послуги?',['Як у всіх','Від витрат, часу і цінності для клієнта','Найдешевше на ринку'],1,'Ціна має покривати твій час і давати прибуток'],
+ ['Що робити з поганим охопленням?',['Видалити акаунт','Подивитись хук, тему і час, спробувати гіпотезу','Купити підписників'],1,'Охоплення це дані. Міняємо одну змінну і перевіряємо'],
+ ['Як говорити з клієнтом у директі?',['Одразу ціна','Питання про задачу людини, потім рішення','Ігнорувати'],1,'Спершу зрозумій задачу, потім пропонуй'],
+ ['Що таке розпаковка?',['Відео з посилкою','Пошук твоїх сенсів, цінностей і тем','Звіт за місяць'],1,'Розпаковка дає теми, про які тобі легко і чесно говорити'],
+ ['Навіщо щоденник творчій людині?',['Щоб помічати установки і ресурс','Для краси','Він не потрібен'],0,'Щоденник показує, що забирає сили, а що дає'],
+ ['Що головне у шляху клієнта?',['Кольори','Етапи від знайомства до покупки','Кількість лайків'],1,'Шлях клієнта показує, який контент потрібен на кожному етапі'],
+ ['Чим допомагає спільнота?',['Нічим','Фідбек, підтримка і менше страху проявлятися','Тільки лайками'],1,'Поруч зі своїми людьми легше не кинути']];
+function weekKey(){const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-'+Math.ceil(((t-y)/864e5+1)/7)}
+function weekQs(){const w=+weekKey().split('-')[1],out=[];for(let i=0;i<5;i++)out.push(OBQB[(w*5+i)%OBQB.length]);return out}
+function SEC_quiz(){RKS();WS.rk.quiz=WS.rk.quiz||{};const wk=weekKey(),st=WS.rk.quiz[wk]||{a:[]},Q=weekQs(),i=st.a.length;
+ let body='';if(i<Q.length){const q=Q[i];body=`<div class="qcard glass"><span class="chip3">Питання ${i+1} з ${Q.length}</span><h3>${esc(q[0])}</h3>${q[1].map((o,j)=>`<button class="opt" data-wqa="${j}"><i></i>${esc(o)}</button>`).join('')}</div>`}
+ else{const ok=st.a.filter((x,j)=>x===Q[j][2]).length;body=`<div class="qcard glass"><span class="chip3">Твій результат</span><h3>${ok} з ${Q.length}! ${ok>=4?'Ти круто розбираєшся':'Гарна робота, є куди рости'}</h3><div class="qr">${Q.map((q,j)=>`<div class="${st.a[j]===q[2]?'ok':''}"><b>${esc(q[0])}</b><span>${st.a[j]===q[2]?'Правильно! ':'Правильна відповідь: '+esc(q[1][q[2]])+'. '}${esc(q[3])}</span></div>`).join('')}</div><button class="pill" data-ochat="1">Обговорити з Питайком</button><p class="hint">Новий квіз у понеділок. За цей ти отримала +10 крапель у сад 💧</p></div>`}
+ return `${wtop('quiz',{proj:false,title:'Квіз тижня'})}<div class="obls"><section class="obg-top glass"><div class="lt"><span class="chip3">Питайко · тиждень ${wk.split('-')[1]}</span><h2>Квіз <em>тижня</em></h2><p>Тиждень пробуєш нове, а в кінці перевіряєш себе. П’ять питань і фідбек на кожну відповідь</p></div><img class="lil bob" src="${RKI}face-pyt.svg" alt=""></section>${body}</div>`}
+SEC.quiz=SEC_quiz;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-wqa]');if(!t)return;RKS();const wk=weekKey(),st=WS.rk.quiz[wk]=WS.rk.quiz[wk]||{a:[]},Q=weekQs(),j=+t.dataset.wqa;t.classList.add(j===Q[st.a.length][2]?'ok':'no');st.a.push(j);if(st.a.length>=Q.length)st.done=Date.now();try{saveWS()}catch(x){}setTimeout(()=>renderApp(),600)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lquiz]');if(a){lessonQuiz(a.dataset.lquiz);return}const b=e.target.closest('[data-ledit]');if(b){lessonEdit(b.dataset.ledit);return}const c=e.target.closest('[data-ochat]');if(c){obChat.open();return}const d=e.target.closest('[data-lopen="start"]');if(d){setTimeout(()=>{const x=document.querySelector('.oblesson[data-lk="start"]');x&&x.scrollIntoView({behavior:'smooth'})},50)}});
+
+/* ===== МАЙНДМАПА ===== */
+const OBMC=['p','m','y','c','o','b','r'];
+function obMind(){RKS();const r=WS.rk;if(!r.minds){r.minds=[{id:uid(),name:'Мій блог',n:[{id:'root',x:0,y:0,t:'Мій блог',c:'p'},{id:'a',p:'root',x:-260,y:-120,t:'Про що говорю',c:'m'},{id:'b',p:'root',x:260,y:-120,t:'Мої клієнти',c:'c'},{id:'c',p:'root',x:-260,y:130,t:'Ідеї для рілс',c:'y'},{id:'d',p:'root',x:260,y:130,t:'Що продаю',c:'o'}]}];r.mindCur=r.minds[0].id}return r}
+function curMind(){const r=obMind();return r.minds.find(m=>m.id===r.mindCur)||r.minds[0]}
+let OBMV={x:0,y:0,z:1,sel:null};
+function SEC_mind(){const r=obMind(),m=curMind();setTimeout(mindInit,0);
+ return `${wtop('mind',{proj:false,title:'Майндмапа'})}<div class="obmind"><div class="mtool glass"><select id="mselect">${r.minds.map(x=>`<option value="${x.id}" ${x.id===m.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="pill" data-mm="new">+ Нова карта</button><button class="pill" data-mm="add">+ Гілка</button><span class="mcols">${OBMC.map(c=>`<button class="mc" data-mc="${c}" style="background:${OBC[c]}" aria-label="Колір"></button>`).join('')}</span><button class="pill" data-mm="del">Видалити</button><button class="pill" data-mm="ai">Ронбі, допоможи</button><button class="pill" data-mm="fit">По центру</button></div>
+ <div class="mcanvas" id="mcanvas"><div class="mlayer" id="mlayer"><svg class="mlines" id="mlines"></svg>${m.n.map(n=>`<div class="mnode c-${n.c} ${n.id==='root'?'root':''}" data-mn="${n.id}" style="left:${n.x}px;top:${n.y}px"><span contenteditable="true" spellcheck="false">${esc(n.t)}</span></div>`).join('')}</div><div class="mhint">Перетягуй гілки · двічі клікни на полотні, щоб додати думку · коліщатко або щипок для масштабу</div></div></div>`}
+SEC.mind=SEC_mind;
+function mindLines(){const m=curMind(),sv=document.getElementById('mlines');if(!sv)return;let d='';
+ m.n.forEach(n=>{if(!n.p)return;const p=m.n.find(x=>x.id===n.p);if(!p)return;const mx=(p.x+n.x)/2;d+=`<path d="M${p.x} ${p.y} C ${mx} ${p.y}, ${mx} ${n.y}, ${n.x} ${n.y}" stroke="${OBC[n.c]}" />`});sv.innerHTML=d}
+function mindApply(){const L=document.getElementById('mlayer'),C=document.getElementById('mcanvas');if(!L)return;L.style.transform=`translate(${C.clientWidth/2+OBMV.x}px,${C.clientHeight/2+OBMV.y}px) scale(${OBMV.z})`}
+function mindSave(){try{saveWS()}catch(e){}}
+function mindInit(){const C=document.getElementById('mcanvas');if(!C||C._ok)return;C._ok=1;if(!OBMV.fit){const m=curMind(),xs=m.n.map(n=>n.x),ys=m.n.map(n=>n.y),w=Math.max(...xs)-Math.min(...xs)+300,h=Math.max(...ys)-Math.min(...ys)+200;OBMV.z=Math.max(.35,Math.min(1,C.clientWidth/w,C.clientHeight/h));OBMV.x=-(Math.max(...xs)+Math.min(...xs))/2*OBMV.z;OBMV.y=-(Math.max(...ys)+Math.min(...ys))/2*OBMV.z;OBMV.fit=1}mindLines();mindApply();
+ let drag=null,pan=null;
+ C.addEventListener('pointerdown',e=>{const nd=e.target.closest('.mnode');if(nd){OBMV.sel=nd.dataset.mn;C.querySelectorAll('.mnode').forEach(x=>x.classList.toggle('sel',x===nd));if(e.target.closest('[contenteditable]')&&document.activeElement===e.target)return;const n=curMind().n.find(x=>x.id===nd.dataset.mn);drag={n,el:nd,sx:e.clientX,sy:e.clientY,x:n.x,y:n.y,mv:0};}else{pan={sx:e.clientX,sy:e.clientY,x:OBMV.x,y:OBMV.y}}});
+ addEventListener('pointermove',e=>{if(drag){const dx=(e.clientX-drag.sx)/OBMV.z,dy=(e.clientY-drag.sy)/OBMV.z;if(Math.abs(dx)+Math.abs(dy)>3)drag.mv=1;if(!drag.mv)return;drag.n.x=Math.round(drag.x+dx);drag.n.y=Math.round(drag.y+dy);drag.el.style.left=drag.n.x+'px';drag.el.style.top=drag.n.y+'px';mindLines()}else if(pan){OBMV.x=pan.x+e.clientX-pan.sx;OBMV.y=pan.y+e.clientY-pan.sy;mindApply()}});
+ addEventListener('pointerup',()=>{if(drag&&drag.mv)mindSave();drag=null;pan=null});
+ C.addEventListener('wheel',e=>{e.preventDefault();OBMV.z=Math.max(.35,Math.min(2,OBMV.z*(e.deltaY<0?1.1:.9)));mindApply()},{passive:false});
+ C.addEventListener('dblclick',e=>{if(e.target.closest('.mnode'))return;const r=C.getBoundingClientRect(),x=(e.clientX-r.left-C.clientWidth/2-OBMV.x)/OBMV.z,y=(e.clientY-r.top-C.clientHeight/2-OBMV.y)/OBMV.z;const m=curMind();m.n.push({id:uid(),p:OBMV.sel||'root',x:Math.round(x),y:Math.round(y),t:'Нова думка',c:OBMC[m.n.length%OBMC.length]});mindSave();renderApp()});
+ C.addEventListener('input',e=>{const nd=e.target.closest('.mnode');if(!nd)return;const n=curMind().n.find(x=>x.id===nd.dataset.mn);n.t=e.target.textContent;clearTimeout(C._t);C._t=setTimeout(mindSave,500)});
+ let pinch=null;C.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch){OBMV.z=Math.max(.35,Math.min(2,OBMV.z*d/pinch));mindApply()}pinch=d;e.preventDefault()}},{passive:false});C.addEventListener('touchend',()=>pinch=null);
+ const sel=document.getElementById('mselect');sel&&(sel.onchange=()=>{obMind().mindCur=sel.value;OBMV={x:0,y:0,z:1,sel:null};mindSave();renderApp()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mm],[data-mc]');if(!b)return;const m=curMind(),r=obMind();
+ if(b.dataset.mc){const n=m.n.find(x=>x.id===OBMV.sel);if(n){n.c=b.dataset.mc;mindSave();renderApp()}else toast('Спершу обери гілку');return}
+ const a=b.dataset.mm;
+ if(a==='new'){const nm=prompt('Назва карти','Нова ідея');if(!nm)return;const x={id:uid(),name:nm,n:[{id:'root',x:0,y:0,t:nm,c:'p'}]};r.minds.push(x);r.mindCur=x.id;OBMV={x:0,y:0,z:1,sel:null}}
+ if(a==='add'){const p=m.n.find(x=>x.id===OBMV.sel)||m.n[0],kids=m.n.filter(x=>x.p===p.id).length,dir=p.x>=0?1:-1,ang=(kids-1)*.7;m.n.push({id:uid(),p:p.id,x:Math.round(p.x+dir*240),y:Math.round(p.y+Math.sin(ang)*120+kids*30),t:'Нова думка',c:p.id==='root'?OBMC[(kids+1)%OBMC.length]:p.c})}
+ if(a==='del'){if(!OBMV.sel||OBMV.sel==='root'){toast('Обери гілку, яку видалити');return}const kill=new Set([OBMV.sel]);let ch=true;while(ch){ch=false;m.n.forEach(n=>{if(n.p&&kill.has(n.p)&&!kill.has(n.id)){kill.add(n.id);ch=true}})}m.n=m.n.filter(n=>!kill.has(n.id));OBMV.sel=null}
+ if(a==='fit'){OBMV={x:0,y:0,z:1,sel:OBMV.sel,fit:0}}
+ if(a==='ai'){const root=m.n[0],add=[['Що мене надихає','y'],['Біль моїх клієнтів','m'],['Мої історії','o'],['Формати','c']];add.forEach((x,i)=>{if(!m.n.some(n=>n.t===x[0]))m.n.push({id:uid(),p:root.id,x:(i%2?1:-1)*480,y:-180+i*120,t:x[0],c:x[1]})});toast('Ронбі додав гілки, щоб думкам було куди текти')}
+ mindSave();renderApp()});
+
+/* ===== Академія без «платно / безкоштовно» ===== */
+(function(){const o=SEC.academy;SEC.academy=function(){let h=o.apply(this,arguments);h=h.replace(/<em>[^<]*<\/em>(<\/span><\/button>)/g,'$1').replace(/<i>Безкоштовно<\/i>/g,'').replace(/Безкоштовний майстер-клас/g,'Майстер-клас').replace(/Почни з безкоштовного/g,'Почни з майстер-класу').replace(/Безкоштовно, наживо/g,'Наживо');return h}})();
+
+/* ===== Сьогодні: сад, урок, квіз ===== */
+const _sp4=spaceHTML;spaceHTML=function(){let h=_sp4();try{const g=obG(),pl=g.plots.find(p=>p.f)||{f:'tulip',g:10},dr=obDrops();RKS();const dn=WS.rk.ldone||{},nx=Object.keys(OBLK).find(k=>!dn[k]&&k!=='start')||'m:strat',wq=(WS.rk.quiz||{})[weekKey()];
+ const row=`<div class="obrow"><button class="obx gd" data-view="garden"><span class="k">Мій сад · Ліля</span><b>${dr} 💧</b><small>Полий квіти, виконуючи план</small><div class="fl">${flowerSVG(pl.f,pl.g,1)}</div></button>
+ <button class="obx ls glass" data-view="${nx}"><span class="k">Урок · Питайко</span><b>${esc(OBLK[nx].t)}</b><small>5 хвилин, конспект і квіз</small><img src="${RKI}face-pyt.svg" alt=""></button>
+ <button class="obx qz" data-view="quiz"><span class="k">Квіз тижня</span><b>${wq&&wq.done?'Пройдено ✓':'5 питань'}</b><small>${wq&&wq.done?'Новий у понеділок':'+10 крапель за проходження'}</small><img src="${RKI}face-iskra.svg" alt=""></button>
+ <button class="obx mm" data-view="mind"><span class="k">Майндмапа</span><b>Думки гілками</b><small>Як у Miro, тільки простіше</small><img src="${RKI}face-ronbi.svg" alt=""></button></div>`;
+ h=h.replace('<div class="rkimp">',row+'<div class="rkimp">')}catch(e){console.warn(e)}return h};
+
+/* ===== кнопка помічника на кожному екрані + урок на початку розділу ===== */
+(function(){const o=renderApp0;renderApp0=function(){o.apply(this,arguments);try{
+ const mn=document.getElementById('main'),v=S.view||'today';
+ if(OBLK[v]&&v!=='start'&&mn&&!mn.querySelector('.oblesson')){oblLoad();mn.insertAdjacentHTML('afterbegin',lessonHTML(v))}
+ let f=document.querySelector('.obfab');if(!f){f=document.createElement('button');f.className='obfab';f.setAttribute('aria-label','AI-помічник');f.innerHTML='<img alt=""><span class="bub">Допомогти?</span>';f.onclick=()=>obChat.open();document.body.appendChild(f)}
+ const c=obChar(v);f.querySelector('img').src=RKI+c.f+'.svg';f.style.setProperty('--oc',OBC[c.c]);f.querySelector('.bub').textContent=c.n+': допомогти?';obChat.head();
+ document.body.classList.toggle('obdark',document.body.classList.contains('night'));
+ if(obCanSetup()&&!(WS.rk&&WS.rk.ui&&WS.rk.ui.areas)&&!document.querySelector('.rkset'))setTimeout(()=>{if(obCanSetup()&&!document.querySelector('.rkset')&&!(WS.rk&&WS.rk.ui&&WS.rk.ui.areas))obSetup(false)},800)}catch(e){console.warn(e)}}})();
+
+function obCanSetup(){const g=document.getElementById('mosGateF');return !document.body.classList.contains('gated')&&!(g&&g.offsetParent)}
+Object.assign(IC,{lessons:'<rect x="3.5" y="5" width="17" height="12" rx="2.5"/><path d="m10.5 9 4 2-4 2z"/><path d="M8 20.5h8"/>',garden:'<path d="M12 21v-8"/><path d="M12 13c-3.5 0-5.5-2.2-5.5-5.5C10 7.5 12 9.7 12 13zM12 13c3.5 0 5.5-2.2 5.5-5.5C14 7.5 12 9.7 12 13z"/><circle cx="12" cy="5" r="2"/><path d="M5 21h14"/>',mind:'<circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="M9.8 10.6 6 7.2M14.2 10.6 18 7.2M9.8 13.4 6 16.8M14.2 13.4 18 16.8"/>',quiz:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.6" r=".6"/>',diary:'<path d="M6 3.5h10.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6z"/><path d="M6 3.5v17M9.5 8h5.5M9.5 11.5h5.5"/>'});
 
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
@@ -4333,7 +4817,7 @@ else if(d.act==='theme'){const r=t.getBoundingClientRect();if(WS.prof.theme==='a
 else if(d.act==='snd'){let on=true;try{on=localStorage.getItem('mg_sound')!=='off';localStorage.setItem('mg_sound',on?'off':'on')}catch(e){}document.querySelectorAll('.mgtools').forEach(x=>x.outerHTML=mgTools());if(!on)Magic.sound('chime')}
 else if(d.tone){WS.prof.tone=d.tone;saveWS();renderApp()}
 else if(d.role){const r=ROLES.find(x=>x[0]===d.role);WS.prof.role=r[0];WS.prof.hide=[...r[3]];saveWS();renderApp();toast('Меню налаштовано під тебе')}
-else if(d.act==='export'){const b=new Blob([JSON.stringify({app:'Ronbi Konbi',date:today(),projects:S.projects,ws:WS},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`marketing-as-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Копію завантажено')}
+else if(d.act==='export'){const b=new Blob([JSON.stringify({app:'ob.content',date:today(),projects:S.projects,ws:WS},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`marketing-as-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Копію завантажено')}
 else if(d.act==='deanchat'){if(!tawkOpen())go('dean')}
 else if(d.tf){tplCur().f=d.tf;renderApp();tplRefresh()}
 else if(d.tt){tplCur().t=d.tt;renderApp();tplRefresh()}
@@ -4392,7 +4876,7 @@ else if(d.act==='delacc'){if(!d.sure){d.sure=1;t.textContent='Натисни щ�
 else if(d.ovc){const k=d.ovc;if(k==='comp'){S.club.comp=false;S.club.img=null}else if(k==='cm')S.club.open=null;else if(k==='read')S.club.read=null;else if(k==='story'){S.club.story=-1;clearTimeout(S.stT)}clubOv()}
 else if(d.like){likeT(d.like)}
 else if(d.cmo){S.club.open=d.cmo;S.club.cms=[];clubOv();cmLoad(d.cmo);setTimeout(()=>{const i=document.querySelector('#cmf input');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},50)}
-else if(d.share){const p=S.club.posts.find(x=>x.id===d.share);copyTxt(`${p&&p.title?p.title+'\n':''}${p?(p.body||'').slice(0,200):''}\n\nСпільнота Ronbi Konbi: ${APP_URL}`,'Скопійовано, можна надіслати колезі')}
+else if(d.share){const p=S.club.posts.find(x=>x.id===d.share);copyTxt(`${p&&p.title?p.title+'\n':''}${p?(p.body||'').slice(0,200):''}\n\nСпільнота ob.content: ${APP_URL}`,'Скопійовано, можна надіслати колезі')}
 else if(d.pdel){if(!confirm('Видалити допис?'))return;const r=await sb.from('posts').delete().eq('id',d.pdel);if(r.error){toast('Не вдалося видалити');return}toast('Видалено');clubLoad()}
 else if(d.cdel){const r=await sb.from('comments').delete().eq('id',d.cdel);if(!r.error)cmLoad(S.club.open)}
 else if(d.ctab){S.club.tab=d.ctab;renderApp()}
@@ -4426,7 +4910,7 @@ else if(id==='workf'){if(S.folio.prof._new){toast('Спершу збережи �
 else if(id==='teamf'){const p=cur(),em=g('email').toLowerCase();if(!p||!/^\S+@\S+\.\S+$/.test(em))return;if(em===S.me.email){toast('Це твоя пошта');return}const r=await sb.from('members').upsert({project_id:p.id,email:em,role:g('role')},{onConflict:'project_id,email'});if(r.error){toast(/foreign key/i.test(r.error.message)?'Проєкт ще синхронізується, спробуй за секунду':'Не вдалося: '+r.error.message);return}copyTxt(invText(p,em),'Запрошено! Текст запрошення скопійовано, надішли його людині');teamLoad(p.id)}
 else if(id==='filef'){const p=S.projects.find(x=>x.id===g('pid'))||cur();if(!p)return;(p.t.files=p.t.files||[]).push({name:g('name'),url:g('url'),type:g('type')});save(p);renderApp();toast('Додано')}
 else if(id==='hrf'){const h=parseDur(g('dur'));if(!(h>0)){toast('Впиши тривалість: 1:30, 2 або 45');return}const row={date:g('date')||today(),task:g('task'),h:String(Math.round(h*100)/100)},p=S.projects.find(x=>x.id===g('pid'));if(p){(p.t.hours=p.t.hours||[]).push(row);save(p)}else{WS.hours.push({id:wid('h'),...row});saveWS()}renderApp();toast(`Записано ${hm(h)}`)}
-else if(id==='deanf'){const q=g('q');if(!q)return;const p=cur(),u=(()=>{try{return JSON.parse(localStorage.getItem('mos_user')||'{}')}catch(x){return {}}})();const msg=`Деканат Ronbi Konbi\nВід: ${u.name||WS.prof.name||''} ${u.instagram||''} ${u.email||''}\nПроєкт: ${p?p.name:'—'}\nПитання: ${q}`;try{window.mosSend&&mosSend({type:'support',name:u.name||'',email:u.email||'',instagram:u.instagram||'',question:q,project:p?p.name:''})}catch(x){}S.deanq='';copyTxt(msg,'Питання скопійовано. Встав його в директ, я відповім!');const ok=$('#deanok');if(ok)ok.textContent='Питання скопійовано. Відкриваю директ, встав його туди';setTimeout(()=>window.open(DEAN_IG,'_blank','noopener'),600)}
+else if(id==='deanf'){const q=g('q');if(!q)return;const p=cur(),u=(()=>{try{return JSON.parse(localStorage.getItem('mos_user')||'{}')}catch(x){return {}}})();const msg=`Деканат ob.content\nВід: ${u.name||WS.prof.name||''} ${u.instagram||''} ${u.email||''}\nПроєкт: ${p?p.name:'—'}\nПитання: ${q}`;try{window.mosSend&&mosSend({type:'support',name:u.name||'',email:u.email||'',instagram:u.instagram||'',question:q,project:p?p.name:''})}catch(x){}S.deanq='';copyTxt(msg,'Питання скопійовано. Встав його в директ, я відповім!');const ok=$('#deanok');if(ok)ok.textContent='Питання скопійовано. Відкриваю директ, встав його туди';setTimeout(()=>window.open(DEAN_IG,'_blank','noopener'),600)}
 else if(id==='owndf'){WS.dates.push({id:wid('d'),date:g('date'),name:g('name'),idea:g('idea')});S.owndate=false;saveWS();renderApp()}
 else if(id==='pef'){const p=S.projects.find(x=>x.id===f.dataset.pid);Object.assign(p,{name:g('name')||p.name,client:g('client'),niche:g('niche'),acc:g('acc'),color:g('color')||p.color,arch:!!g('arch')});p.f.tov=g('tov');if(p.arch&&S.scope===p.id)S.scope='all';S.pedit=null;save(p);renderApp();toast('Проєкт збережено')}});
 document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#app'))return;
@@ -4447,7 +4931,7 @@ else if(el.id==='avaup'&&el.files&&el.files[0]){(async()=>{try{toast('Заван
 else if(el.id==='fileup'&&el.files&&el.files[0]){const p=S.projects.find(x=>x.id===(document.querySelector('#filef [name=pid]')||{}).value)||cur();if(p)fileUp(p,el.files[0])}
 else if(el.id==='metacsv'&&el.files&&el.files[0]){const p=cur(),r=new FileReader();r.onload=()=>{const n=metaImport(p,String(r.result));renderApp();toast(n?`Додано тижнів: ${n}. Графіки оновлено`:'Не знайшла в файлі колонок з датою й охопленням')};r.readAsText(el.files[0])}
 else if(el.id==='ideaimg'&&el.files&&el.files[0]){compressImg(el.files[0]).then(src=>{S.ideaImg=src;$('#ideaprev').innerHTML=`<img src="${src}" alt="">`}).catch(()=>toast('Не вдалося відкрити зображення'))}
-else if(el.id==='impfile'&&el.files&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.projects))throw 0;const ids=new Set(S.projects.map(p=>p.id));d.projects.forEach(p=>{if(p&&p.id){if(ids.has(p.id))S.projects=S.projects.map(q=>q.id===p.id?p:q);else S.projects.push(p);save(p)}});if(d.ws){Object.assign(WS,d.ws);wsInit();saveWS()}renderApp();toast(`Імпортовано проєктів: ${d.projects.length}`)}catch(x){toast('Це не схоже на копію Ronbi Konbi')}};r.readAsText(el.files[0])}});
+else if(el.id==='impfile'&&el.files&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.projects))throw 0;const ids=new Set(S.projects.map(p=>p.id));d.projects.forEach(p=>{if(p&&p.id){if(ids.has(p.id))S.projects=S.projects.map(q=>q.id===p.id?p:q);else S.projects.push(p);save(p)}});if(d.ws){Object.assign(WS,d.ws);wsInit();saveWS()}renderApp();toast(`Імпортовано проєктів: ${d.projects.length}`)}catch(x){toast('Це не схоже на копію ob.content')}};r.readAsText(el.files[0])}});
 
 /* подвійний тап = вподобати; клік по фону закриває вікно */
 (function(){let lt=0,lid=null;document.addEventListener('click',ev=>{const ov=ev.target.classList&&ev.target.classList.contains('ov')?ev.target:null;if(ov){const k=ov.dataset.ovx;if(k==='comp'){S.club.comp=false;S.club.img=null}else if(k==='cm')S.club.open=null;else if(k==='read')S.club.read=null;else if(k==='lesson'){S.acad.lesson=null;lessonOv();return}clubOv();return}
@@ -4469,7 +4953,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
  else if(d.dflt){S.dflt=d.dflt;renderApp()}
  else if(d.dok){const x=g.dreams.find(z=>z.id===d.dok);if(x){x.ok=!x.ok;saveWS();if(x.ok)Magic.celebrate(innerWidth/2,innerHeight*.4,'Мрія здійснилась!');renderApp()}}
  else if(d.ddel){g.dreams=g.dreams.filter(z=>z.id!==d.ddel);WS.game.dreams=g.dreams;saveWS();renderApp()}
- else if(d.act==='invite'){const url=location.origin+location.pathname.replace(/app\/?.*$/,'');const txt='Я прокачую свій SMM у грі Ronbi Konbi: рівні, клієнти, звички і спільнота. Приєднуйся!';(navigator.share?navigator.share({title:'Ronbi Konbi',text:txt,url}):navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Посилання скопійовано'))).then(()=>{g.invites=(g.invites||0)+1;saveWS()}).catch(()=>{})}
+ else if(d.act==='invite'){const url=location.origin+location.pathname.replace(/app\/?.*$/,'');const txt='Я прокачую свій SMM у грі ob.content: рівні, клієнти, звички і спільнота. Приєднуйся!';(navigator.share?navigator.share({title:'ob.content',text:txt,url}):navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Посилання скопійовано'))).then(()=>{g.invites=(g.invites||0)+1;saveWS()}).catch(()=>{})}
 });
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='dreamf'&&f.id!=='revf')return;e.preventDefault();const fd=new FormData(f),g=G(),v=k=>String(fd.get(k)||'').trim();
  if(f.id==='dreamf'){const file=f.img&&f.img.files[0];const img=file?await imgSmall(file):'';g.dreams.unshift({id:uid(),t:v('t'),k:v('k')||'dream',dl:v('dl'),img});saveWS();Magic.sound('sparkle');renderApp()}
@@ -4493,11 +4977,11 @@ S.projects=[...map.values()].sort((a,b)=>(b.updated||0)-(a.updated||0));S.mode='
 for(const p of push){await remote(p);if(S.mode!=='db')break}if(location.hash==='#app')renderApp();else setStatus()}catch(e){}})();
 }
 </script>
-<div id="mosGate" class="gate" style="display:none"><i class="stars"></i><div class="genv" aria-hidden="true"><div class="envscene"><div class="envw"><i class="envback"></i><i class="envletter"><img src="../img/ladybug.svg" alt=""><b>Ronbi <em>Konbi</em></b><small>Тебе запрошено</small></i><i class="envfront"></i><i class="envflap"><i class="fl-in"></i></i><span class="envseal"><img class="sl" src="../img/seal.svg" alt=""><img class="sr" src="../img/seal.svg" alt=""></span></div><i class="envshadow"></i></div><p class="envhint">Торкнись листа, щоб відкрити</p></div>
+<div id="mosGate" class="gate" style="display:none"><i class="stars"></i><div class="genv" aria-hidden="true"><div class="envscene"><div class="envw"><i class="envback"></i><i class="envletter"><img src="../img/ladybug.svg" alt=""><b>ob.<em>content</em></b><small>Тебе запрошено</small></i><i class="envfront"></i><i class="envflap"><i class="fl-in"></i></i><span class="envseal"><img class="sl" src="../img/seal.svg" alt=""><img class="sr" src="../img/seal.svg" alt=""></span></div><i class="envshadow"></i></div><p class="envhint">Торкнись листа, щоб відкрити</p></div>
 <form id="mosGateF" onsubmit="return false" class="gatef">
 <div class="ghead"><img src="../img/seal.svg" alt="" class="gseal"><div class="gsteps"><span class="on"><b>1</b>Акаунт</span><span><b>2</b>Академія</span><span><b>3</b>Перший результат</span></div></div>
 <span class="gk">Пілотна версія · відкрито всю платформу</span>
-<h3>Вхід до <em>Ronbi Konbi</em></h3>
+<h3>Вхід до <em>ob.content</em></h3>
 <div class="gtabs"><button type="button" class="on" data-gt="reg">Створити доступ</button><button type="button" data-gt="in">Я вже маю доступ</button></div>
 <p class="gp" id="gpReg">Створи акаунт з паролем. Проєкти зберігаються в хмарі й відкриваються з телефона і ноутбука</p>
 <p class="gp" id="gpIn" hidden>Впиши пошту і пароль, з якими реєструвалась</p>
