@@ -116,13 +116,13 @@ html body:not(.x):not(.y) .main .gcard .pill:not(.g){background:#fff!important;c
 html body .gcard:before{width:190px!important;height:190px!important;right:6%!important;top:50%!important;margin-top:-95px;opacity:1!important;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,rgba(255,255,255,0) 26%),radial-gradient(circle at 70% 75%,#4fc3ff 0,rgba(79,195,255,0) 45%),radial-gradient(circle at 30% 70%,#ff4d8d 0,rgba(255,77,141,0) 50%),radial-gradient(circle at 60% 30%,#a46bff,#7350c0 60%,#f70358)!important;filter:blur(.3px) drop-shadow(0 20px 40px rgba(176,23,154,.45));animation:rkorb 6s ease-in-out infinite}
 body.speaking .gcard:before{animation:rkorb 1s ease-in-out infinite!important}
 @keyframes rkorb{50%{transform:scale(1.06) rotate(8deg);filter:hue-rotate(20deg) drop-shadow(0 26px 50px rgba(176,23,154,.55))}}
-html body .gcard:after{content:"";position:absolute;right:calc(6% + 140px);bottom:22px;width:62px;height:54px;background:url(../img/rk/char-red.svg) center/contain no-repeat;animation:rkbob 3.2s ease-in-out infinite;z-index:2}
+html body .gcard:after{content:"";position:absolute;right:calc(6% + 140px);bottom:22px;width:62px;height:54px;background:url(../img/rk/face-ronbi.svg) center/contain no-repeat;animation:rkbob 3.2s ease-in-out infinite;z-index:2}
 @media(max-width:560px){html body .gcard:before{width:120px!important;height:120px!important;right:-20px!important;top:30px!important;margin-top:0}html body .gcard:after{right:84px;bottom:auto;top:118px;width:44px;height:38px}html body:not(.x):not(.y) .main .gcard h2{max-width:9ch}}
 html body.night:not(.x) .main .gcard{background:linear-gradient(135deg,#251c3d,#2c1631)!important;color:#fff!important}
 html body.night:not(.x):not(.y) .main .gcard h2{color:#fff!important}html body.night:not(.x):not(.y) .main .gcard p{color:#d8d2ea!important}
 /* бенто: карта дня, картка-послання */
 html body:not(.night) .main .dmap{background:linear-gradient(160deg,#fff,#f3efff)!important}
-.dmap{position:relative}.dmap:after{content:"";position:absolute;right:20px;top:18px;width:44px;height:38px;background:url(../img/rk/char-yellow.svg) center/contain no-repeat;animation:rkbob 3.6s ease-in-out infinite reverse}
+.dmap{position:relative}.dmap:after{content:"";position:absolute;right:20px;top:18px;width:44px;height:38px;background:url(../img/rk/face-konbi.svg) center/contain no-repeat;animation:rkbob 3.6s ease-in-out infinite reverse}
 html body .gtb{background:radial-gradient(70% 60% at 20% 10%,#ffb0d0,transparent 60%),radial-gradient(70% 60% at 90% 30%,#b99bff,transparent 60%),radial-gradient(80% 70% at 60% 100%,#ffb36b,transparent 60%),linear-gradient(160deg,#f70358,#7350c0)!important;border:0!important;outline:2px solid rgba(255,255,255,.55)!important;outline-offset:-12px!important}
 html body:not(.x):not(.y) .main .gtb b,html body:not(.x):not(.y) .main .gtb small,html body:not(.x):not(.y) .main .gtb i{color:#fff!important}
 html body .dpath li.cur i{background:var(--rk-hot)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 6px rgba(223,3,113,.15)!important}
@@ -133,7 +133,7 @@ html body .tsp i.on{background:#df0371!important}html body .tsp i.ok{background:
 html body .tbind{background:var(--rk-hot)!important}
 /* порожні стани — з персонажем */
 .empty{position:relative}
-.empty:before{content:"";display:block;width:84px;height:72px;margin:0 auto 12px;background:url(../img/rk/char-red.svg) center/contain no-repeat;animation:rkbob 3s ease-in-out infinite}
+.empty:before{content:"";display:block;width:84px;height:72px;margin:0 auto 12px;background:url(../img/rk/face-ronbi.svg) center/contain no-repeat;animation:rkbob 3s ease-in-out infinite}
 html body .gcard:before{display:none!important}
 html body .gcard:after{right:26px!important}
 .rkvoice{margin-top:4px}
@@ -279,7 +279,15 @@ html body .main h1:after,html body .rkt-head h1:after{content:"";display:block;w
 @keyframes rkwv{to{background-position:40px 0}}
 @media(max-width:800px){.rk-lines path{stroke-width:16;opacity:.22}.rk-lines .ry{left:4vw;bottom:90px}.rk-lines .rc{width:40px}}
 @media(prefers-reduced-motion:reduce){.rk-lines *,.main h1:after{animation:none!important}}
-</style></head>
+</style><style id="rk-onest">
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(../fonts/onest-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(../fonts/onest-latin-700-normal.woff2) format("woff2")}
+html body #app h1,html body #app h2,html body #app h1 *,html body #app h2 *,html body #app .rkt-ai h3,html body #app .rkt-ai h3 *{font-family:"Onest",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;font-style:normal!important;line-height:1.08}
+html body #app h1 em,html body #app h2 em,html body #app h3 em{font-style:normal!important;background:linear-gradient(110deg,#7350c0,#f70358 55%,#ff7e31);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rk-lines .rc,.rk-lines .ry{width:70px}
+</style>
+
+<style id="rk-msgfix">html body .rkt-bento .msg,html body .rkt-bento .msg *{color:#16141f!important}</style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
 <header class="top"><div class="wrap">
@@ -3885,7 +3893,7 @@ wrapT=function(ctx,text,maxW){const t=String(text||'').replace(/(^|[ ])([^ ]{1,2
 /* ================= Ronbi Konbi: щоденник, стікери, дошка натхнення, зустрічі, подкасти ================= */
 function RKS(){wsx();WS.rk=WS.rk||{};const r=WS.rk;r.diary=r.diary||{};r.board=r.board||[];r.rsvp=r.rsvp||{};return r}
 /* --- стікери --- */
-const STK=[['red','<img src="'+ROOT+'img/rk/char-red.svg" alt="">'],['yel','<img src="'+ROOT+'img/rk/char-yellow.svg" alt="">'],['r','<img src="'+ROOT+'img/rk/r-mark.svg" alt="">'],['k','<img src="'+ROOT+'img/rk/k-mark.svg" alt="">'],['bug','<img src="'+ROOT+'img/ladybug.svg" alt="">'],
+const STK=[['red','<img src="'+ROOT+'img/rk/face-ronbi.svg" alt="">'],['yel','<img src="'+ROOT+'img/rk/face-konbi.svg" alt="">'],['r','<img src="'+ROOT+'img/rk/r-mark.svg" alt="">'],['k','<img src="'+ROOT+'img/rk/k-mark.svg" alt="">'],['bug','<img src="'+ROOT+'img/ladybug.svg" alt="">'],
  ['t1','<b class="stt g1">Я змогла!</b>'],['t2','<b class="stt g2">Видихни</b>'],['t3','<b class="stt g3">Шедевр</b>'],['t4','<b class="stt g4">Моя людина</b>'],['t5','<b class="stt g1">Ідея дня</b>'],['t6','<b class="stt g2">Крок за кроком</b>'],['t7','<b class="stt g3">Я творю</b>']];
 const stk=id=>{const s=STK.find(x=>x[0]===id);return s?`<span class="stk">${s[1]}</span>`:''};
 /* --- картки-послання --- */
@@ -3957,27 +3965,27 @@ spaceHTML=function(){wsx();const u=meU(),n=(u.name||WS.prof.name||'').split(' ')
  return `<section class="space rk2">
  <div class="rkt-head"><button class="rkt-av" data-view="hero" aria-label="Мій персонаж">${av}</button><div class="rkt-hi"><small>${dts}</small><h1>Привіт${n?', '+esc(n):''}</h1></div><div class="sptools">${mgTools()}</div></div>
  <div class="rkt-ai">
-  <div class="who"><img src="${RKI}char-red.svg" alt=""><div><b>Ронбі слухає</b><small>Скажи чи напиши, а я розкладу це на кроки</small></div></div>
+  <div class="who"><img src="${RKI}face-ronbi.svg" alt=""><div><b>Ронбі слухає</b><small>Скажи чи напиши, а я розкладу це на кроки</small></div></div>
   <h2>Що в тебе сьогодні <em>на думці?</em></h2>
-  <div class="rkt-tiles"><button class="rkt-tile a" data-view="planner"><span>Спланувати день</span><i style="background-image:url(${RKI}r-mark.svg)"></i></button><button class="rkt-tile b" data-view="board"><span>Зберегти ідею</span><i style="background-image:url(${RKI}char-yellow.svg)"></i></button><button class="rkt-tile c" data-view="leads"><span>Знайти клієнтів</span><i style="background-image:url(${RKI}k-mark.svg)"></i></button></div>
+  <div class="rkt-tiles"><button class="rkt-tile a" data-view="planner"><span>Спланувати день</span><i style="background-image:url(${RKI}face-bug.svg)"></i></button><button class="rkt-tile b" data-view="board"><span>Зберегти ідею</span><i style="background-image:url(${RKI}face-konbi.svg)"></i></button><button class="rkt-tile c" data-view="leads"><span>Знайти клієнтів</span><i style="background-image:url(${RKI}face-hmara.svg)"></i></button></div>
   <form id="cmdf" class="cmd rkt-ask"><textarea name="q" id="cmdq" rows="1" placeholder="Напиши або надиктуй…"></textarea><button type="button" class="vorb rkt-mic" data-act="voice" aria-label="Надиктувати">${ico('mic')}</button><button class="cmdgo" type="submit" aria-label="Зберегти">↑</button></form>
   <div class="vwave" aria-hidden="true">${'<i></i>'.repeat(28)}</div><small id="vhint"></small>
   <div class="cmdto" id="cmdto" hidden><span>Зробити з цього:</span><button data-cmdto="task">${ico('tasks')}Задачу</button><button data-cmdto="idea">${ico('ideas')}Ідею</button><button data-cmdto="text">${ico('texts')}Текст</button><button data-cmdto="post">${ico('club')}Допис</button><button data-cmdto="plan">${ico('planner')}У план дня</button></div>
  </div>
  <div class="rkt-bento">
-  <div class="bx map"><div class="bxh"><small>Карта дня · рівень «${esc(R.r.t)}»</small><img src="${RKI}ladybug.svg" alt="" class="bug"></div><h3>${R.done} з ${R.all} кроків до рівня «${esc((RANKS[R.r.n]||R.r).t)}»</h3><ol>${steps.map((s,i)=>`<li class="${s.ok?'ok':''}"><button data-view="${s.v}"><i>${s.ok?'✓':i+1}</i>${esc(s.t)}</button></li>`).join('')}</ol><button class="lnk2" data-view="rank">Весь мій шлях →</button></div>
+  <div class="bx map"><div class="bxh"><small>Карта дня · рівень «${esc(R.r.t)}»</small><img src="${RKI}face-bug.svg" alt="" class="bug"></div><h3>${R.done} з ${R.all} кроків до рівня «${esc((RANKS[R.r.n]||R.r).t)}»</h3><ol>${steps.map((s,i)=>`<li class="${s.ok?'ok':''}"><button data-view="${s.v}"><i>${s.ok?'✓':i+1}</i>${esc(s.t)}</button></li>`).join('')}</ol><button class="lnk2" data-view="rank">Весь мій шлях →</button></div>
   <button class="bx msg" data-view="diary"><small>Послання дня</small><p>${esc(msgOfDay(td))}</p><span>${dd?'Сторінку щоденника заповнено ✓':'Відкрити щоденник →'}</span></button>
   <button class="bx lvl" data-view="rank"><small>Твоя квітка росте</small><b>${esc(R.r.t)}</b><div class="bar"><span style="width:${Math.round(R.done/R.all*100)}%"></span></div><em>${R.r.n} рівень з 7</em></button>
   <button class="bx hab" data-view="habits"><small>Звички</small><b>${hd}/${H.length||0}</b><div class="bar"><span style="width:${pct}%"></span></div><em>${H.length?'сьогодні':'Додай першу'}</em></button>
   <button class="bx pln" data-view="planner"><small>Далі за планом</small><b>${nx?esc(nx.t):'—'}</b><em>${nx?esc(nx.title):'Сплануй свій день'}</em></button>
-  <button class="bx brd" data-view="board"><small>Дошка натхнення</small>${pins.length?`<div class="pv">${pins.map(p=>p.img?`<img src="${p.img}" alt="">`:`<span style="background:${p.c||'#ffffff'}">${esc((p.t||'').slice(0,40))}</span>`).join('')}</div>`:`<img class="kon" src="${RKI}char-yellow.svg" alt=""><em>Конбі чекає на твою першу ідею</em>`}</button>
+  <button class="bx brd" data-view="board"><small>Дошка натхнення</small>${pins.length?`<div class="pv">${pins.map(p=>p.img?`<img src="${p.img}" alt="">`:`<span style="background:${p.c||'#ffffff'}">${esc((p.t||'').slice(0,40))}</span>`).join('')}</div>`:`<img class="kon" src="${RKI}face-konbi.svg" alt=""><em>Конбі чекає на твою першу ідею</em>`}</button>
   <button class="bx foc" data-view="focus"><small>Фокус</small><b>25:00</b><em>Помодоро</em></button>
   <button class="bx meetb" data-view="meet"><small>Свої люди</small><b>Зустрічі</b><em>онлайн і офлайн</em></button>
   <button class="bx podb" data-view="pods"><small>Послухати</small><b>Подкасти</b><em>історії творчих людей</em></button>
   <button class="bx cli" data-view="leads"><small>Клієнти</small><b>Заявки</b><em>і база брендів</em></button>
  </div></section>`};
 /* сова без 3D: проста картка-лист */
-owlMail=function(o){const old=document.getElementById('owlx');if(old)old.remove();const x=document.createElement('div');x.id='owlx';x.className='rkmail';x.innerHTML=`<div class="rkm-in"><img src="${RKI}ladybug.svg" alt=""><div><small>${esc(o.kick||'Лист для тебе')}</small><b>${esc(o.title)}</b><p>${esc(o.text||'')}</p><div class="row">${o.btn?`<button class="pill g" data-owgo="${esc(o.view||'')}">${esc(o.btn)}</button>`:''}<button class="pill" data-owclose="1">Пізніше</button></div></div></div>`;document.body.appendChild(x);requestAnimationFrame(()=>x.classList.add('on'));try{Magic.sound('chime')}catch(e){}
+owlMail=function(o){const old=document.getElementById('owlx');if(old)old.remove();const x=document.createElement('div');x.id='owlx';x.className='rkmail';x.innerHTML=`<div class="rkm-in"><img src="${RKI}face-bug.svg" alt=""><div><small>${esc(o.kick||'Лист для тебе')}</small><b>${esc(o.title)}</b><p>${esc(o.text||'')}</p><div class="row">${o.btn?`<button class="pill g" data-owgo="${esc(o.view||'')}">${esc(o.btn)}</button>`:''}<button class="pill" data-owclose="1">Пізніше</button></div></div></div>`;document.body.appendChild(x);requestAnimationFrame(()=>x.classList.add('on'));try{Magic.sound('chime')}catch(e){}
  x.addEventListener('click',e=>{const g=e.target.closest('[data-owgo]');if(g||e.target.closest('[data-owclose]')){x.classList.remove('on');setTimeout(()=>x.remove(),400);if(g&&g.dataset.owgo)go(g.dataset.owgo)}})};
 /* перший запит із сайту */
 setTimeout(()=>{try{const f=sessionStorage.getItem('rk_first');if(f&&S.me){sessionStorage.removeItem('rk_first');const ta=document.getElementById('cmdq');if(ta){ta.value=f;const t=document.getElementById('cmdto');if(t)t.hidden=false}}}catch(e){}},2500);
@@ -4250,6 +4258,6 @@ window.addEventListener('hashchange',function(){check();ping(true)});
 check();ping(true);setInterval(function(){ping(false)},4000);
 })();
 </script>
-<script id="rk-deco-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-deco')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-deco';d.setAttribute('aria-hidden','true');d.innerHTML='<img class="d1" src="'+P+'rib-crimson.svg" alt=""><img class="d2" src="'+P+'rib-sky.svg" alt=""><img class="d3" src="'+P+'char-red.svg" alt=""><img class="d4" src="'+P+'char-yellow.svg" alt="">';document.body.appendChild(d)}function sync(){if(document.getElementById('app'))return;document.body.classList.toggle('night',!document.documentElement.classList.contains('mg-day'))}function go(){add();sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}if(document.body)go();else addEventListener('DOMContentLoaded',go)})();</script>
-<script id="rk-lines-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-lines')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-lines';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rl1" x1="0" x2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset=".5" stop-color="#7350c0"/><stop offset="1" stop-color="#f70358"/></linearGradient><linearGradient id="rl2" x1="0" x2="1"><stop offset="0" stop-color="#ff7e31"/><stop offset="1" stop-color="#ffc638"/></linearGradient><linearGradient id="rl3" x1="0" x2="1"><stop offset="0" stop-color="#f70358"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs><path class="l1" d="M-100 180 C 240 40, 420 360, 720 220 S 1180 20, 1560 200" stroke="url(#rl1)"/><path class="l2" d="M-80 760 C 200 620, 520 940, 860 780 S 1300 600, 1540 740" stroke="url(#rl2)"/><path class="l3" d="M1500 420 C 1220 560, 1080 300, 820 470 S 360 700, -120 520" stroke="url(#rl3)"/></svg><img class="rc" src="'+P+'char-red.svg" alt=""><img class="ry" src="'+P+'char-yellow.svg" alt=""><img class="rb" src="'+P+'ladybug.svg" alt="">';document.body.appendChild(d)}if(document.body)add();else addEventListener('DOMContentLoaded',add)})();</script></body>
+<script id="rk-deco-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-deco')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-deco';d.setAttribute('aria-hidden','true');d.innerHTML='<img class="d1" src="'+P+'rib-crimson.svg" alt=""><img class="d2" src="'+P+'rib-sky.svg" alt=""><img class="d3" src="'+P+'face-ronbi.svg" alt=""><img class="d4" src="'+P+'face-konbi.svg" alt="">';document.body.appendChild(d)}function sync(){if(document.getElementById('app'))return;document.body.classList.toggle('night',!document.documentElement.classList.contains('mg-day'))}function go(){add();sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}if(document.body)go();else addEventListener('DOMContentLoaded',go)})();</script>
+<script id="rk-lines-js">(function(){var P='../img/rk/';function add(){if(document.querySelector('.rk-lines')||!document.getElementById('app'))return;var d=document.createElement('div');d.className='rk-lines';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rl1" x1="0" x2="1"><stop offset="0" stop-color="#01c6fc"/><stop offset=".5" stop-color="#7350c0"/><stop offset="1" stop-color="#f70358"/></linearGradient><linearGradient id="rl2" x1="0" x2="1"><stop offset="0" stop-color="#ff7e31"/><stop offset="1" stop-color="#ffc638"/></linearGradient><linearGradient id="rl3" x1="0" x2="1"><stop offset="0" stop-color="#f70358"/><stop offset="1" stop-color="#1291eb"/></linearGradient></defs><path class="l1" d="M-100 180 C 240 40, 420 360, 720 220 S 1180 20, 1560 200" stroke="url(#rl1)"/><path class="l2" d="M-80 760 C 200 620, 520 940, 860 780 S 1300 600, 1540 740" stroke="url(#rl2)"/><path class="l3" d="M1500 420 C 1220 560, 1080 300, 820 470 S 360 700, -120 520" stroke="url(#rl3)"/></svg><img class="rc" src="'+P+'face-ronbi.svg" alt=""><img class="ry" src="'+P+'face-konbi.svg" alt=""><img class="rb" src="'+P+'ladybug.svg" alt="">';document.body.appendChild(d)}if(document.body)add();else addEventListener('DOMContentLoaded',add)})();</script></body>
 </html>
