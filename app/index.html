@@ -854,6 +854,8 @@ html[data-theme=night] .ogl li{background:rgba(255,255,255,.07)}
 </style>
 <style id="ob17">#mosGate .genv{display:none!important}#mosGate .gatef{opacity:1!important;pointer-events:auto!important}#mosGate .gseal.obgs{width:120px!important;height:auto!important;border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;filter:drop-shadow(0 10px 24px rgba(247,3,88,.35))}</style>
 <style id="ob18">#mosGate .gseal.obgs{width:92px!important}#mosGate h3 em{font-style:normal;font-weight:800;background:linear-gradient(90deg,#7350c0,#f70358 60%,#ff7e31);-webkit-background-clip:text;background-clip:text;color:transparent}#mosGate .gk{font-style:normal}</style>
+<style id="ob19">.obN{white-space:nowrap}.obL{font-style:normal;font-family:Onest,system-ui,sans-serif;font-weight:800;background:linear-gradient(180deg,#ff3f3a 0%,#ff7e31 55%,#feb830 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.01em}</style>
+<style id="ob20">.obNw,.obN{all:unset!important;display:inline!important}.obN{white-space:nowrap!important}i.obL{all:unset!important;display:inline!important;font-family:Onest,system-ui,sans-serif!important;font-weight:800!important;background:linear-gradient(180deg,#ff3f3a 0%,#ff7e31 55%,#feb830 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}</style>
 <style id="rk-noserif">html body #app em,html body #app i:not([class]){font-style:normal}</style></head>
 <body>
 <div class="grid-lines"><i></i><i></i></div>
@@ -5593,7 +5595,7 @@ function walk(root,to){if(!root)return;if(root.nodeType===3){one(root,to);return
 function one(n,to){if(to==='en'){var k=norm(n.nodeValue);if(!/[А-Яа-яІіЇїЄєҐґ]/.test(k))return;var t=tr(k);if(t){if(n.__u==null)n.__u=n.nodeValue;var a=n.nodeValue.match(/^\s*/)[0],b=n.nodeValue.match(/\s*$/)[0];busy=true;n.nodeValue=a+t+b;busy=false}}else if(n.__u!=null){n.nodeValue=n.__u;n.__u=null}}
 var busy=false;
 var mo=new MutationObserver(function(ms){if(L!=='en'||busy)return;ms.forEach(function(m){if(m.type==='characterData')one(m.target,'en');else m.addedNodes.forEach(function(n){walk(n,'en')})})});
-function setL(l){L=l;try{localStorage.setItem('ob_lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'uk';if(l==='uk'&&window.obRender){try{window.obRender()}catch(e){}}walk(document.body,l);paint()}
+function setL(l){L=l;try{localStorage.setItem('ob_lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'uk';if(l==='uk'&&window.obRender){try{window.obRender()}catch(e){}}(window.obUndeco&&obUndeco()),walk(document.body,l),(window.obDeco&&setTimeout(obDeco,0));paint()}
 window.obSetLang=setL;
 function paint(){document.querySelectorAll('.oblang').forEach(function(b){b.textContent=L==='en'?'UA':'EN';b.setAttribute('aria-label',L==='en'?'Українська':'English')})}
 function btn(){var b=document.createElement('button');b.type='button';b.className='oblang';b.onclick=function(e){e.stopPropagation();setL(L==='en'?'uk':'en')};return b}
@@ -5609,5 +5611,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="ob-i18n-css">.oblang{font:600 12px Onest,sans-serif;min-width:38px;height:34px;padding:0 10px;border-radius:99px;border:1px solid rgba(22,20,31,.12);background:#fff;color:#16141f;cursor:pointer;margin-right:6px}
 html[data-theme=night] .oblang,.dark .oblang{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.15)}
 .oblang.fix{position:fixed;top:16px;right:16px;z-index:100000;margin:0}</style>
-</body>
+<script>(function(){
+if(window.obDeco)return;
+var RX=/(ронбі|конбі|ronbi|konbi)/gi,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|NOSCRIPT)$/,busy=false;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function word(w){var h='';for(var i=0;i<w.length;i++){var c=w[i],l=c.toLowerCase();
+ if(i===1&&(l==='о'||l==='o'))h+='<i class="obL">o</i>';else if(i===3&&(l==='б'||l==='b'))h+='<i class="obL">b</i>';else h+=esc(i===0?c:l)}
+ return '<span class="obN" aria-label="'+w+'">'+h+'</span>'}
+function deco(root){root=root||document.body;if(!root)return;busy=true;
+ var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||SKIP.test(p.nodeName)||p.isContentEditable||(p.closest&&p.closest('.obNw,svg,[contenteditable]')))return 2;RX.lastIndex=0;return RX.test(n.nodeValue)?1:2}}),n,A=[];
+ while(n=tw.nextNode())A.push(n);
+ A.forEach(function(n){var w=document.createElement('span');w.className='obNw';w.innerHTML=esc(n.nodeValue).replace(RX,function(m){return word(m)});w.__orig=n;n.parentNode.replaceChild(w,n)});
+ busy=false}
+function undeco(){busy=true;[].slice.call(document.querySelectorAll('.obNw')).forEach(function(w){if(w.__orig&&w.parentNode)w.parentNode.replaceChild(w.__orig,w)});busy=false}
+var t=0;new MutationObserver(function(){if(busy||t)return;t=requestAnimationFrame(function(){t=0;deco()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.obDeco=deco;window.obUndeco=undeco;deco();
+})();
+</script></body>
 </html>
