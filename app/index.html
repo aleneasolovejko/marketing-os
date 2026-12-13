@@ -5795,6 +5795,47 @@ const BAN=()=>`<button class="obaib" data-obai="design"><img src="${img('ronbi',
 try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf('<button class="obtrn"');h=i>=0?h.slice(0,i)+BAN()+h.slice(i):h+BAN()}catch(e){}return h}}catch(e){}
 })();
 
+/* ===== AI-команда: де знайти агентів ===== */
+(function(){
+const st=document.createElement('style');st.textContent=`
+.otmb{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:22px;text-align:left;color:#fff;background:linear-gradient(120deg,#7350c0,#df0371 85%);font-family:Onest,system-ui,sans-serif;box-shadow:0 18px 34px -18px rgba(115,80,192,.7);cursor:pointer}
+.otmb .otm-fs{display:flex;flex:none}.otmb .otm-fs img{width:34px;height:34px;margin-left:-10px;border-radius:50%;background:#fff;padding:2px}.otmb .otm-fs img:first-child{margin-left:0}
+.otmb b{display:block;font-size:16px;font-weight:700;color:#fff}.otmb small{display:block;font-size:12.5px;margin-top:2px;line-height:1.3;color:rgba(255,255,255,.9)}
+.otm-ov{position:fixed;inset:0;z-index:2147483200;background:rgba(22,20,31,.5);display:flex;align-items:flex-end;justify-content:center;font-family:Onest,system-ui,sans-serif}
+.otm-sh{width:min(560px,100%);max-height:88vh;overflow:auto;background:#ffffff;color:#16141f;border-radius:28px 28px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+body.night .otm-sh{background:#1d1a2a;color:#fff}
+.otm-h{display:flex;align-items:center;justify-content:space-between}.otm-h b{font-size:22px;font-weight:700}
+.otm-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(115,80,192,.12)}
+.otm-p{font-size:14px;line-height:1.45;opacity:.8;margin:6px 0 14px}
+.otm-g{display:grid;gap:10px}
+.otm-c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(22,20,31,.06)}
+body.night .otm-c{background:rgba(255,255,255,.07)}
+.otm-c img{width:52px;height:52px;flex:none;border-radius:16px;padding:4px;background:var(--t)}
+.otm-c b{display:block;font-size:16px}.otm-c i{font-style:normal;font-size:13px;font-weight:600;color:var(--k)}.otm-c small{display:block;font-size:13px;line-height:1.35;opacity:.75;margin-top:2px}
+body.night .otm-c i{color:#fff;opacity:.85}
+.otm-c span{flex:1}.otm-go{flex:none;font-style:normal;font-size:13px;font-weight:600;color:#fff;background:#7350c0;border-radius:999px;padding:8px 12px}
+#sheet .otm-sb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px;border-radius:999px;font-weight:600;font-size:15px;color:#7350c0;background:rgba(115,80,192,.1);font-family:Onest,system-ui,sans-serif}
+body.night #sheet .otm-sb{color:#fff;background:rgba(255,255,255,.1)}
+`;document.head.appendChild(st);
+const T=()=>{try{return OBTEAM}catch(e){return []}};
+const face=f=>{try{return RKI+f+'.svg'}catch(e){return ''}};
+const col=c=>{try{return [OBC[c],OBT[c]]}catch(e){return ['#7350c0','#eee']}};
+function open(){close();const ov=document.createElement('div');ov.className='otm-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','AI-команда');
+ ov.innerHTML=`<div class="otm-sh"><div class="otm-h"><b>Твоя AI-команда</b><button class="otm-x" data-otmx aria-label="Закрити">×</button></div>
+ <p class="otm-p">8 агентів, у кожного своя роль. Обери, з ким попрацювати, і напиши або надиктуй задачу. Ще їх можна покликати будь-коли через персонажа в правому нижньому куті</p>
+ <div class="otm-g">${T().map(a=>{const [k,t]=col(a.c);return `<button class="otm-c" data-otm="${a.id}" style="--k:${k};--t:${t}"><img src="${face(a.f)}" alt=""><span><b>${a.n}</b><i>${a.r}</i><small>${a.d}</small></span><em class="otm-go">Написати</em></button>`}).join('')}</div></div>`;
+ document.body.appendChild(ov)}
+function close(){document.querySelectorAll('.otm-ov').forEach(e=>e.remove())}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(t.closest('[data-otmopen]')){e.preventDefault();try{if(typeof S!=='undefined'&&S.sheet){S.sheet=false;renderApp()}}catch(_){}open();return}
+ if(t.closest('[data-otmx]')||t.classList.contains('otm-ov')){close();return}
+ if(b=t.closest('[data-otm]')){close();try{obChat.openWith(b.dataset.otm)}catch(_){}}});
+window.obTeam={open,close};
+const BAN=()=>`<button class="otmb" data-otmopen><span class="otm-fs">${T().slice(0,4).map(a=>`<img src="${face(a.f)}" alt="">`).join('')}</span><span><b>Твоя AI-команда</b><small>8 агентів: ідеї, стратегія, сценарії, клієнти. Натисни, щоб обрати</small></span></button>`;
+try{const o=spaceHTML;spaceHTML=function(){let h=o();try{const i=h.indexOf('<button class="obdayb"');h=i>=0?h.slice(0,i)+BAN()+h.slice(i):BAN()+h}catch(e){}return h}}catch(e){}
+new MutationObserver(()=>{const s=document.getElementById('sheet');if(s&&!s.hidden&&s.querySelector('.qadd6')&&!s.querySelector('.otm-sb')){const b=document.createElement('button');b.className='otm-sb';b.setAttribute('data-otmopen','');b.textContent='🤖 Запитати AI-агента';s.querySelector('.shb').appendChild(b)}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
 if(!S.view)S.view='today';if(S.view.startsWith('m:'))S.mod=S.view.slice(2);if(!S.scope)S.scope='all';
