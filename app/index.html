@@ -5986,7 +5986,28 @@ body.night .g2b{background:rgba(255,255,255,.08)}
 
 /*RK-KEEP-END*/
 
-
+/*RK-KEEP*/
+/* ===== Спільнота: різні творчі люди ===== */
+(function(){
+const PP=[1,2,3,4,5,6,7,8].map(i=>`${ROOT}img/ob/people/p${i}.svg`);
+const ROLES=['художниці','фотографи','мами в декреті','дизайнерки','музиканти','майстрині','блогерки','ілюстраторки','кондитерки','студенти'];
+window.obPeopleHTML=function(small){return `<div class="opp ${small?'sm':''}"><div class="opp-c">${PP.map((u,i)=>`<img src="${u}" alt="" style="--i:${i}">`).join('')}</div>
+ <div class="opp-t"><b>Тут творчі люди, <em>різні, як і ти</em></b><p>Ми всі хочемо більше, ніж інші, такі вже ми є. Ділись процесом, питай поради і знаходь своїх</p>
+ <div class="opp-r">${ROLES.map(r=>`<span>${r}</span>`).join('')}</div></div></div>`};
+try{const o=SEC.club;SEC.club=function(){let h=o();const k=h.indexOf('<div class="igwrap">');const B=obPeopleHTML();return k>=0?h.slice(0,k)+B+h.slice(k):h+B}}catch(e){}
+const st=document.createElement('style');st.textContent=`
+.opp{position:relative;overflow:hidden;border-radius:28px;margin:0 0 16px;padding:18px 18px 20px;background:linear-gradient(135deg,#7473dd,#9a6cf0 60%,#f0569a);color:#fff;font-family:Onest,system-ui,sans-serif}
+.opp-c{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-4px -6px 10px}
+.opp-c img{width:100%;aspect-ratio:1;object-fit:contain;transform:rotate(calc((var(--i) - 3.5) * 4deg));animation:oppb 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.4s)}
+@keyframes oppb{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.opp-t b{color:#fff!important;-webkit-text-fill-color:#fff!important;display:block;font-size:22px;line-height:1.2;font-weight:800}.opp-t b em{font-style:normal;color:#ffe28c!important;-webkit-text-fill-color:#ffe28c!important}
+.opp-t p{font-size:14px;line-height:1.45;margin:8px 0 12px;color:rgba(255,255,255,.92)!important}
+.opp-r{display:flex;flex-wrap:wrap;gap:6px}.opp-r span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff!important}
+.opp.sm .opp-c{grid-template-columns:repeat(8,1fr)}
+@media (prefers-reduced-motion:reduce){.opp-c img{animation:none}}
+`;document.head.appendChild(st);
+})();
+/*RK-KEEP-END*/
 
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
