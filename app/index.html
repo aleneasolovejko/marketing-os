@@ -5439,6 +5439,147 @@ try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf
 try{const o2=SEC.academy;SEC.academy=function(){let h=o2();try{css();if(!S.acad.view)h=h.replace('<!--s-->','<!--s-->'+BAN())}catch(e){}return h}}catch(e){}
 })();
 
+/* ===== Мій день: планування навпаки ===== */
+(function(){
+const $q=s=>document.querySelector(s);
+function img(n,e){return `${ROOT}img/ob/emo/${n}-${e}.svg`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayKey(off){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function save(){try{saveWS()}catch(e){}}
+function M(){WS.rk=WS.rk||{};const m=WS.rk.day=WS.rk.day||{};
+ m.ritual=m.ritual||['Сніданок','Масаж','Зарядка або розтяжка','Вітаміни'];
+ m.habits=m.habits||[{n:'Вода',d:{}},{n:'Тренування',d:{}},{n:'Англійська',d:{}},{n:'1 відео для блогу',d:{}}];
+ m.learn=m.learn||[{t:'Англійська',it:[{t:'Present Perfect',x:0},{t:'Тест: часи',x:0},{t:'50 нових слів',x:0}]},{t:'UI/UX design',it:[{t:'Сітки і відступи',x:0},{t:'Типографіка',x:0}]}];
+ if(m.reserve==null)m.reserve=0;m.days=m.days||{};
+ const k=today();m.days[k]=m.days[k]||{focus:'',rit:{},b:{b1:'робота',b2:'робота',b3:'відпочинок'},pri:[],non:[],done:[],closed:0};return m}
+function D(){return M().days[today()]}
+const PRAISE=['Ого, ти це зробила!','Записала? Це вже перемога!','Ще одна справа в копилку!','Ліля полила сад 💧','Ти сьогодні в ударі!','Маленьке теж рахується!','Так тримати!'];
+const BL=[['ritual','Ранок','сніданок, тіло, фокус','konbi'],['b1','Блок 1','глибока робота','konbi'],['lunch','Обід і тренування','смачно поїсти і рухатись','lilia'],['b2','Блок 2','що хочу, те й роблю','ronbi'],['dinner','Вечеря і сім’я','готую, дім, близькі','lilia'],['b3','Блок 3','мій вибір на вечір','iskra']];
+const MODES=['робота','навчання','відпочинок','творчість'];
+let tab='day',el=null,toastT=null;
+function addDone(t,src){const d=D();d.done.push({t,src:src||'',ts:Date.now()});try{const g=obG();g.bonus=(g.bonus||0)+1}catch(e){}save();toast(PRAISE[Math.floor(Math.random()*PRAISE.length)])}
+function rmDone(t,src){const d=D();const i=d.done.findIndex(x=>x.t===t&&x.src===src);if(i>=0){d.done.splice(i,1);try{const g=obG();g.bonus=Math.max(0,(g.bonus||0)-1)}catch(e){}}save()}
+function toast(s){let t=$q('.od-toast');if(!t){t=document.createElement('div');t.className='od-toast';el.appendChild(t)}t.innerHTML=`<img src="${img(['lilia','ronbi','konbi','iskra'][Math.floor(Math.random()*4)],'yay')}" alt="">${esc(s)}`;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function css(){if(document.getElementById('obdaycss'))return;const s=document.createElement('style');s.id='obdaycss';s.textContent=`
+.od{--bg:#16141f;--card:rgba(255,255,255,.07);--ln:rgba(255,255,255,.12);--tx:#fff;--mu:#bdb4dd;--in:rgba(0,0,0,.25);position:fixed;inset:0;z-index:2147483100;background:radial-gradient(120% 70% at 50% 0%,#3a2a6e 0%,var(--bg) 60%);color:var(--tx);font-family:Onest,system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch}
+html.mg-day .od{--bg:#ffffff;--card:#fff;--ln:#f4f2fa;--tx:#16141f;--mu:#6b6480;--in:#ffffff;background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,var(--bg) 60%)}
+.od *{box-sizing:border-box}.od button{margin:0;min-height:0;line-height:1.2;text-transform:none;letter-spacing:0}.od .o-ck{min-width:28px;max-height:28px}.od input{margin:0;height:auto}.od button{font-family:Onest;cursor:pointer}
+.od .o-oh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px 18px 10px;background:inherit;backdrop-filter:blur(12px)}
+.od .o-oh b{flex:1;font-size:18px}.od .o-oh .o-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--tx);font-size:20px}
+.od .o-tabs{display:flex;gap:6px;overflow:auto;padding:0 18px 8px;scrollbar-width:none}.od .o-tabs::-webkit-scrollbar{display:none}
+.od .o-tabs button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:30px;padding:9px 15px;font:600 14px Onest}
+.od .o-tabs button.o-on{background:linear-gradient(90deg,#7350c0,#df0371);color:#fff;border-color:transparent}
+.od .o-w{max-width:620px;width:100%;margin:0 auto;padding:8px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.od h2{margin:6px 0 0;font-size:27px;line-height:1.15;font-weight:800}.od h2 em{font-style:normal;background:linear-gradient(90deg,#01c6fc,#df0371 60%,#df0371);-webkit-background-clip:text;background-clip:text;color:transparent}
+.od p.o-l{margin:0;color:var(--mu);font-size:14.5px;line-height:1.45}
+.od .o-cd{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px}
+.od .o-cd h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}.od .o-cd h3 small{margin-left:auto;color:var(--mu);font-weight:500;font-size:12.5px}
+.od .o-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--ln);font-size:15px}.od .o-row:first-of-type{border-top:0}
+.od .o-ck{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--mu);background:transparent;color:#fff;display:grid;place-items:center;font-size:16px;padding:0;transition:all .2s}
+.od .o-ck.o-on{background:#01c6fc;border-color:#01c6fc;transform:scale(1.08)}
+.od .o-row.o-dn span{text-decoration:line-through;opacity:.6}
+.od .o-row span{flex:1;line-height:1.3}.od .o-row .o-mv,.od .o-row .o-rm{border:0;background:transparent;color:var(--mu);font-size:15px;padding:4px 6px}
+.od .o-add{display:flex;gap:8px;margin-top:10px}.od .o-add input{flex:1;min-width:0;border:1px solid var(--ln);background:var(--in);color:var(--tx);border-radius:14px;padding:11px 12px;font:15px Onest}
+.od .o-add button{border:0;border-radius:14px;padding:0 16px;background:#7350c0;color:#fff;font:700 18px Onest}
+.od .o-focus{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#7350c0,#df0371 80%,#df0371);color:#fff;border-radius:24px;padding:14px}
+.od .o-focus img{width:64px;flex:none}.od .o-focus input{width:100%;border:0;border-radius:12px;padding:10px 12px;font:600 16px Onest;background:rgba(255,255,255,.18);color:#fff}.od .o-focus input::placeholder{color:rgba(255,255,255,.75)}
+.od .o-focus small{display:block;font-size:12px;opacity:.9;margin-bottom:6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.od .o-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.od .o-two{grid-template-columns:1fr}}
+.od .o-blk{display:flex;gap:12px;align-items:flex-start}.od .o-blk img{width:46px;flex:none;margin-top:2px}.od .o-blk .o-bb{flex:1;min-width:0}
+.od .o-blk b{font-size:15.5px}.od .o-blk small{display:block;color:var(--mu);font-size:12.5px;margin:1px 0 8px}
+.od .o-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.od .o-chips button{border:1px solid var(--ln);background:transparent;color:var(--tx);border-radius:20px;padding:6px 11px;font:600 12.5px Onest}.od .o-chips button.o-on{background:#ffb020;color:#16141f;border-color:#ffb020}
+.od .o-mini{font-size:13.5px;color:var(--mu);margin:4px 0 0}.od .o-mini i{font-style:normal;color:var(--tx)}
+.od .o-res{display:flex;align-items:center;gap:12px}.od .o-res .o-n{font-size:40px;font-weight:800;line-height:1;min-width:56px;text-align:center}.od .o-res button{width:44px;height:44px;border-radius:14px;border:0;background:var(--in);color:var(--tx);font:700 22px Onest}
+.od .o-big{font-size:64px;font-weight:800;line-height:1;background:linear-gradient(90deg,#01c6fc,#df0371 60%,#df0371);-webkit-background-clip:text;background-clip:text;color:transparent}
+.od .o-dl{display:flex;flex-direction:column;gap:6px}.od .o-dl div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--in);font-size:15px;line-height:1.3;animation:odin .4s both}
+.od .o-dl div i{font-style:normal;flex:none}.od .o-dl div small{margin-left:auto;color:var(--mu);font-size:11.5px;flex:none;padding-left:8px}
+@keyframes odin{from{opacity:0;transform:translateY(10px)}}
+.od .o-go{border:0;border-radius:40px;padding:17px;font:700 17px Onest;color:#fff;background:linear-gradient(90deg,#7350c0,#df0371 70%,#df0371);box-shadow:0 14px 30px -12px rgba(223,3,113,.55)}
+.od .o-hb{display:grid;grid-template-columns:1fr repeat(7,28px);gap:6px;align-items:center;font-size:14px;padding:8px 0;border-top:1px solid var(--ln)}.od .o-hb:first-of-type{border-top:0}
+.od .o-hb button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--ln);background:transparent;padding:0}.od .o-hb button.o-on{background:#7bd389;border-color:#7bd389}.od .o-hb button.o-td{border-color:var(--mu)}
+.od .o-hd{display:grid;grid-template-columns:1fr repeat(7,28px);gap:6px;font-size:11px;color:var(--mu);text-align:center}.od .o-hd span:first-child{text-align:left}
+.od .o-streak{color:#df0371;font-weight:700;font-size:12px;margin-left:6px}
+.od .o-lp{height:10px;border-radius:6px;background:var(--in);overflow:hidden;margin:2px 0 8px}.od .o-lp i{display:block;height:100%;background:linear-gradient(90deg,#01c6fc,#7350c0);transition:width .4s}
+.od .o-lt{transition:all .3s}.od .o-lt.o-dn span{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#df0371}
+.od-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px) scale(.9);opacity:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;color:#16141f;font:700 15px Onest;padding:8px 18px 8px 8px;border-radius:40px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transition:all .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.od-toast img{width:40px;height:40px}.od-toast.o-on{opacity:1;transform:translate(-50%,0) scale(1)}
+.odc{position:fixed;width:10px;height:14px;border-radius:3px;z-index:6;pointer-events:none;animation:odcf 1.6s ease-in forwards}
+@keyframes odcf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),110vh) rotate(720deg);opacity:.4}}
+.obdayb{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:22px;text-align:left;color:#16141f;background:linear-gradient(120deg,#ffb020,#ffd6e6 80%);font-family:Onest;box-shadow:0 18px 34px -18px rgba(223,3,113,.6)}
+.obdayb img{width:58px;height:58px;flex:none}.obdayb b{display:block;font-size:16px;font-weight:700}.obdayb small{display:block;font-size:12.5px;margin-top:2px;line-height:1.3;opacity:.85}.obdayb em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:#16141f;color:#ffb020;padding:3px 8px;border-radius:20px;margin-bottom:4px;display:inline-block}
+`;document.head.appendChild(s)}
+function list(arr,key){return arr.map((x,i)=>`<div class="o-row ${x.x?'o-dn':''}"><button class="o-ck ${x.x?'o-on':''}" data-odt="${key}:${i}" aria-label="Готово">${x.x?'✓':''}</button><span>${esc(x.t)}</span><button class="o-mv" data-odmv="${key}:${i}" aria-label="Перенести">⇄</button><button class="o-rm" data-odrm="${key}:${i}" aria-label="Видалити">×</button></div>`).join('')}
+function vDay(){const m=M(),d=D();const nd=d.done.length;
+ return `<h2>Плануй <em>навпаки</em></h2><p class="o-l">Не розписуй день по хвилинах. Обери фокус, роби, а ввечері подивись, скільки ти встигла. Кожна справа, навіть маленька, рахується!</p>
+ <div class="o-focus"><img src="${img('konbi','happy')}" alt=""><div style="flex:1"><small>Фокус дня</small><input id="odfocus" value="${esc(d.focus)}" placeholder="Який проєкт сьогодні головний?"></div></div>
+ <div class="o-two"><div class="o-cd"><h3>🔥 Пріоритет<small>${d.pri.filter(x=>x.x).length}/${d.pri.length}</small></h3>${list(d.pri,'pri')||'<p class="o-mini">Що важливо саме сьогодні?</p>'}<div class="o-add"><input id="odpri" placeholder="Додати пріоритет"><button data-odadd="pri">+</button></div></div>
+ <div class="o-cd"><h3>🌿 Не пріоритет<small>${d.non.filter(x=>x.x).length}/${d.non.length}</small></h3>${list(d.non,'non')||'<p class="o-mini">Що можна зробити, якщо буде настрій</p>'}<div class="o-add"><input id="odnon" placeholder="Додати справу"><button data-odadd="non">+</button></div></div></div>
+ ${BL.map(([k,n,s,c])=>{const own=d.done.filter(x=>x.src===k);return `<div class="o-cd o-blk"><img src="${img(c,'happy')}" alt=""><div class="o-bb"><b>${n}</b><small>${s}</small>
+  ${k==='ritual'?m.ritual.map((r,i)=>`<div class="o-row ${d.rit[i]?'o-dn':''}"><button class="o-ck ${d.rit[i]?'o-on':''}" data-odrit="${i}">${d.rit[i]?'✓':''}</button><span>${esc(r)}</span></div>`).join(''):''}
+  ${['b1','b2','b3'].includes(k)?`<div class="o-chips">${MODES.map(x=>`<button class="${d.b[k]===x?'o-on':''}" data-odmode="${k}:${x}">${x}</button>`).join('')}</div>`:''}
+  ${own.length?`<p class="o-mini">Встигла: ${own.map(x=>'<i>'+esc(x.t)+'</i>').join(', ')}</p>`:''}
+  <div class="o-add"><input id="odb_${k}" placeholder="${k==='ritual'?'Ще щось зробила вранці?':'Що встигла в цьому блоці?'}"><button data-odblk="${k}">+</button></div></div></div>`}).join('')}
+ <div class="o-cd"><h3>🎬 Відео в запасі</h3><div class="o-res"><button data-odres="-1">−</button><div class="o-n">${m.reserve}</div><button data-odres="1">+</button><p class="o-l" style="flex:1">${m.reserve>=5?'Ти захищена! Навіть якщо треба буде цілий день лежати, блог не зупиниться':m.reserve>0?'Добре! Ще кілька відео, і можна спокійно відпочивати':'Зніми хоча б одне відео наперед на день, коли не буде сил'}</p></div></div>
+ <button class="o-go" data-odtab="eve">Подивитись, що я встигла (${nd})</button>`}
+function vEve(){const d=D();const n=d.done.length;const ch=n>=10?'yay':n>=4?'happy':n>0?'calm':'think';
+ const msg=n>=15?'Та це ж цілий бізнес за один день!':n>=8?'Неймовірний день! Подивись, скільки всього!':n>=3?'Ти зробила більше, ніж думаєш!':n>0?'Кожен крок рахується, і цей теж!':'Сьогодні ще нічого не записано. Додай навіть найменшу справу';
+ return `<div style="display:flex;align-items:flex-end;gap:12px"><div style="flex:1"><h2>Що я сьогодні <em>встигла</em></h2><p class="o-l">${msg}</p></div><img src="${img('lilia',ch)}" alt="" style="width:110px"></div>
+ <div class="o-cd" style="display:flex;align-items:center;gap:14px"><div class="o-big">${n}</div><div><b style="font-size:16px">${n===1?'справа':n>=2&&n<=4?'справи':'справ'} за сьогодні</b><p class="o-mini">+${n} 💧 для твого саду</p></div></div>
+ <div class="o-dl">${d.done.slice().reverse().map(x=>`<div><i>✅</i><span>${esc(x.t)}</span><small>${new Date(x.ts).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}</div>
+ <div class="o-add"><input id="odextra" placeholder="Ще щось зробила? Навіть дрібниця!"><button data-odextra>+</button></div>
+ <button class="o-go" data-odclose>${d.closed?'День закрито, ти молодець! 🎉':'Закрити день і порадіти'}</button>
+ ${weekStrip()}`}
+function weekStrip(){const m=M();let h='';for(let i=-6;i<=0;i++){const k=dayKey(i),dd=m.days[k],n=dd?dd.done.length:0;h+=`<div style="text-align:center;flex:1"><div style="height:70px;display:flex;align-items:flex-end;justify-content:center"><i style="display:block;width:70%;border-radius:8px;background:${i===0?'linear-gradient(180deg,#df0371,#7350c0)':'#7350c0'};height:${Math.max(4,Math.min(70,n*6))}px;opacity:${i===0?1:.6}"></i></div><small style="font-size:11px;color:var(--mu)">${n}</small></div>`}
+ return `<div class="o-cd"><h3>📈 Мій тиждень<small>справ за день</small></h3><div style="display:flex;gap:4px">${h}</div></div>`}
+function vHab(){const m=M();const days=[];for(let i=-6;i<=0;i++)days.push(dayKey(i));const wd=['нд','пн','вт','ср','чт','пт','сб'];
+ const streak=h=>{let s=0,i=h.d[dayKey(0)]?0:-1;while(h.d[dayKey(i)]&&s<999){s++;i--}return s};
+ return `<h2>Мої <em>звички</em></h2><p class="o-l">Відмічай звички щодня і дивись, як росте серія. Кожна галочка теж потрапляє в список «Що я сьогодні встигла»</p>
+ <div class="o-cd"><div class="o-hd"><span></span>${days.map(k=>`<span>${wd[new Date(k+'T12:00').getDay()]}</span>`).join('')}</div>
+ ${m.habits.map((h,i)=>`<div class="o-hb"><span>${esc(h.n)}${streak(h)?`<span class="o-streak">🔥${streak(h)}</span>`:''}</span>${days.map(k=>`<button class="${h.d[k]?'o-on':''} ${k===today()?'o-td':''}" data-odhab="${i}:${k}" aria-label="${esc(h.n)} ${k}"></button>`).join('')}</div>`).join('')}
+ <div class="o-add"><input id="odhabn" placeholder="Нова звичка"><button data-odhabadd>+</button></div></div>`}
+function vLearn(){const m=M();
+ return `<h2>Списки, які <em>закреслюєш</em></h2><p class="o-l">Як роздруковані листи з темами: просто закреслюй, що пройшла. Швидкість залежить тільки від тебе!</p>
+ ${m.learn.map((L,li)=>{const dn=L.it.filter(x=>x.x).length;return `<div class="o-cd"><h3>📚 ${esc(L.t)}<small>${dn}/${L.it.length}</small></h3><div class="o-lp"><i style="width:${L.it.length?dn/L.it.length*100:0}%"></i></div>
+  ${L.it.map((x,i)=>`<div class="o-row o-lt ${x.x?'o-dn':''}"><button class="o-ck ${x.x?'o-on':''}" data-odlrn="${li}:${i}">${x.x?'✓':''}</button><span>${esc(x.t)}</span></div>`).join('')}
+  <div class="o-add"><input id="odli_${li}" placeholder="Додати тему або тест"><button data-odliadd="${li}">+</button></div></div>`}).join('')}
+ <div class="o-add"><input id="odlnew" placeholder="Новий напрям навчання"><button data-odlnew>+</button></div>`}
+function render(){if(!el)return;const y=el.scrollTop;
+ el.innerHTML=`<div class="o-oh"><b>Мій день · ${new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</b><button class="o-x" data-odx aria-label="Закрити">×</button></div>
+ <div class="o-tabs">${[['day','☀️ День'],['eve','🌙 Що я встигла'],['hab','🔥 Звички'],['lrn','📚 Навчання']].map(([k,n])=>`<button class="${tab===k?'o-on':''}" data-odtab="${k}">${n}</button>`).join('')}</div>
+ <div class="o-w">${tab==='day'?vDay():tab==='eve'?vEve():tab==='hab'?vHab():vLearn()}</div>`;el.scrollTop=y}
+function confetti(){const C=['#ffb020','#df0371','#01c6fc','#df0371','#7bd389','#c9b8f5'];for(let i=0;i<40;i++){const c=document.createElement('i');c.className='odc';c.style.left=(10+Math.random()*80)+'vw';c.style.top=(-5-Math.random()*20)+'vh';c.style.background=C[i%C.length];c.style.setProperty('--dx',(Math.random()*120-60)+'px');c.style.animationDelay=(Math.random()*.4)+'s';el.appendChild(c);setTimeout(()=>c.remove(),2200)}}
+function open(t){css();close();if(t)tab=t;el=document.createElement('div');el.className='od';el.setAttribute('role','dialog');el.setAttribute('aria-label','Мій день');document.body.appendChild(el);render()}
+function close(){document.querySelectorAll('.od').forEach(e=>e.remove());el=null;try{if(typeof renderApp==='function')renderApp()}catch(e){}}
+function val(id){const i=document.getElementById(id);const v=i?i.value.trim():'';return v}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-obday]')){e.preventDefault();open('day');return}
+ if(!t.closest('.od'))return;const m=M(),d=D();let b;
+ if(t.closest('[data-odx]')){close();return}
+ if(b=t.closest('[data-odtab]')){tab=b.dataset.odtab;render();el.scrollTop=0;return}
+ if(b=t.closest('[data-odadd]')){const k=b.dataset.odadd,v=val('od'+k);if(!v)return;d[k].push({t:v,x:0});save();render();return}
+ if(b=t.closest('[data-odt]')){const [k,i]=b.dataset.odt.split(':');const x=d[k][+i];x.x=x.x?0:1;if(x.x)addDone(x.t,k);else rmDone(x.t,k);save();render();return}
+ if(b=t.closest('[data-odmv]')){const [k,i]=b.dataset.odmv.split(':');const x=d[k].splice(+i,1)[0];d[k==='pri'?'non':'pri'].push(x);save();render();return}
+ if(b=t.closest('[data-odrm]')){const [k,i]=b.dataset.odrm.split(':');const x=d[k].splice(+i,1)[0];if(x&&x.x)rmDone(x.t,k);save();render();return}
+ if(b=t.closest('[data-odrit]')){const i=+b.dataset.odrit;d.rit[i]=d.rit[i]?0:1;if(d.rit[i])addDone(m.ritual[i],'ritual');else rmDone(m.ritual[i],'ritual');render();return}
+ if(b=t.closest('[data-odmode]')){const [k,v]=b.dataset.odmode.split(':');d.b[k]=v;save();render();return}
+ if(b=t.closest('[data-odblk]')){const k=b.dataset.odblk,v=val('odb_'+k);if(!v)return;addDone(v,k);render();return}
+ if(b=t.closest('[data-odres]')){m.reserve=Math.max(0,m.reserve+ +b.dataset.odres);save();if(+b.dataset.odres>0)toast('Ще одне відео в запасі!');render();return}
+ if(t.closest('[data-odextra]')){const v=val('odextra');if(!v)return;addDone(v,'extra');render();return}
+ if(t.closest('[data-odclose]')){d.closed=1;save();confetti();toast(d.done.length?`${d.done.length} справ! Ти неймовірна!`:'Завтра буде новий день!');render();return}
+ if(b=t.closest('[data-odhab]')){const [i,k]=b.dataset.odhab.split(':');const h=m.habits[+i];h.d[k]=h.d[k]?0:1;if(k===today()){if(h.d[k])addDone(h.n,'habit');else rmDone(h.n,'habit')}save();render();return}
+ if(t.closest('[data-odhabadd]')){const v=val('odhabn');if(!v)return;m.habits.push({n:v,d:{}});save();render();return}
+ if(b=t.closest('[data-odlrn]')){const [li,i]=b.dataset.odlrn.split(':');const L=m.learn[+li],x=L.it[+i];x.x=x.x?0:1;if(x.x)addDone(L.t+': '+x.t,'learn');else rmDone(L.t+': '+x.t,'learn');save();render();return}
+ if(b=t.closest('[data-odliadd]')){const li=+b.dataset.odliadd,v=val('odli_'+li);if(!v)return;m.learn[li].it.push({t:v,x:0});save();render();return}
+ if(t.closest('[data-odlnew]')){const v=val('odlnew');if(!v)return;m.learn.push({t:v,it:[]});save();render();return}
+});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='odfocus'){D().focus=e.target.value.trim();save()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.closest||!e.target.closest('.od .add'))return;e.preventDefault();const btn=e.target.parentElement.querySelector('button');btn&&btn.click()});
+window.obDay={open,close};
+const BAN=()=>{let n=0;try{n=D().done.length}catch(e){}return `<button class="obdayb" data-obday><img src="${img('lilia','yay')}" alt=""><span><em>НОВИНКА</em><b>Мій день: плануй навпаки</b><small>${n?`Сьогодні ти вже встигла ${n} ${n===1?'справу':n<5?'справи':'справ'}! Подивись список`:'Обери фокус, роби, а ввечері подивись, скільки всього встигла'}</small></span></button>`};
+try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf('<button class="obtrn"');h=i>=0?h.slice(0,i)+BAN()+h.slice(i):BAN()+h}catch(e){}return h}}catch(e){}
+})();
+
 /* ---------- події робочого простору ---------- */
 try{const v=localStorage.getItem('mos_view'),sc=localStorage.getItem('mos_scope');if(v)S.view=v;if(sc)S.scope=sc}catch(e){}
 if(!S.view)S.view='today';if(S.view.startsWith('m:'))S.mod=S.view.slice(2);if(!S.scope)S.scope='all';
