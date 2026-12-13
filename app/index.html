@@ -4738,7 +4738,8 @@ function obSave(s){RKS();const mods=['plan','ideas','learn','clients','club','st
 rkSetup=function(force){obSetup(force)};
 
 /* ===== AI-ПОМІЧНИК: персонаж, який розмовляє ===== */
-window.OB_AI_URL=window.OB_AI_URL||'';/* сюди підставиться адреса Edge Function, коли її розгорнуть */
+window.obAIHeaders=async function(){const h={'content-type':'application/json'};try{const r=await sb.auth.getSession();const t=r&&r.data&&r.data.session&&r.data.session.access_token;if(t)h.authorization='Bearer '+t}catch(e){}return h};
+window.OB_AI_URL=window.OB_AI_URL||'https://yqhxcuklszarjukytzhj.supabase.co/functions/v1/ai';/* сюди підставиться адреса Edge Function, коли її розгорнуть */
 const OBRD=[
  ['brief','Розпаковка','Ти вже робила розпаковку: хто ти, що продаєш і чому люди мають обрати саме тебе?','m:brief','brief'],
  ['persona','Портрет клієнта','Ти знаєш свого клієнта: що в нього болить, чого він хоче і в яких ситуаціях впізнає себе?','m:persona','persona'],
@@ -4814,7 +4815,7 @@ const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null,force
  async function send(t){if(busy)return;ui();add('me',esc(t));const q=t.toLowerCase();busy=true;try{
   if(flow&&flow.k==='unp'){const p=cur();flow.a[UNP[flow.i][0]]=t;flow.i++;if(flow.i<UNP.length){await say(UNP[flow.i][1])}else{if(p){ensure(p);Object.keys(flow.a).forEach(k=>{p.f[k]=flow.a[k]});save(p)}flow=null;await say('Дякую! Розпаковка готова'+(p?' і записана в «Бриф і розпаковка»':'')+'. З цього я вже бачу теми для блогу. Склати стратегію?',`<button data-obgo="m:brief">Відкрити розпаковку</button>`);box.querySelector('.obc-c').innerHTML='<button data-t="Склади мені стратегію">Склади мені стратегію</button>'}return}
   if(window.obAI&&obAI.ready()&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const tx=await obAI.chat(ch&&ch.name,pf(),hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')})));if(tx){await say(esc(tx).replace(/\n/g,'<br>'));return}}catch(e){}}
-  if(window.OB_AI_URL&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const r=await fetch(OB_AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({char:ch&&ch.id,view:S.view,profile:pf(),plan:WS.rk.plan,messages:hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')}))})});const j=await r.json();if(j&&j.text){await say(esc(j.text).replace(/\n/g,'<br>'));return}}catch(e){}}
+  if(window.OB_AI_URL&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const r=await fetch(OB_AI_URL,{method:'POST',headers:await obAIHeaders(),body:JSON.stringify({char:ch&&ch.id,view:S.view,profile:pf(),plan:WS.rk.plan,messages:hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')}))})});const j=await r.json();if(j&&j.text){await say(esc(j.text).replace(/\n/g,'<br>'));return}if(j&&j.error&&r.status===429){await say(esc(j.error));return}}catch(e){}}
   if(/стратег/.test(q)){const st=strategy();await say(`Склала стратегію з того, що ти розповіла про себе. Подивись і поправ, якщо щось не так`);await say(stratHTML(st),`<button data-obdo="strat-save">Записати в конструктор</button>`);await say('Це базова стратегія з твоєї анкети. Хочеш детальнішу? Пройди короткий тест: я подивлюсь, що в тебе вже готово (розпаковка, аналіз клієнта, конкуренти), і складу маршрут, що зробити далі',`<button data-obdo="rd-start">Пройти тест</button><button data-obdo="rd-later">Пізніше</button>`);return}
   if(/тест готов|маршрут|детальн/.test(q)){await rdStart();return}
   if(/розпаков/.test(q)){flow={k:'unp',i:0,a:{}};await say('Зробимо розпаковку разом! П’ять питань, можна відповідати голосом. '+UNP[0][1]);return}
@@ -5619,7 +5620,8 @@ const PROV={
 function cfg(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
 function setCfg(c){try{localStorage.setItem(LS,JSON.stringify(c))}catch(e){}}
 function ready(){const c=cfg();return !!(c.p&&c.key&&(c.p!=='custom'||c.url))}
-async function call(system,messages,max){const c=cfg();if(!ready())throw new Error('Спочатку підключи свою нейронку');
+async function server(char,messages,long){if(!window.OB_AI_URL)throw new Error('Помічники ще не підключені');const r=await fetch(OB_AI_URL,{method:'POST',headers:await obAIHeaders(),body:JSON.stringify({char,messages,task:long?'long':'',profile:(()=>{try{return WS.prof}catch(e){return{}}})()})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.text)throw new Error(j.error||'Помічник зараз не відповідає');return j.text}
+async function call(system,messages,max,char){const c=cfg();if(!ready())return server(char||'olivchyk',messages,(max||0)>1000);
  const model=c.model||PROV[c.p].m;max=max||1500;let r,j;
  if(c.p==='claude'){r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'},body:JSON.stringify({model,max_tokens:max,system,messages})});j=await r.json();if(j.error)throw new Error(j.error.message);return (j.content||[]).map(x=>x.text||'').join('')}
  if(c.p==='gemini'){r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(c.key)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:messages.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:max}})});j=await r.json();if(j.error)throw new Error(j.error.message);return ((j.candidates||[])[0]?.content?.parts||[]).map(x=>x.text||'').join('')}
@@ -5663,15 +5665,16 @@ function vAI(){const c=cfg(),p=c.p||'';
  <div class="oai-s">🔒 Ключ зберігається тільки на цьому пристрої і йде напряму в твою нейронку. Ми його не бачимо і нікуди не відправляємо. Оплата за запити йде з твого акаунта нейронки</div>
  <button class="oai-go" data-oasave ${busy?'disabled':''}>${busy?'Перевіряю…':'Підключити і перевірити'}</button>
  ${ready()?'<button class="oai-sm" data-oaoff style="background:#f4f2fa;color:#16141f">Відключити</button>':''}`:''}</div>`}
+function who(){return ready()?`<p class="l" style="font-size:13px">Працює через твою нейронку: ${esc(PROV[cfg().p].n)}</p>`:'<p class="l" style="font-size:13px">Працює з помічником Олівчиком. Хочеш більше відповідей? Підключи свою нейронку у вкладці «Моя нейронка»</p>'}
 function vDesign(){return `<h2>Дизайн <em style="font-style:normal">каруселі</em></h2><p class="l">Опиши тему, і нейронка напише слайди, а ob.content одразу збере їх у картинки 1080×1350, готові для Instagram</p>
  <div class="oai-c"><label>Про що карусель?</label><textarea id="oatopic" placeholder="Наприклад: 5 ідей для рілс, якщо в тебе РДУГ і немає сил">${esc(sessionStorage.getItem('oatopic')||'')}</textarea>
  <label>Кольори</label><div class="oai-th">${THEMES.map((t,i)=>`<button class="${theme===i?'on':''}" style="background:linear-gradient(135deg,${t[0]},${t[1]})" data-oath="${i}" aria-label="Тема ${i+1}"></button>`).join('')}</div>
- <button class="oai-go" data-oadesign ${busy||!ready()?'disabled':''}>${busy?'Нейронка думає…':ready()?'Створити карусель':'Спочатку підключи нейронку'}</button></div>
+ ${who()}<button class="oai-go" data-oadesign ${busy?'disabled':''}>${busy?'Думаю…':'Створити карусель'}</button></div>
  ${slides.length?`<div class="oai-c"><div class="oai-sl" id="oasl"></div><button class="oai-go" data-oadl>Завантажити всі слайди</button></div>`:''}`}
 function vCut(){return `<h2>Монтаж <em style="font-style:normal">з нейронкою</em></h2><p class="l">Встав текст свого відео, і нейронка скаже, що вирізати, де поставити великі слова на екрані, переходи і обкладинку. Залишається тільки змонтувати в CapCut</p>
  <div class="oai-c"><label>Текст відео (розшифровка)</label><textarea id="oatr" placeholder="Встав сюди все, що ти сказала у відео">${esc(sessionStorage.getItem('oatr')||'')}</textarea>
  <label>Скільки має тривати рілс?</label><select id="oalen"><option>до 30 секунд</option><option selected>30–40 секунд</option><option>до 60 секунд</option></select>
- <button class="oai-go" data-oacut ${busy||!ready()?'disabled':''}>${busy?'Нейронка монтує…':ready()?'Отримати план монтажу':'Спочатку підключи нейронку'}</button></div>
+ ${who()}<button class="oai-go" data-oacut ${busy?'disabled':''}>${busy?'Монтую план…':'Отримати план монтажу'}</button></div>
  ${cut?`<div class="oai-c"><div class="oai-out">${esc(cut)}</div><button class="oai-sm" data-oacopy>Скопіювати план</button></div>`:''}`}
 function render(){if(!el)return;const y=el.scrollTop;
  el.innerHTML=`<div class="oai-h"><b>Студія<em>БЕТА</em></b><button class="oai-x" data-oax aria-label="Закрити">×</button></div>
@@ -5711,7 +5714,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if(t.closest('[data-oacopy]')){try{await navigator.clipboard.writeText(cut);alert0('Скопійовано!')}catch(err){alert0('Виділи текст і скопіюй вручну')}return}
 });
 window.obAI={ready,chat,call,open,close};
-const BAN=()=>`<button class="obaib" data-obai="${ready()?'design':'ai'}"><img src="${img('ronbi','yay')}" alt=""><span><em>БЕТА</em><b>Студія: дизайн і монтаж з AI</b><small>${ready()?'Твоя нейронка підключена. Створи карусель або план монтажу':'Підключи Claude, ChatGPT чи будь-яку свою нейронку'}</small></span></button>`;
+const BAN=()=>`<button class="obaib" data-obai="design"><img src="${img('ronbi','yay')}" alt=""><span><em>БЕТА</em><b>Студія: дизайн і монтаж з AI</b><small>${ready()?'Твоя нейронка підключена. Створи карусель або план монтажу':'Карусель і план монтажу з помічниками або твоєю нейронкою'}</small></span></button>`;
 try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf('<button class="obtrn"');h=i>=0?h.slice(0,i)+BAN()+h.slice(i):h+BAN()}catch(e){}return h}}catch(e){}
 })();
 
