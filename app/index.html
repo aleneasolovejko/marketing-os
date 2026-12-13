@@ -4758,7 +4758,7 @@ const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null,force
  const pf=()=>(WS.rk&&WS.rk.profile)||{};
  const P=()=>{const p=pf();return {who:p.who||'твоя творча справа',prod:p.product||'твій продукт',aud:p.aud||'твої люди',goal:p.goal||'стабільні заявки з блогу'}};
  function chips(v){v=v||S.view||'today';const st=v.startsWith('m:')||['projects','leads'].includes(v);
-  if(st)return ['Склади мені стратегію','Зроби розпаковку зі мною','Заповни цей розділ за мене'];
+  if(st)return ['Склади мені стратегію','Зроби розпаковку зі мною','Допоможи заповнити розділ'];
   if(['ideas','board','mind','plan','feed','texts','m:scripts','tpl'].includes(v))return ['Дай 5 ідей для рілс','Напиши сценарій рілс','Зроби контент-план на тиждень'];
   if(['garden','habits','planner','tasks','focus'].includes(v))return ['Розклади мій день','Дай один маленький крок','Як заробити більше крапель?'];
   if(v==='diary')return ['Мені страшно проявлятися','Не хочу нічого робити','Похвали мене за тиждень'];
@@ -4778,7 +4778,7 @@ const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null,force
  function say(html,acts){return new Promise(res=>{const m=box.querySelector('.obc-m'),t=document.createElement('div');t.className='msg ai typing';t.innerHTML='<i></i><i></i><i></i>';m.appendChild(t);m.scrollTop=m.scrollHeight;box.classList.add('talk');
   const plain=html.replace(/<[^>]+>/g,'').length;setTimeout(()=>{t.remove();add('ai',html+(acts?`<div class="acts">${acts}</div>`:''));setTimeout(()=>box.classList.remove('talk'),Math.min(3500,500+plain*18));res()},Math.min(1400,350+plain*4))})}
  function open(first,cs){if(!keep)force=null;keep=false;ui();head();box.classList.add('on');if(cs)box.querySelector('.obc-c').innerHTML=cs.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
-  if(first)say(first);else if(!box.querySelector('.msg'))say(`Привіт! Я ${ch.n}, у команді відповідаю за ${ch.r}. Напиши або надиктуй, що треба, і я зроблю це разом з тобою!`)}
+  if(first)say(first);else if(!box.querySelector('.msg'))say(`Привіт! Я ${ch.n}, моя роль у команді: ${ch.r}. Напиши або надиктуй, що треба, і я зроблю це разом з тобою!`)}
  /* ---- генератори без зовнішнього AI ---- */
  function strategy(){const x=P();const rub=[['Історії','як ти прийшла до своєї справи, помилки, переломні моменти'],['Процес','як народжується твоя робота, бекстейдж'],['Користь','поради для моєї аудиторії, відповіді на часті питання'],['Результати','роботи, відгуки, до і після'],['Продаж','м’які запрошення на мій продукт']];
   return {pos:`Хто я: ${x.who}. Для кого я працюю: ${x.aud}. Що я пропоную: ${x.prod}. Веду блог без нудних правил і з живими історіями`,
@@ -4814,17 +4814,47 @@ const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null,force
   if(a==='ideas-save'){RKS();ideas().forEach(t=>WS.rk.board.unshift({id:uid(),t:t,u:'',c:'#ffb020',img:'',tags:['ідея'],d:today()}));try{saveWS()}catch(e){}say('Усі 5 ідей на дошці натхнення!',`<button data-obgo="board">Відкрити дошку</button>`)}
   if(a==='day-save'){const td=today();wsx();(el.dataset.items||'').split('|').filter(Boolean).forEach((t,i)=>{WS.dplan[td]=WS.dplan[td]||[];WS.dplan[td].push({id:wid('b'),t:String(10+i*2).padStart(2,'0')+':00',title:t})});try{saveWS()}catch(e){}say('Розклала! Почни з першого пункту, решта почекає',`<button data-obgo="today">На головну</button>`)}
   el.closest('.acts')&&el.closest('.acts').querySelectorAll('button[data-obdo]').forEach(b=>b.disabled=true)}
+ function setOpts(arr){const c=box&&box.querySelector('.obc-c');if(!c)return;c.innerHTML=(arr||[]).map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')+(arr&&arr.length&&flow&&flow.k==='clar'?'<small class="obc-own">або напиши свою відповідь</small>':'')}
+ function aiText(tx){let opts=[];tx=String(tx).replace(/(^|\n)\s*Варіанти\s*:\s*(.+)\s*$/i,(m,a,b)=>{opts=b.split('|').map(x=>x.trim().replace(/[.]+$/,'')).filter(Boolean).slice(0,5);return ''}).trim();return {html:esc(tx).replace(/\n/g,'<br>'),opts}}
+ const TIMEN={'2-3 години':2,'5 годин':3,'10+ годин':5};
+ const CLAR={
+  strat:()=>{const p=pf();return [['who','Почнемо з тебе. Про що твій блог і чим ти займаєшся?',[p.who&&('Як в анкеті: '+p.who),'Я експертка і продаю послуги','Я творча людина і продаю свої роботи','Я тільки починаю блог'].filter(Boolean)],
+   ['aud','Для кого ти створюєш контент? Хто твоя людина?',[p.aud&&('Як в анкеті: '+p.aud),'Жінки, які хочуть змін у житті','Підприємці й експерти','Творчі люди, як я'].filter(Boolean)],
+   ['product','Що ти хочеш продавати через блог?',[p.product&&('Як в анкеті: '+p.product),'Консультації','Курс або навчання','Свої роботи чи товари'].filter(Boolean)],
+   ['goal','Що для тебе зараз найважливіше?',['Заявки на мої послуги','Продаж курсу чи продукту','Нові люди й охоплення']],
+   ['time','Скільки часу на тиждень реально є на контент?',['2-3 години','5 годин','10+ годин']]]},
+  plan:()=>[['goal','Яка мета цього тижня?',['Прогріти до продажу','Нові підписники','Показати експертність']],['time','Скільки дописів реально зробити за тиждень?',['2-3 години','5 годин','10+ годин']]],
+  ideas:()=>[['ifor','Для чого потрібні ідеї?',['Охоплення і нові люди','Прогрів до покупки','Особисті, щоб довіряли']],['fmt','Який формат?',['Рілс','Каруселі','Сторіс']]],
+  script:()=>[['topic','Про що буде рілс? Напиши тему або обери',ideas().slice(0,3)],['aim','Що має зробити глядач після відео?',['Написати мені в директ','Підписатися','Зберегти і поділитися']]],
+  fill:()=>CLAR.strat().slice(0,4)};
+ function clean(v){v=String(v).replace(/^Як в анкеті:\s*/,'').trim();return /^[А-ЯІЇЄҐA-Z][а-яіїєґa-z’' ]/.test(v)&&!/^[А-ЯІЇЄҐA-Z]{2}/.test(v)?v[0].toLowerCase()+v.slice(1):v}
+ async function clarStart(task,intro){const qs=CLAR[task]();flow={k:'clar',task,qs,i:0,a:{}};await say(intro+'<br><br><b>'+esc(qs[0][1])+'</b>');setOpts(qs[0][2])}
+ async function clarDone(){const f=flow;flow=null;const a=f.a;RKS();WS.rk.profile=WS.rk.profile||{};const pr=WS.rk.profile;
+  ['who','aud','product','goal'].forEach(k=>{if(a[k])pr[k]=clean(a[k])});try{saveWS()}catch(e){}
+  const n=TIMEN[a.time];if(n){WS.rk.plan=WS.rk.plan||[];let g=WS.rk.plan.find(x=>x.t==='Публікації');if(!g){g={t:'Публікації',per:'week',n};WS.rk.plan.push(g)}else g.n=n}
+  setOpts(chips());
+  if(f.task==='strat'){const st=strategy();await say('Дякую, тепер я розумію тебе краще! Ось стратегія саме під твої відповіді. Подивись і поправ, якщо щось не так');await say(stratHTML(st),`<button data-obdo="strat-save">Записати в конструктор</button>`);await say('Хочеш ще глибше? Пройди короткий тест: я подивлюсь, що в тебе вже готово, і складу маршрут, що зробити далі',`<button data-obdo="rd-start">Пройти тест</button><button data-obdo="rd-later">Пізніше</button>`);return}
+  if(f.task==='plan'){const w=weekPlan();await say(`Мета тижня: <b>${esc(clean(a.goal||''))}</b>. Ось план публікацій під твої рубрики:<ul>${w.map(x=>`<li><b>${x.date.slice(8)}.${x.date.slice(5,7)}</b> ${esc(x.title)}</li>`).join('')}</ul>`,`<button data-obdo="plan-save">Додати в мій план</button>`);return}
+  if(f.task==='ideas'){await say(`Тримай 5 ідей (${esc(a.fmt||'рілс').toLowerCase()}, ${esc(a.ifor||'').toLowerCase()}):<ol>${ideas().map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`,`<button data-obdo="ideas-save">Зберегти на дошку</button>`);return}
+  if(f.task==='script'){await say(`<div class="doc"><h4>Сценарій рілс: ${esc(clean(a.topic||''))}</h4><p><b>Хук (перші 2 секунди).</b> Почни з думки, яка зачепить: «А ти теж так робиш?» і покажи ситуацію з теми</p><p><b>Ситуативка.</b> Коротко сцена, в якій глядач впізнає себе, і його справжні думки в цей момент</p><p><b>Поворот.</b> Що ти робиш інакше і чому це працює</p><p><b>Користь.</b> Одна порада, яку можна застосувати вже сьогодні</p><p><b>Заклик.</b> ${esc(a.aim==='Підписатися'?'Підпишись, тут буде ще більше таких порад':a.aim==='Зберегти і поділитися'?'Збережи, щоб не загубити, і надішли подрузі':'Напиши мені в директ слово «ХОЧУ», і я розповім, як це буде в тебе')}</p></div>`,`<button data-obgo="m:scripts">Відкрити сценарії</button>`);return}
+  if(f.task==='fill'){const ok=fillProject(strategy());await say(ok?'Заповнила порожні поля твоїми відповідями. Перевір і поправ своїми словами, якщо треба':'Створи спершу проєкт «Мій блог», і я заповню розділ твоїми відповідями',ok?'':`<button data-obgo="projects">Створити проєкт</button>`);if(ok)setTimeout(()=>{try{renderApp()}catch(e){}},400);return}}
  const UNP=[['past','Звідки ти прийшла у свою справу? Який був переломний момент?'],['present','Що ти цінуєш у своїй роботі і що тебе бісить у твоїй ніші?'],['future','Ким ти бачиш свій бренд через рік?'],['triggers','Про що ти можеш говорити годинами, бо «закипаєш»?'],['broad','Яка широка тема тобі близька поза роботою? Подорожі, материнство, психологія…']];
  async function send(t){if(busy)return;ui();add('me',esc(t));const q=t.toLowerCase();busy=true;try{
+  if(flow&&flow.k==='clar'){const Q=flow.qs[flow.i];flow.a[Q[0]]=t;flow.i++;if(flow.i<flow.qs.length){const N=flow.qs[flow.i];await say((t.length>25?'Записала! ':'Зрозуміла! ')+'<b>'+esc(N[1])+'</b>');setOpts(N[2])}else await clarDone();return}
   if(flow&&flow.k==='unp'){const p=cur();flow.a[UNP[flow.i][0]]=t;flow.i++;if(flow.i<UNP.length){await say(UNP[flow.i][1])}else{if(p){ensure(p);Object.keys(flow.a).forEach(k=>{p.f[k]=flow.a[k]});save(p)}flow=null;await say('Дякую! Розпаковка готова'+(p?' і записана в «Бриф і розпаковка»':'')+'. З цього я вже бачу теми для блогу. Склати стратегію?',`<button data-obgo="m:brief">Відкрити розпаковку</button>`);box.querySelector('.obc-c').innerHTML='<button data-t="Склади мені стратегію">Склади мені стратегію</button>'}return}
-  if(window.obAI&&obAI.ready()&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const tx=await obAI.chat(ch&&ch.name,pf(),hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')})));if(tx){await say(esc(tx).replace(/\n/g,'<br>'));return}}catch(e){}}
-  if(window.OB_AI_URL&&!/стратег|контент-план|ідеї|ідей|сценар|розпаков|розклади|день/.test(q)){try{const r=await fetch(OB_AI_URL,{method:'POST',headers:await obAIHeaders(),body:JSON.stringify({char:ch&&ch.id,view:S.view,profile:pf(),plan:WS.rk.plan,messages:hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')}))})});const j=await r.json();if(j&&j.text){await say(esc(j.text).replace(/\n/g,'<br>'));return}if(j&&j.error&&r.status===429){await say(esc(j.error));return}}catch(e){}}
-  if(/стратег/.test(q)){const st=strategy();await say(`Склала стратегію з того, що ти розповіла про себе. Подивись і поправ, якщо щось не так`);await say(stratHTML(st),`<button data-obdo="strat-save">Записати в конструктор</button>`);await say('Це базова стратегія з твоєї анкети. Хочеш детальнішу? Пройди короткий тест: я подивлюсь, що в тебе вже готово (розпаковка, аналіз клієнта, конкуренти), і складу маршрут, що зробити далі',`<button data-obdo="rd-start">Пройти тест</button><button data-obdo="rd-later">Пізніше</button>`);return}
+  const AIOK=!flow&&!/тест готов|маршрут|розпаков|розклади|мій день|план дня|кропл/.test(q);
+  if(AIOK&&window.obAI&&obAI.ready()){try{const tx=await obAI.chat(ch&&ch.name,pf(),hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')})));if(tx){const r=aiText(tx);await say(r.html);setOpts(r.opts.length?r.opts:chips());return}}catch(e){}}
+  if(AIOK&&window.OB_AI_URL){try{const r=await fetch(OB_AI_URL,{method:'POST',headers:await obAIHeaders(),body:JSON.stringify({char:ch&&ch.id,view:S.view,profile:pf(),plan:WS.rk.plan,messages:hist.slice(-12).map(([w,h])=>({role:w==='me'?'user':'assistant',content:h.replace(/<[^>]+>/g,' ')}))})});const j=await r.json();if(j&&j.text){const x=aiText(j.text);await say(x.html);setOpts(x.opts.length?x.opts:chips());return}if(j&&j.error&&r.status===429){await say(esc(j.error));return}}catch(e){}}
+  if(/заповни|розділ/.test(q)){await clarStart('fill','Заповнимо разом! Поставлю кілька питань, а ти обирай варіант або пиши своїми словами');return}
+  if(/стратег/.test(q)){await clarStart('strat','Супер, складемо стратегію! Щоб вона була саме під тебе, а не шаблонна, спершу кілька уточнюючих питань. Обирай варіант або пиши своїми словами');return}
   if(/тест готов|маршрут|детальн/.test(q)){await rdStart();return}
   if(/розпаков/.test(q)){flow={k:'unp',i:0,a:{}};await say('Зробимо розпаковку разом! П’ять питань, можна відповідати голосом. '+UNP[0][1]);return}
-  if(/контент-план|контент план|на тиждень/.test(q)){const w=weekPlan();await say(`Ось план публікацій на тиждень під твої рубрики:<ul>${w.map(x=>`<li><b>${x.date.slice(8)}.${x.date.slice(5,7)}</b> ${esc(x.title)}</li>`).join('')}</ul>`,`<button data-obdo="plan-save">Додати в мій план</button>`);return}
-  if(/ідеї|ідей|ідею/.test(q)){await say(`Тримай 5 ідей:<ol>${ideas().map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`,`<button data-obdo="ideas-save">Зберегти на дошку</button>`);return}
-  if(/сценар|рілс/.test(q)){await say(script(),`<button data-obgo="m:scripts">Відкрити сценарії</button>`);return}
+  if(/контент-план|контент план|на тиждень/.test(q)){await clarStart('plan','Зробимо план! Два коротких питання');return}
+  if(false){const w=weekPlan();await say(`Ось план публікацій на тиждень під твої рубрики:<ul>${w.map(x=>`<li><b>${x.date.slice(8)}.${x.date.slice(5,7)}</b> ${esc(x.title)}</li>`).join('')}</ul>`,`<button data-obdo="plan-save">Додати в мій план</button>`);return}
+  if(/ідеї|ідей|ідею/.test(q)){await clarStart('ideas','Дам ідеї! Тільки уточню, щоб вони були влучні');return}
+  if(false){await say(`Тримай 5 ідей:<ol>${ideas().map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`,`<button data-obdo="ideas-save">Зберегти на дошку</button>`);return}
+  if(/сценар|рілс/.test(q)){await clarStart('script','Напишемо сценарій! Спершу два питання');return}
+  if(false){await say(script(),`<button data-obgo="m:scripts">Відкрити сценарії</button>`);return}
   if(/розклади|мій день|план дня/.test(q)){const g=(WS.rk.plan||[]).filter(x=>x.per==='day').slice(0,4).map(x=>x.t),items=g.length?g:['Одна публікація або сторіс','Відповісти в директі','15 хвилин творчості'];await say(`Пропоную так, без перевантаження:<ol>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>Почни з першого, а решту я нагадаю`,`<button data-obdo="day-save" data-items="${esc(items.join('|'))}">Додати в сьогодні</button>`);return}
   if(/маленьк|крок/.test(q)){await say('Відкрий застосунок камери і зніми 10 секунд свого робочого столу. Це вже контент для сторіс! Зроби це прямо зараз, а я почекаю');return}
   if(/кропл|сад/.test(q)){await say('Краплі даються за кожен виконаний пункт твого плану: публікації, спорт, вода, щоденник, уроки і квіз тижня. За краплі купуєш землю, добрива і нові квіти',`<button data-obgo="garden">Мій сад</button>`);return}
@@ -4832,8 +4862,8 @@ const obChat=(function(){let box=null,hist=[],ch=null,busy=false,flow=null,force
   if(/не хочу|втом|вигор/.test(q)){await say('Ок, сьогодні без подвигів. Обери один пункт з плану, найлегший, і зроби його на 5 хвилин. Відпочинок теж частина системи!');return}
   if(/похвал/.test(q)){const n=Object.values(WS.dplan||{}).flat().filter(b=>b.done).length;await say(`Ти вже виконала ${n} пунктів плану! Кожен з них це крок до свого блогу і своїх клієнтів. Я пишаюсь тобою!`);return}
   if(/урок|почати|квіз|поясни/.test(q)){await say('Почни з уроку «Стратегія»: 5 хвилин відео, короткий конспект і квіз на 3 питання. Квіз тижня оновлюється щопонеділка',`<button data-obgo="lessons">Уроки</button><button data-obgo="quiz">Квіз тижня</button>`);return}
-  if(/заповни|розділ/.test(q)){const st=strategy();const ok=fillProject(st);await say(ok?'Заповнила порожні поля з твоєї анкети. Перевір і поправ своїми словами':'Створи спершу проєкт «Мій блог», і я заповню розділ',ok?'':`<button data-obgo="projects">Створити проєкт</button>`);if(ok)setTimeout(()=>{try{renderApp()}catch(e){}},400);return}
-  await say(`Зрозуміла! Ось що я вмію прямо зараз: скласти стратегію, зробити розпаковку, контент-план, ідеї, сценарій рілс і розкласти день. Обери кнопку нижче або напиши своїми словами`)}finally{busy=false}}
+  if(false){const st=strategy();const ok=fillProject(st);await say(ok?'Заповнила порожні поля з твоєї анкети. Перевір і поправ своїми словами':'Створи спершу проєкт «Мій блог», і я заповню розділ',ok?'':`<button data-obgo="projects">Створити проєкт</button>`);if(ok)setTimeout(()=>{try{renderApp()}catch(e){}},400);return}
+  await say(`Почула тебе! Щоб допомогти точно, уточни: що з цього тобі зараз потрібно найбільше?`);setOpts(['Склади мені стратегію','Дай 5 ідей для рілс','Напиши сценарій рілс','Зроби контент-план на тиждень','Розклади мій день'])}finally{busy=false}}
  return {open,send,rdStart,head:()=>box&&head(),openWith:id=>{keep=true;force=id;obChat.open()}}})();
 
 /* ===== ГРА «САД»: вирощуй себе ===== */
@@ -5689,6 +5719,8 @@ html body .obchat .obc-mic.recon svg{stroke:#fff!important}
 html body .obchat .obc-mic.recon::after{content:'● Запис';position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;font:600 12px Onest,sans-serif;color:#fff;background:#df0371;padding:4px 10px;border-radius:999px}
 html body .obchat .obc-mic{position:relative}
 @keyframes obmicp{0%,100%{box-shadow:0 0 0 0 rgba(223,3,113,.5)}50%{box-shadow:0 0 0 10px rgba(223,3,113,0)}}
+html body .obchat .obc-c .obc-own{display:block;width:100%;font:500 12px Onest,sans-serif;color:#8a83a3;padding:2px 4px 0;flex-basis:100%}
+html body .obchat .obc-c{flex-wrap:wrap!important;overflow:visible!important}
 body:has(#sheet:not([hidden])) .obfab,body:has(#qsheet:not([hidden])) .obfab{display:none!important}
 `;document.head.appendChild(st)})();
 
