@@ -5897,35 +5897,19 @@ function plant(p,i,sel){const [x,y]=POS[i%POS.length];const mound=`<ellipse cx="
  else{const k=Math.min(F.k,10),R=L>=4?30:26;let pet='';for(let j=0;j<k;j++){const a=360/k*j;pet+=`<ellipse cx="${x}" cy="${y-76-R*.62}" rx="${R*.42}" ry="${R*.62}" transform="rotate(${a} ${x} ${y-76})" fill="url(#${gid})"/>`}
   art=`${L>=4?`<circle class="gglow" cx="${x}" cy="${y-76}" r="48" fill="url(#gGlow)"/>`:''}${leaves(76)}${pet}<circle cx="${x}" cy="${y-76}" r="${R*.55}" fill="#ffd84a"/>${face(x,y-77,1.15,'open')}`}
  return `<g class="g2pl g2l${L} ${LVUP===i?'lvup':''}" data-gsel="${i}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>${ring}${mound}<g class="gsway" style="transform-origin:${x}px ${y}px">${art}</g></g>`}
-function scene(){const g=obG();let pl='';g.plots.forEach((p,i)=>{pl+=plant(p,i,i===SEL)});
- const mush=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-4" width="10" height="16" rx="4" fill="#fff4e6"/><path d="M-16 -2 C-16 -20 16 -20 16 -2Z" fill="#f2453d"/><circle cx="-6" cy="-10" r="3" fill="#fff"/><circle cx="6" cy="-8" r="2.4" fill="#fff"/><circle cx="0" cy="-15" r="2" fill="#fff"/></g>`;
- const tf=(x,y,c)=>`<g transform="translate(${x} ${y})"><circle r="4" fill="${c}"/><circle cx="-4" r="3" fill="${c}" opacity=".9"/><circle cx="4" r="3" fill="${c}" opacity=".9"/><circle cy="-4" r="3" fill="${c}" opacity=".9"/><circle cy="4" r="3" fill="${c}" opacity=".9"/><circle r="2" fill="#ffd84a"/></g>`;
- return `<div class="g2scene ${Date.now()<RAIN?'raining':''}"><svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax slice" aria-label="Твій сад">
- <defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset=".55" stop-color="#d9f3ff"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
- <radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffe07a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe07a" stop-opacity="0"/></radialGradient>
- <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff7b0" stop-opacity="0"/></radialGradient>
- <linearGradient id="gH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ecb0"/><stop offset="1" stop-color="#a7dd8e"/></linearGradient>
- <linearGradient id="gH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5dc7f"/><stop offset="1" stop-color="#86cc62"/></linearGradient>
- <linearGradient id="gH3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd46c"/><stop offset="1" stop-color="#5fb64c"/></linearGradient>
- <radialGradient id="gCr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9be27a"/><stop offset="1" stop-color="#3f9e45"/></radialGradient></defs>
- <rect width="400" height="470" fill="url(#gSky)"/>
- <g class="gsun"><circle cx="334" cy="70" r="70" fill="url(#gSun)"/><circle cx="334" cy="70" r="26" fill="#ffe36e"/></g>
- <path d="M30 150 C 90 70 210 60 290 130" stroke="#ff9ac2" stroke-width="8" fill="none" opacity=".35"/><path d="M38 156 C 96 82 206 74 284 138" stroke="#ffd84a" stroke-width="8" fill="none" opacity=".35"/><path d="M46 162 C 102 94 202 88 278 146" stroke="#7fd8ff" stroke-width="8" fill="none" opacity=".35"/>
- <g class="gcl c1"><ellipse cx="80" cy="64" rx="34" ry="14" fill="#fff"/><circle cx="66" cy="56" r="14" fill="#fff"/><circle cx="88" cy="50" r="17" fill="#fff"/></g>
- <g class="gcl c2"><ellipse cx="220" cy="40" rx="28" ry="11" fill="#fff" opacity=".9"/><circle cx="210" cy="33" r="11" fill="#fff" opacity=".9"/><circle cx="228" cy="30" r="13" fill="#fff" opacity=".9"/></g>
- <path d="M0 210 C 70 170 140 180 200 200 C 260 180 330 168 400 200 V470 H0Z" fill="url(#gH1)"/>
- <path d="M0 250 C 90 214 170 228 230 246 C 300 222 360 226 400 240 V470 H0Z" fill="url(#gH2)"/>
- <g><rect x="44" y="190" width="14" height="80" rx="6" fill="#9a6a45"/><circle cx="51" cy="170" r="34" fill="url(#gCr)"/><circle cx="28" cy="190" r="22" fill="url(#gCr)"/><circle cx="74" cy="188" r="24" fill="url(#gCr)"/><circle cx="40" cy="160" r="5" fill="#ff7aa8"/><circle cx="68" cy="176" r="4" fill="#ff7aa8"/></g>
- <g><rect x="354" y="210" width="11" height="58" rx="5" fill="#9a6a45"/><circle cx="360" cy="196" r="26" fill="url(#gCr)"/><circle cx="378" cy="214" r="16" fill="url(#gCr)"/><circle cx="342" cy="212" r="16" fill="url(#gCr)"/></g>
- <g fill="#fff" opacity=".95">${Array.from({length:14},(_,j)=>`<rect x="${92+j*18}" y="246" width="9" height="30" rx="3"/>`).join('')}<rect x="88" y="254" width="262" height="5" rx="2"/><rect x="88" y="266" width="262" height="5" rx="2"/></g>
- <path d="M0 290 C 100 266 200 272 270 286 C 330 276 370 280 400 288 V470 H0Z" fill="url(#gH3)"/>
- <path d="M170 470 C 186 410 210 360 236 292 L 252 292 C 240 360 238 410 250 470Z" fill="#f2d7a6" opacity=".8"/>
- ${tf(40,318,'#fff')}${tf(380,312,'#ffd1e3')}${tf(26,452,'#fff')}${tf(386,458,'#ffd1e3')}${tf(140,300,'#fff')}${mush(24,344,1)}${mush(378,372,.8)}
- <path class="gspk" d="M96 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#fff"/><path class="gspk s2" d="M300 230 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" fill="#fff"/><path class="gspk s3" d="M260 160 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/>
- ${pl}
- <g class="gbug"><image href="${RKI}face-bug.svg" x="0" y="0" width="34" height="37"/></g>
- </svg>
- <div class="g2cloud"><img src="${RKI}face-hmara.svg" alt=""><div class="g2rain"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>`}
+const G3=RKI+'3d/',FIMG={tulip:0,daisy:1,bell:7,sun:2,rose:4,lotus:6,star:8,magic:3};
+const IPOS=[[.47,.8],[.64,.84],[.8,.74],[.36,.62],[.62,.6],[.93,.6],[.2,.62],[.52,.68]];
+const IREV=[[.55,.72,.3],[.32,.58,.32],[.22,.25,.36],[.5,.22,.3],[.72,.33,.36],[.5,.55,1.1]];
+function scene(){const g=obG();const tot=g.plots.reduce((a,p)=>a+(p.f?p.g:0),0)/Math.max(1,g.plots.length*100);const col=Object.values(g.col||{}).reduce((a,b)=>a+(+b||0),0);const P=Math.min(1,tot*1.2+col*.08);
+ const ms=IREV.map(([x,y,r],k)=>{const k2=Math.max(0,Math.min(1,P*IREV.length-k));return `radial-gradient(circle at ${x*100}% ${y*100}%,#000 ${k2*r*55}%,transparent ${k2*r*80+.1}%)`}).join(',');
+ const pl=g.plots.map((p,i)=>{const [x,y]=IPOS[i%IPOS.length];const sel=i===SEL?' g3sel':'';
+  if(!p.f)return `<button class="g3p${sel}" data-gsel="${i}" style="left:${x*100}%;top:${y*100}%" aria-label="Порожня грядка"><span class="g3e">+</span></button>`;
+  const L=lvl(p.g);const src=L===0?G3+'seed.png':L===1?G3+'f5.png':G3+'f'+(FIMG[p.f]??0)+'.png';const w=L===0?11:L===1?12:L===2?13:16;
+  return `<button class="g3p${sel}${L>=4?' glow':''}${LVUP===i?' pop':''}" data-gsel="${i}" style="left:${x*100}%;top:${y*100}%;width:${w}%"><img src="${src}" alt=""></button>`}).join('');
+ return `<div class="g2scene g3 ${Date.now()<RAIN?'raining':''}"><span class="g3lvl">${P<.15?'Сад спить':P<.4?'Сад прокидається':P<.75?'Сад оживає':'Сад цвіте!'}</span>
+ <div class="g3isl"><img class="g3b g3grey" src="${G3}island.png" alt="Твій сад"><div class="g3col" style="-webkit-mask-image:${ms};mask-image:${ms}"><img class="g3b" src="${G3}island.png" alt=""></div>${pl}</div>
+ <img class="g3lil" src="${G3}${P<.08?'lilia_sleep':P<.3?'lilia_smile':'lilia_wow'}.png" alt="Ліля"><img class="g3bug" src="${G3}sonechko.png" alt="Сонька">
+ <div class="g2cloud"><img src="${G3}hmara.png" alt=""><div class="g2rain"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>`}
 function card(){const g=obG(),dr=obDrops();if(SEL>=g.plots.length)SEL=0;const p=g.plots[SEL];
  if(!p||!p.f){const seeds=Object.entries(g.seeds).filter(([k,n])=>n>0);
   return `<div class="g2card"><div class="g2h"><b>Порожня грядка</b><small>Обери насінину, щоб посадити</small></div><div class="g2acts">${seeds.map(([k,n])=>`<button class="g2b" data-gplant="${SEL}|${k}"><span class="g2ic">🌱</span><b>${OBFL.find(x=>x.id===k).n}</b><small>${n} шт.</small></button>`).join('')||'<p class="g2hint">Насіння можна купити в магазині Лілі нижче</p>'}</div></div>`}
@@ -5947,6 +5931,22 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-gsel]');if
   setTimeout(()=>{const q=obG().plots[i];if(q&&lvl(q.g)>before){LVUP=i;try{renderApp()}catch(_){};setTimeout(()=>{try{confetti&&confetti()}catch(_){}},150);try{toast('Новий рівень: '+LV[lvl(q.g)][0]+'!')}catch(_){};setTimeout(()=>{LVUP=-1},2600)}},60)}},true);
 const st=document.createElement('style');st.textContent=`
 .g2wrap{margin:0 0 18px}
+.g2scene.g3{background:radial-gradient(110% 80% at 50% 25%,#fdf7ff,#e8dbff 60%,#d6c4f6);height:auto;aspect-ratio:1/.98}
+body.night .g2scene.g3{background:radial-gradient(110% 80% at 50% 25%,#3b2f6b,#251d47 60%,#17132b)}
+.g3isl{position:absolute;left:3%;right:3%;top:10%}.g3b{display:block;width:100%}.g3grey{filter:grayscale(.95) brightness(.88)}
+.g3col{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.g3p{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,-100%);width:12%;display:flex;justify-content:center;align-items:flex-end}
+.g3p img{width:100%;transform-origin:50% 100%;animation:g2sway 4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(60,40,20,.25))}
+.g3p.glow img{filter:drop-shadow(0 0 12px #fff6a8) drop-shadow(0 6px 6px rgba(60,40,20,.25))}
+.g3p.pop img{animation:g2pop .9s cubic-bezier(.3,1.6,.5,1)}
+.g3p.g3sel::after{content:'';position:absolute;bottom:-5px;left:5%;right:5%;height:12px;border-radius:50%;border:3px dashed #fff}
+.g3e{width:60%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font:800 16px Onest,sans-serif;color:#7350c0;margin-bottom:4%;box-shadow:0 4px 10px rgba(60,30,110,.25)}
+.g3lvl{position:absolute;left:4%;top:3%;z-index:2;background:rgba(255,255,255,.85);color:#1e1840;border-radius:999px;padding:6px 12px;font:800 13px Onest,sans-serif}
+.g3lil{position:absolute;left:1%;bottom:1%;width:26%;transform-origin:50% 100%;animation:g3br 3s ease-in-out infinite;filter:drop-shadow(0 12px 12px rgba(70,40,120,.3))}
+.g3bug{position:absolute;right:4%;bottom:5%;width:14%;animation:g3w 9s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(70,40,120,.3))}
+@keyframes g3br{50%{transform:scaleY(1.025) scaleX(.99)}}@keyframes g3w{0%,100%{transform:translateX(0)}50%{transform:translateX(-140%) scaleX(-1)}}
+.g2scene.g3 .g2cloud{width:24%;top:2%}
+
 .g2scene{position:relative;border-radius:30px;overflow:hidden;height:min(118vw,520px);box-shadow:0 30px 60px -36px rgba(53,90,40,.6)}
 .g2scene>svg{width:100%;height:100%;display:block}
 .g2scene .g2pl{cursor:pointer}
