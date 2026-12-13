@@ -5607,6 +5607,18 @@ try{const o=spaceHTML;spaceHTML=function(){let h=o();try{css();const i=h.indexOf
 })();
 
 /* ===== Студія (бета): твоя нейронка, дизайн, монтаж ===== */
+(function(){const st=document.createElement('style');st.id='obsheetcss';st.textContent=`
+html body .qadd6 button{background:#ffffff!important;color:#16141f!important;font-weight:600}
+html body.night .qadd6 button{background:rgba(255,255,255,.07)!important;color:#fff!important}
+html body .qadd6 button span{background:var(--qc)!important;color:#fff!important;box-shadow:0 10px 18px -10px var(--qc)!important;border-radius:16px!important}
+html body .qadd6 button:nth-child(1) span{--qc:#7350c0}html body .qadd6 button:nth-child(2) span{--qc:#df0371}html body .qadd6 button:nth-child(3) span{--qc:#ffb020}
+html body .qadd6 button:nth-child(4) span{--qc:#01c6fc}html body .qadd6 button:nth-child(5) span{--qc:#df0371}html body .qadd6 button:nth-child(6) span{--qc:#1291eb}
+html body.night .qadd6 button span,html body.night .qadd6 button:nth-child(n) span{background:var(--qc)!important;color:#fff!important;box-shadow:0 10px 18px -10px var(--qc)!important}
+html body .qadd6 button span svg{stroke:#fff!important;color:#fff!important}
+html body #sheet .pill.g{background:linear-gradient(90deg,#7350c0,#df0371 70%,#df0371)!important;color:#fff!important;border:0!important}
+body:has(#sheet:not([hidden])) .obfab,body:has(#qsheet:not([hidden])) .obfab{display:none!important}
+`;document.head.appendChild(st)})();
+
 (function(){
 const LS='ob_ai_v1';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
