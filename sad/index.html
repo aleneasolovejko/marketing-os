@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ob. сад</title>
-<meta name="claude:search" content="Мобільний застосунок-сад для людей з РДУГ: кожна виконана справа дає краплю води, нею поливаєш квіти на 3D-острові, і сад оживає. Є помодоро-таймер, планер навпаки «що я сьогодні встигла» і колекція квітів. Яскравий пастельний стиль з об'ємними персонажами.">
+<meta name="claude:search" content="Мобільний застосунок-сад для людей з РДУГ: кожна виконана справа дає краплю води, нею поливаєш квіти на 3D-острові, і сад оживає. Є гіперфокус дня з нагадуваннями, ранкова і вечірня рутина, трекер звичок, помодоро-таймер, планер навпаки «що я сьогодні встигла», підсумок тижня і місяця та колекція квітів. Яскравий пастельний стиль з об'ємними персонажами.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -132,8 +132,22 @@ h1,h2,h3{margin:0;line-height:1.1}
 .week i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(var(--pink),var(--vio));min-height:4px}
 .week small{font-size:12px;color:var(--mute)}.week b{font-size:13px}
 </style>
+<style>
+.hf{background:linear-gradient(135deg,#7350c0,#f70358);color:#fff}
+.hf .inp{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}.hf .inp::placeholder{color:rgba(255,255,255,.75)}
+.hf small{color:rgba(255,255,255,.85)}
+.hf .now{font-size:22px;font-weight:800;line-height:1.2;margin:6px 0 2px}
+.hf .seg button{background:rgba(255,255,255,.18);color:#fff}.hf .seg button.on{background:#fff;color:var(--vio)}
+.hf .lnk{border:0;background:none;color:#fff;text-decoration:underline;padding:6px 0;font-weight:600;min-height:40px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--soft);border-radius:18px;padding:12px}.tile b{display:block;font-size:30px;font-weight:800;line-height:1.1}.tile small{color:var(--mute);font-size:13px}
+.mood{display:flex;gap:8px;margin-top:10px}.mood button{flex:1;border:0;border-radius:16px;background:var(--soft);font-size:26px;min-height:52px}.mood button.on{background:var(--yel)}
+.modal{position:fixed;inset:0;background:rgba(20,12,45,.55);display:none;place-items:center;z-index:40;padding:20px}
+.modal.on{display:grid}.modal .card{max-width:380px;width:100%;text-align:center;margin:0}.modal img{width:110px}
+</style>
 <section class="view" id="v-day">
  <h2 class="h" id="dayH">Що я сьогодні встигла</h2><p class="sub" id="daySub">Записуй усе, що зробила, навіть дрібниці. Кожна справа поливає сад</p>
+ <div class="card hf" id="hfCard"></div>
  <div class="card">
   <div class="big"><b id="doneN">0</b><div><div style="font-weight:800">справ за сьогодні</div><small style="color:var(--mute)" id="doneMsg">Почни з найменшого</small></div><img src="img/olivets.png" alt="Олівчик"></div>
   <form class="add" id="doneF"><input class="inp" id="doneI" placeholder="Що ще встигла?" maxlength="80"><button class="btn">+</button></form>
@@ -143,8 +157,28 @@ h1,h2,h3{margin:0;line-height:1.1}
  <div class="card"><div style="font-weight:800;font-size:19px">Маленькі кроки на сьогодні</div><small style="color:var(--mute)">Не більше трьох, щоб не перевантажити голову</small>
   <form class="add" id="stepF"><input class="inp" id="stepI" placeholder="Один маленький крок" maxlength="60"><button class="btn">+</button></form>
   <ul class="list" id="stepL"></ul></div>
- <div class="card"><div style="font-weight:800;font-size:19px">Мій тиждень</div><div class="week" id="week"></div></div>
+ <div class="card"><div style="font-weight:800;font-size:19px">Як пройшов день?</div><div class="mood" id="mood"></div></div>
+ <div class="card"><div style="font-weight:800;font-size:19px">Мій підсумок</div><div class="seg" id="per" style="justify-content:flex-start;margin:10px 0 0"></div>
+  <div class="tiles" id="tiles"></div><div class="week" id="week"></div></div>
 </section>
+
+<!-- RHYTHM -->
+<style>
+.hab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--soft)}
+.hab .nm{flex:1;font-weight:600}.hab .nm small{display:block;color:var(--mute);font-weight:500}
+.dots{display:flex;gap:5px;width:100%;order:3}.dots button{flex:1;height:38px;border-radius:10px;border:0;background:var(--soft);font-size:11px;font-weight:700;color:var(--mute);padding:0}
+.dots button.on{background:linear-gradient(135deg,#7bd389,#3cb95a);color:#fff}.dots button.td{outline:2px solid var(--vio)}
+.rt li{cursor:pointer}
+</style>
+<section class="view" id="v-rhythm">
+ <h2 class="h">Мій ритм</h2><p class="sub">Рутини і звички, які не треба тримати в голові. Кожна галочка теж поливає сад</p>
+ <div class="card"><div style="font-weight:800;font-size:19px">Ранкова рутина ☀️</div><ul class="list rt" id="amL"></ul><form class="add" id="amF"><input class="inp" id="amI" placeholder="Додати в ранок" maxlength="50"><button class="btn">+</button></form></div>
+ <div class="card"><div style="font-weight:800;font-size:19px">Вечірня рутина 🌙</div><ul class="list rt" id="pmL"></ul><form class="add" id="pmF"><input class="inp" id="pmI" placeholder="Додати у вечір" maxlength="50"><button class="btn">+</button></form></div>
+ <div class="card"><div style="font-weight:800;font-size:19px">Звички</div><small style="color:var(--mute)">Тисни на день, щоб відмітити. Серія росте, поки не пропускаєш</small><div id="habL"></div>
+  <form class="add" id="habF"><input class="inp" id="habI" placeholder="Нова звичка, напр. 10 хв прогулянки" maxlength="50"><button class="btn">+</button></form></div>
+</section>
+<div class="modal" id="hfModal"><div class="card"><img src="img/ronbi.png" alt=""><div style="font-weight:800;font-size:20px;margin:6px 0">Ти зараз робиш свій гіперфокус?</div><p id="hfQ" style="margin:0 0 14px;color:var(--mute)"></p>
+ <div class="acts"><button class="btn main" id="hfYes" style="grid-column:auto;justify-content:center">Так, роблю!</button><button class="btn" id="hfBack" style="justify-content:center">Повертаюсь</button></div></div></div>
 
 <!-- COLLECTION -->
 <style>
@@ -168,7 +202,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:center;pointer-events:none;z-index:20}
 nav div{pointer-events:auto;display:flex;gap:4px;background:var(--card);border-radius:999px;padding:6px;box-shadow:0 20px 40px -18px rgba(40,20,90,.55);width:100%;max-width:440px}
-nav button{flex:1;border:0;background:none;border-radius:999px;padding:9px 4px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;color:var(--mute)}
+nav button{flex:1;border:0;background:none;border-radius:999px;padding:9px 2px;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;color:var(--mute)}
 nav button span{font-size:20px;line-height:1}
 nav button.on{background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff}
 .praise{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
@@ -192,6 +226,7 @@ const PR=['Ти неймовірна!','Ще одна краплинка!','Мо
 const CH=['ronbi','konbi','sonechko','hmara','olivets','lilia_wow'];
 const QUICK=['Вмилась','Випила води','Поїла','Записала ідею','Зняла сторіз','Вийшла на вулицю','Відповіла на повідомлення','Прибрала стіл'];
 const $=id=>document.getElementById(id);
+const pl=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const tm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -245,14 +280,14 @@ $('sheet').addEventListener('click',e=>{const p=S.plots[S.sel];
 // ---------- day ----------
 function dayView(){const d=D(),n=d.done.length,h=new Date().getHours();
  $('dayH').textContent=h>=18?'Вечір. Подивись, скільки ти встигла':'Що я сьогодні встигла';
- $('doneN').textContent=n;$('doneMsg').textContent=n===0?'Почни з найменшого':n<3?'Ти вже в грі!':n<6?'Оце день!':'Ти сьогодні просто вогонь!';
+ $('doneN').textContent=n;document.querySelector('.big div div').textContent=pl(n,['справа','справи','справ'])+' за сьогодні';$('doneMsg').textContent=n===0?'Почни з найменшого':n<3?'Ти вже в грі!':n<6?'Оце день!':'Ти сьогодні просто вогонь!';
  $('quick').innerHTML=QUICK.map(q=>`<button data-q="${esc(q)}">+ ${esc(q)}</button>`).join('');
  $('doneL').innerHTML=d.done.slice().reverse().map((x,k)=>`<li><i>✓</i><span>${esc(x.t)}</span><small>${tm(x.ts)}</small><button class="x" data-del="${d.done.length-1-k}" aria-label="Видалити">×</button></li>`).join('');
  $('stepL').innerHTML=d.steps.map((x,k)=>`<li class="step"><i class="${x.ok?'':'no'}" data-tog="${k}" role="button" aria-label="Відмітити">${x.ok?'✓':''}</i><span style="${x.ok?'text-decoration:line-through;color:var(--mute)':''}">${esc(x.t)}</span><button class="x" data-sdel="${k}" aria-label="Видалити">×</button></li>`).join('');
  $('stepF').style.display=d.steps.length>=3?'none':'flex';
  const days=[...Array(7)].map((_,k)=>{const dt=new Date();dt.setDate(dt.getDate()-6+k);const key=day(dt);return {k:['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()],n:(S.days[key]||{done:[]}).done.length}});const mx=Math.max(5,...days.map(x=>x.n));
  $('week').innerHTML=days.map(x=>`<div><b>${x.n||''}</b><i style="height:${x.n/mx*80}%"></i><small>${x.k}</small></div>`).join('')}
-function done(t){const d=D();d.done.push({t,ts:Date.now()});addDrops(1);chime(d.done.length);if(d.done.length%5===0){const nf=FL[Math.floor(Math.random()*FL.length)].i;S.seeds[nf]=(S.seeds[nf]||0)+1;save();hdr();praise('5 справ! Тримай нову насінинку','sonechko')}else praise(PR[Math.floor(Math.random()*PR.length)]);dayView()}
+function done(t){const d=D();d.done.push({t,ts:Date.now()});addDrops(1);chime(d.done.length);if(d.done.length%5===0){const nf=FL[Math.floor(Math.random()*FL.length)].i;S.seeds[nf]=(S.seeds[nf]||0)+1;save();hdr();praise('5 справ! Тримай нову насінинку','sonechko')}else praise(PR[Math.floor(Math.random()*PR.length)]);dayView();statsView()}
 $('doneF').addEventListener('submit',e=>{e.preventDefault();const v=$('doneI').value.trim();if(!v)return;$('doneI').value='';done(v)});
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)done(b.dataset.q)});
 $('doneL').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;D().done.splice(+b.dataset.del,1);save();dayView()});
@@ -260,6 +295,52 @@ $('stepF').addEventListener('submit',e=>{e.preventDefault();const v=$('stepI').v
 $('stepL').addEventListener('click',e=>{const t=e.target.closest('[data-tog]'),x=e.target.closest('[data-sdel]');const d=D();
  if(t){const s=d.steps[+t.dataset.tog];s.ok=!s.ok;if(s.ok){addDrops(1);chime(3);praise('Крок зроблено!','konbi');if(!d.done.some(z=>z.t===s.t))d.done.push({t:s.t,ts:Date.now()})}save();dayView()}
  if(x){d.steps.splice(+x.dataset.sdel,1);save();dayView()}});
+// ---------- hyperfocus ----------
+S.hfInt=S.hfInt??45;
+function hfView(){const d=D(),h=d.hf;
+ $('hfCard').innerHTML=h&&h.t?`<small>Мій гіперфокус сьогодні</small><div class="now">${esc(h.t)}</div><small>${h.why?'Навіщо: '+esc(h.why):''}</small>
+  <div style="margin-top:10px"><small>Нагадувати:</small><div class="seg" style="justify-content:flex-start;margin:6px 0 0">${[[30,'30 хв'],[45,'45 хв'],[60,'1 год'],[0,'Ні']].map(([m,l])=>`<button class="${S.hfInt===m?'on':''}" data-hfi="${m}">${l}</button>`).join('')}</div></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="lnk" data-hfgo>Почати фокус на це</button><button class="lnk" data-hfed>Змінити</button>${('Notification' in window)&&Notification.permission==='default'?'<button class="lnk" data-hfn>Дозволити сповіщення</button>':''}</div>`
+ :`<div style="font-weight:800;font-size:19px">Мій гіперфокус сьогодні</div><small>Одна головна справа дня, до якої я повертатиму тебе</small>
+  <form id="hfF" style="display:grid;gap:8px;margin-top:10px"><input class="inp" id="hfT" placeholder="Що для тебе сьогодні головне?" maxlength="70"><input class="inp" id="hfW" placeholder="Навіщо це тобі? (необов’язково)" maxlength="90"><button class="btn" style="background:#fff;color:var(--vio);justify-content:center">Зафіксувати</button></form>`}
+$('hfCard').addEventListener('click',e=>{const b=e.target.closest('[data-hfi]');if(b){S.hfInt=+b.dataset.hfi;S.hfLast=Date.now();save();hfView();return}
+ if(e.target.closest('[data-hfed]')){delete D().hf;save();hfView();return}
+ if(e.target.closest('[data-hfgo]')){$('task').value=D().hf.t;go('focus');return}
+ if(e.target.closest('[data-hfn]')){try{Notification.requestPermission().then(hfView)}catch(_){}}});
+$('hfCard').addEventListener('submit',e=>{e.preventDefault();const t=$('hfT').value.trim();if(!t)return;D().hf={t,why:$('hfW').value.trim()};S.hfLast=Date.now();save();chime(1);praise('Гіперфокус зафіксовано! Я нагадаю','ronbi');hfView()});
+setInterval(()=>{const h=D().hf;if(!h||!h.t||!S.hfInt||run)return;if(Date.now()-(S.hfLast||0)<S.hfInt*60000)return;S.hfLast=Date.now();save();
+ $('hfQ').textContent=h.t+(h.why?' · '+h.why:'');$('hfModal').classList.add('on');snd([660,880],'sine',.25,.12);
+ try{if(document.hidden&&Notification.permission==='granted')new Notification('Ти зараз робиш свій гіперфокус?',{body:h.t})}catch(_){}},20000);
+$('hfYes').addEventListener('click',()=>{$('hfModal').classList.remove('on');addDrops(1);praise('Так тримати! +1 крапля','ronbi')});
+$('hfBack').addEventListener('click',()=>{$('hfModal').classList.remove('on');praise('Нічого страшного, головне що повертаєшся','hmara')});
+// ---------- mood + stats ----------
+const MOODS=['😫','😕','😐','🙂','🤩'];let PER='w';
+function statsView(){const d=D();$('mood').innerHTML=MOODS.map((m,i)=>`<button class="${d.mood===i?'on':''}" data-mood="${i}" aria-label="Настрій ${i+1}">${m}</button>`).join('');
+ const N=PER==='w'?7:30;$('per').innerHTML=`<button class="${PER==='w'?'on':''}" data-per="w">Тиждень</button><button class="${PER==='m'?'on':''}" data-per="m">Місяць</button>`;
+ const days=[...Array(N)].map((_,k)=>{const dt=new Date();dt.setDate(dt.getDate()-N+1+k);const key=day(dt);const x=S.days[key]||{done:[]};return {dt,key,x}});
+ const done=days.reduce((a,z)=>a+z.x.done.length,0),focus=days.reduce((a,z)=>a+z.x.done.filter(q=>q.f).reduce((b,q)=>b+(+(q.t.match(/\d+/)||[25])[0]),0),0);
+ const hTot=S.habits.length*N,hOk=S.habits.reduce((a,h)=>a+days.filter(z=>h.days[z.key]).length,0);
+ let streak=0;for(let k=0;k<400;k++){const dt=new Date();dt.setDate(dt.getDate()-k);const x=S.days[day(dt)];if(x&&x.done.length)streak++;else if(k>0)break}
+ const best=days.reduce((a,z)=>z.x.done.length>a.n?{n:z.x.done.length,dt:z.dt}:a,{n:0});
+ $('tiles').innerHTML=`<div class="tile"><b>${done}</b><small>справ зроблено</small></div><div class="tile"><b>${focus}</b><small>хвилин у фокусі</small></div><div class="tile"><b>${hTot?Math.round(hOk/hTot*100)+'%':'—'}</b><small>звичок виконано</small></div><div class="tile"><b>${streak}</b><small>${pl(streak,['день','дні','днів'])} поспіль без пропуску</small></div>`+(best.n?`<div class="tile" style="grid-column:1/-1"><small>Найкращий день: ${best.dt.toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}, ${best.n} ${pl(best.n,['справа','справи','справ'])}!</small></div>`:'');
+ const mx=Math.max(5,...days.map(z=>z.x.done.length));const lab=z=>N===7?['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][z.dt.getDay()]:(z.dt.getDate()%5===0?z.dt.getDate():'');
+ $('week').innerHTML=days.map(z=>`<div><b style="font-size:${N===7?13:0}px">${z.x.done.length||''}</b><i style="height:${z.x.done.length/mx*80}%"></i><small>${lab(z)}</small></div>`).join('');$('week').style.gap=N===7?'6px':'2px'}
+$('mood').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;const first=D().mood==null;D().mood=+b.dataset.mood;save();if(first){addDrops(1);chime(2)}statsView()});
+$('per').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b){PER=b.dataset.per;statsView()}});
+// ---------- rhythm ----------
+S.rt=S.rt||{am:['Випити склянку води','Вмитися','Відкрити вікно'],pm:['Записати 3 справи, якими пишаюсь','Відкласти телефон']};S.habits=S.habits||[];
+function rhythm(){const d=D();d.r=d.r||{am:[],pm:[]};
+ ['am','pm'].forEach(k=>{$(k+'L').innerHTML=S.rt[k].map((t,i)=>{const ok=d.r[k].includes(i);return `<li data-rt="${k}|${i}"><i class="${ok?'':'no'}" style="${ok?'':'background:none;border:3px solid #d9d2ee'}">${ok?'✓':''}</i><span style="${ok?'text-decoration:line-through;color:var(--mute)':''}">${esc(t)}</span><button class="x" data-rdel="${k}|${i}" aria-label="Видалити">×</button></li>`}).join('')});
+ const wk=[...Array(7)].map((_,k)=>{const dt=new Date();dt.setDate(dt.getDate()-6+k);return {key:day(dt),l:['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()],td:k===6}});
+ $('habL').innerHTML=S.habits.map((h,i)=>{let st=0;for(let k=0;k<400;k++){const dt=new Date();dt.setDate(dt.getDate()-k);if(h.days[day(dt)])st++;else if(k>0)break}
+  return `<div class="hab"><div class="nm">${esc(h.t)}<small>серія: ${st} 🔥</small></div><div class="dots">${wk.map(w=>`<button class="${h.days[w.key]?'on':''}${w.td?' td':''}" data-hab="${i}|${w.key}" aria-label="${w.l}">${w.l}</button>`).join('')}</div><button class="x" data-hdel="${i}" aria-label="Видалити" style="border:0;background:none;color:var(--mute);font-size:20px;width:32px">×</button></div>`}).join('')||'<p class="hint">Додай першу звичку нижче</p>'}
+$('v-rhythm').addEventListener('click',e=>{const d=D();d.r=d.r||{am:[],pm:[]};
+ const x=e.target.closest('[data-rdel]');if(x){const [k,i]=x.dataset.rdel.split('|');S.rt[k].splice(+i,1);d.r[k]=[];save();rhythm();return}
+ const r=e.target.closest('[data-rt]');if(r){const [k,i0]=r.dataset.rt.split('|'),i=+i0;const a=d.r[k];if(a.includes(i))a.splice(a.indexOf(i),1);else{a.push(i);addDrops(1);chime(a.length);if(a.length===S.rt[k].length){addDrops(2);praise(k==='am'?'Ранок зроблено! +2 бонусні краплі':'Вечір закрито! Ти молодець','lilia_wow')}else praise(PR[Math.floor(Math.random()*PR.length)])}save();rhythm();return}
+ const hd=e.target.closest('[data-hdel]');if(hd){S.habits.splice(+hd.dataset.hdel,1);save();rhythm();return}
+ const h=e.target.closest('[data-hab]');if(h){const [i,k]=h.dataset.hab.split('|');const H=S.habits[+i];if(H.days[k])delete H.days[k];else{H.days[k]=1;addDrops(1);chime(3);praise('Звичка зарахована!','sonechko')}save();rhythm()}});
+['am','pm'].forEach(k=>$(k+'F').addEventListener('submit',e=>{e.preventDefault();const v=$(k+'I').value.trim();if(!v)return;$(k+'I').value='';S.rt[k].push(v);save();rhythm()}));
+$('habF').addEventListener('submit',e=>{e.preventDefault();const v=$('habI').value.trim();if(!v)return;$('habI').value='';S.habits.push({t:v,days:{}});save();rhythm()});
 // ---------- focus ----------
 let run=null,left=S.len*60,brk=false;
 function lens(){$('lens').innerHTML=[15,25,45].map(m=>`<button class="${S.len===m?'on':''}" data-len="${m}">${m} хв</button>`).join('')}
@@ -274,9 +355,9 @@ $('lens').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if
 function colView(){const got=FL.filter(f=>S.col[f.i]).length;$('colN').textContent=`Зібрано ${got} з ${FL.length} видів`;$('colBar').style.width=got/FL.length*100+'%';$('colT').textContent=`Усього квітів виростила: ${S.harv}`;
  $('grid').innerHTML=FL.map(f=>`<div class="fl ${S.col[f.i]?'':'lock'}">${S.col[f.i]?`<span class="c">×${S.col[f.i]}</span>`:''}<img src="img/f${f.i}.png" alt="${esc(f.n)}"><b>${S.col[f.i]?esc(f.n):'???'}</b><small>${S.col[f.i]?'у колекції':'ще не виросла'}</small></div>`).join('')}
 // ---------- nav ----------
-const TABS=[['sad','Сад','🌷'],['focus','Фокус','⏱'],['day','Мій день','✓'],['col','Колекція','🌸']];
+const TABS=[['sad','Сад','🌷'],['day','Мій день','✓'],['rhythm','Ритм','🔁'],['focus','Фокус','⏱'],['col','Колекція','🌸']];
 function go(v){TABS.forEach(([k])=>$('v-'+k).classList.toggle('on',k===v));$('nav').innerHTML=TABS.map(([k,n,ic])=>`<button class="${k===v?'on':''}" data-v="${k}"><span>${ic}</span>${n}</button>`).join('');
- if(v==='sad')garden();if(v==='day')dayView();if(v==='col')colView();if(v==='focus'){lens();draw()}
+ if(v==='sad')garden();if(v==='day'){dayView();hfView();statsView()}if(v==='rhythm')rhythm();if(v==='col')colView();if(v==='focus'){lens();draw();if(!$('task').value&&D().hf)$('task').value=D().hf.t}
  if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))go(h)});
