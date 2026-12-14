@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ob. сад</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ob. сад"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4ecff">
+<title>ob. garden</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ob. garden"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4ecff">
 <meta name="claude:search" content="Мобільний застосунок-сад для людей з РДУГ: кожна виконана справа дає краплю води, нею поливаєш квіти на 3D-острові, і сад оживає. Є гіперфокус дня з нагадуваннями, ранкова і вечірня рутина, трекер звичок, помодоро-таймер, планер навпаки «що я сьогодні встигла», підсумок тижня і місяця та колекція квітів. Яскравий пастельний стиль з об'ємними персонажами.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .card{background:var(--card);border-radius:26px;padding:16px;box-shadow:0 20px 40px -28px rgba(60,30,110,.45);margin-bottom:14px}
 </style>
 <div class="app">
-<div class="top"><img src="img/ob.svg" alt="ob."><b style="font-size:18px">сад</b><span class="sp"></span><span class="pill" id="dropP">💧 <span id="dropN">0</span></span><span class="pill" id="seedP">🌰 <span id="seedN">0</span></span></div>
+<div class="top"><img src="img/ob.svg" alt="ob."><b style="font-size:18px">garden</b><span class="sp"></span><span class="pill" id="dropP">💧 <span id="dropN">0</span></span><span class="pill" id="seedP">🌰 <span id="seedN">0</span></span></div>
 
 <!-- GARDEN -->
 <style>
@@ -225,7 +225,7 @@ const POS=[[.47,.8],[.64,.84],[.8,.74],[.36,.62],[.62,.6],[.93,.6]];
 const REV=[[.55,.72,.3],[.32,.58,.32],[.22,.25,.36],[.5,.22,.3],[.72,.33,.36],[.5,.55,1.1]];
 const PR=['Ти неймовірна!','Ще одна краплинка!','Мозок каже дякую!','Ось це темп!','Ти молодець, серйозно!','Маленький крок, великий кайф!','Сад це відчув!'];
 const CH=['ronbi','konbi','sonechko','hmara','olivets','lilia_wow'];
-const QUICK=['Вмилась','Випила води','Поїла','Записала ідею','Зняла сторіз','Вийшла на вулицю','Відповіла на повідомлення','Прибрала стіл'];
+const QUICK=['Вмилась','Поїла','Відпочила','Побула з собою','Випила води','Записала ідею','Зняла сторіз','Вийшла на вулицю','Відповіла на повідомлення','Прибрала стіл'];
 const $=id=>document.getElementById(id);
 const pl=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -255,7 +255,7 @@ function garden(){const P=progress();
  const ms=REV.map(([x,y,r],k)=>{const k2=Math.max(0,Math.min(1,P*REV.length-k));return `radial-gradient(circle at ${x*100}% ${y*100}%,#000 ${k2*r*55}%,transparent ${k2*r*80+.1}%)`}).join(',');
  $('col').style.webkitMaskImage=ms;$('col').style.maskImage=ms;
  $('gLvl').textContent=P<.15?'Сад спить':P<.4?'Сад прокидається':P<.75?'Сад оживає':'Сад цвіте!';
- $('lil').src='img/'+(P<.08?'lilia_sleep':P<.3?'lilia_smile':'lilia_wow')+'.png';
+ $('lil').src='img/'+(P<.08?'lilia_sleep':P<.3?'lilia_smile':'lilia_smile')+'.png';
  $('plots').innerHTML=S.plots.map((p,i)=>{const [x,y]=POS[i];const sel=i===S.sel?' sel':'';
   if(p.f==null)return `<button class="plot${sel}" data-p="${i}" style="left:${x*100}%;top:${y*100}%" aria-label="Порожня грядка"><span class="em">+</span></button>`;
   const [src,sc]=gsprite(p);return `<button class="plot${sel}${lvl(p.g)>=4?' glow':''}${POP===i?' pop':''}" data-p="${i}" style="left:${x*100}%;top:${y*100}%;width:${18*sc}%" aria-label="${esc(FL.find(f=>f.i===p.f).n)}"><img src="${src}" alt=""></button>`}).join('');
