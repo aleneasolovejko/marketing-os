@@ -163,6 +163,21 @@ html{overflow-x:hidden}
 .stage .s-ball{position:relative;order:1;left:auto;bottom:auto;width:min(46%,260px);margin-bottom:-3%;z-index:2}
 .stage .s-col{position:relative;order:2;left:auto;bottom:auto;width:min(30%,170px);z-index:1}
 .stage .s-cl2{z-index:3}
+
+.stage .s-shell{width:min(70%,400px);margin-bottom:-6%}
+.s-shell .halo{top:45%;width:120%}
+.pearl{position:absolute;left:50%;top:44%;width:13%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F6EEE2 35%,#D9CBB8 70%,#B9A88F);box-shadow:0 0 30px 10px rgba(255,240,210,.85),0 0 80px 30px rgba(255,220,160,.45);animation:pearl 3.5s ease-in-out infinite}
+@keyframes pearl{50%{box-shadow:0 0 40px 16px rgba(255,244,220,1),0 0 120px 50px rgba(255,220,160,.6)}}
+.stage .s-col{width:min(34%,190px)}
+.minic{position:absolute;height:120%;left:50%;bottom:-6%;translate:-50% 0;filter:drop-shadow(0 8px 14px rgba(23,40,79,.3))}
+.flow span.on{overflow:visible}
+#inside .head{position:relative}
+.aiball{position:relative;width:min(220px,40vw);margin:0 10px -10px auto;animation:float 6s ease-in-out infinite}
+.aiball img{position:relative;width:100%;display:block;filter:drop-shadow(0 20px 26px rgba(23,40,79,.3))}
+.aiball .halo{position:absolute;left:50%;top:38%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,200,.7),transparent);animation:pulse 4s ease-in-out infinite}
+.aiball .mist{position:absolute;left:12%;top:8%;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.6),transparent 40%,rgba(160,200,255,.5),transparent 70%);mix-blend-mode:screen;filter:blur(6px);animation:spin 8s linear infinite}
+@media(max-width:760px){.aiball{margin:10px auto 0}}
+#inside .head{flex-wrap:wrap}#inside .head .sig{flex-basis:auto;margin:10px 0 44px!important;transform:rotate(-3deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -215,7 +230,7 @@ html{overflow-x:hidden}
   <div class="stage" id="stage" aria-hidden="true">
    <img class="s-cl s-cl1" src="img/mood/khmara.webp" alt="">
    <img class="s-col" src="img/mood/kolona.webp" alt="">
-   <div class="s-ball" id="ball"><span class="halo"></span><img src="img/mood/kulia.webp" alt=""><span class="mist"></span></div>
+   <div class="s-ball s-shell" id="ball"><span class="halo"></span><img src="img/mood/mushlia.webp" alt=""><span class="pearl"></span></div>
    <img class="s-cl s-cl2" src="img/mood/khmara.webp" alt="">
    <i class="tw t1"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t2"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t3"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t4"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i>
   </div>
@@ -242,7 +257,7 @@ html{overflow-x:hidden}
  <span class="lab">Знайомо?</span>
  <h2>Блог <em>без системи</em></h2>
  <p class="sub">ідеї в нотатках, стратегія в голові, а клієнтів усе немає</p>
- <div class="flow"><span>Хаос<br>ідей</span><i></i><span class="on"><img class="minib" src="img/mood/kulia.webp" alt=""><b>Одна<br>система</b></span><i></i><span>Перші<br>клієнти</span></div>
+ <div class="flow"><span>Хаос<br>ідей</span><i></i><span class="on"><img class="minic" src="img/mood/kolona.webp" alt=""><b>Одна<br>система</b></span><i></i><span>Перші<br>клієнти</span></div>
  <q>Ти робиш красиво, але блог живе ривками: тиждень щодня, потім місяць тиші. ob.content збирає все в один спокійний день</q>
 </div></section>
 
@@ -270,7 +285,7 @@ html{overflow-x:hidden}
 @media(max-width:760px){.row{grid-template-columns:50px minmax(0,1fr)}.row p{grid-column:2;margin-top:8px}}
 </style>
 <section class="sec" id="inside"><div class="w">
- <div class="head rv"><div><span class="lab">Що всередині</span><h2>Команда AI-помічників <em>і планер, що не тисне</em></h2></div><span class="sig">усе в одному місці</span></div>
+ <div class="head rv"><div><span class="lab">Що всередині</span><h2>Команда AI-помічників <em>і планер, що не тисне</em></h2></div><div class="aiball" aria-hidden="true"><span class="halo"></span><img src="img/mood/kulia.webp" alt=""><span class="mist"></span></div><span class="sig">усе в одному місці</span></div>
  <p class="rv" style="max-width:600px;color:var(--soft);margin-top:24px">На старті коротко розповідаєш про себе і свій проєкт. Далі просто кажеш голосом «склади стратегію» чи «дай ідеї для рілс», і помічник робить це за готовими конструкторами</p>
  <div class="rows" id="rows"></div>
 </div></section>
@@ -368,7 +383,7 @@ html{overflow-x:hidden}
 @media(max-width:900px){.plans,.live{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="plans"><div class="w">
- <img class="shell" src="img/mood/mushlia.webp" alt="" aria-hidden="true"><div class="head rv"><div><span class="lab">Тарифи</span><h2>Обери <em>свій формат</em></h2></div></div>
+ <div class="head rv"><div><span class="lab">Тарифи</span><h2>Обери <em>свій формат</em></h2></div></div>
  <p class="rv" style="max-width:600px;color:var(--soft);margin-top:24px">Почни з безкоштовного Free, а платні тарифи спробуй 7 днів безкоштовно. Скасувати можна будь-коли, твої записи нікуди не зникнуть</p>
  <div class="plans">
   <div class="pl rv"><span class="tg">Безкоштовно</span><h3>Free</h3><div class="pr">$0 <small>/ назавжди</small></div><ul><li>План на сьогодні до 3 задач</li><li>Сад і краплі за виконані кроки</li><li>AI-помічник: 3 повідомлення на день</li><li>Перший урок «З чого почати блог»</li></ul><div class="tr">без картки</div><a class="btn o" href="app/">Почати безкоштовно</a></div>
