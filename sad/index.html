@@ -366,7 +366,33 @@ hdr();const h0=location.hash.slice(1);go(TABS.some(t=>t[0]===h0)?h0:'sad');
 if(!S.seen){S.seen=1;save();setTimeout(()=>say('Привіт! Посади першу насінинку'),600)}
 }
 </script>
-<style id="ob-sky">
+<style id="ob-sky">html body .card{background:rgba(250,246,238,.82)!important;box-shadow:0 18px 40px -26px rgba(23,40,79,.4)!important;border:1px solid rgba(23,40,79,.1)}
+html body .seeds .btn,html body .tile{background:rgba(255,255,255,.7)!important;background-image:none!important;color:#17284F!important;border:1px solid rgba(23,40,79,.12)!important}
+html body .seeds .btn *{color:#17284F!important}
+html body .scene{background:radial-gradient(110% 80% at 50% 25%,rgba(255,255,255,.6),rgba(227,235,245,.5) 60%,rgba(201,216,236,.5))!important}
+html body nav button.on,html body .tab.on,html body [aria-current]{background:#17284F!important;background-image:none!important;color:#F3EBDD!important}
+html body:before,html body.inapp:before,html.mg-day body:before,html.mg-night body:before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;background:url(../img/mood/nebo-blakytne.jpg) center/cover no-repeat!important;opacity:1!important;transform:translateZ(0)}
+html body .obfab{background:#17284F!important;background-image:none!important;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(23,40,79,.5)!important}
+html body .obfab>*{display:none!important}html body .obfab:after{content:"✦";color:#F3EBDD;font-size:24px}
+img[src*="rib-"],img[src*="wave.svg"]{display:none!important}
+
+/* ===== ob sky UI (like site) ===== */
+html body *,html body .sheet *,html body .agdrawer *{font-family:"PX",system-ui,sans-serif!important;font-synthesis:none}
+html body h1,html body h2,html body h3,html body .agdrawer h2,html body .agdrawer h3{font-family:"PF",Georgia,serif!important;font-weight:400!important}
+html body h1 em,html body h2 em,html body h3 em,html body h2 .gr,html body em.gr{background:none!important;-webkit-text-fill-color:#E2602A!important;color:#E2602A!important;font-family:"PF",Georgia,serif!important;font-style:italic}
+img[src*="/rk/face-"],img[src*="/ob/emo/"],img[src*="ladybug"],img[src*="/rk/3d/ronbi"],img[src*="/rk/3d/konbi"],img[src*="/rk/3d/lilia"],img[src*="/rk/3d/olivets"],img[src*="/rk/3d/sonechko"],img[src*="/rk/3d/hmara"],img[src*="char-"],img[src*="k-mark"],img[src*="r-mark"],img[src*="/st/ura"],.otm-fs,svg.mechr{display:none!important}
+html body .meav2{background:rgba(250,246,238,.85)!important;border:1px solid rgba(23,40,79,.15)!important;display:grid;place-items:center}
+html body .meav2:after{content:"✦";color:#E2602A;font-size:26px;line-height:1}
+html body :is(.rkweek,.rkt-ai,.rkt-tile,.cmd.rkt-ask,.obgoal,.obtrial,.obx,.ucard,.bx,.k-rd,.k-quiz,.k-plan,.dch,.tabbar,.dy,.mg-tbtn,.vorb){background:rgba(250,246,238,.8)!important;background-image:none!important;border:1px solid rgba(23,40,79,.12)!important;box-shadow:0 10px 30px -20px rgba(23,40,79,.35)!important;color:#17284F!important}
+html body .dy.on{background:#17284F!important;color:#F3EBDD!important}
+html body .dy.on *{color:#F3EBDD!important}
+html body :is(.otmb,.obaib,.obtrn,.bx.cli,.bx.podb,.obdayb,.addb,.ogb,.tbtn,.sx){background:#17284F!important;background-image:none!important;color:#F3EBDD!important;border:0!important;box-shadow:none!important}
+html body :is(.otmb,.obaib,.obtrn,.bx.cli,.bx.podb,.obdayb) *{color:#F3EBDD!important}
+html body :is(.cmdgo,.tabbar button.on){background:#E2602A!important;background-image:none!important;color:#fff!important}
+html body :is(.b1,.b2,.b3,.obtrn em){background:transparent!important;border:1px solid currentColor;color:inherit!important;font-style:normal}
+html body,html body #main,html body .ws,html body .space{background:transparent!important;background-image:none!important}
+html body .rk-lines,html body .wave,html body [class*="ribbon"]{display:none!important}
+
 @font-face{font-family:"PF";font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"PF";font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"PF";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
