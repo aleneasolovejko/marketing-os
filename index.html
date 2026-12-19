@@ -178,6 +178,22 @@ html{overflow-x:hidden}
 .aiball .mist{position:absolute;left:12%;top:8%;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.6),transparent 40%,rgba(160,200,255,.5),transparent 70%);mix-blend-mode:screen;filter:blur(6px);animation:spin 8s linear infinite}
 @media(max-width:760px){.aiball{margin:10px auto 0}}
 #inside .head{flex-wrap:wrap}#inside .head .sig{flex-basis:auto;margin:10px 0 44px!important;transform:rotate(-3deg)}
+
+/* soft transitions */
+.dark{background:linear-gradient(180deg,rgba(125,166,219,0) 0%,rgba(125,166,219,.5) 18%,rgba(125,166,219,.5) 82%,rgba(125,166,219,0) 100%)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dark em,.dark .sub em{color:var(--dune)!important}
+.pain .sub{color:var(--ink)!important;opacity:.85}
+.rdug{background:linear-gradient(180deg,rgba(125,166,219,0),rgba(125,166,219,.45) 15%,rgba(125,166,219,.45) 85%,rgba(125,166,219,0))!important}
+.rdug .ph{-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.band{-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);margin-top:60px}
+.rip{border-width:1px;border-color:rgba(255,236,200,.35)}
+.s-cl,.fcl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 75%,transparent);mask-composite:intersect}
+.stage .s-shell{margin-bottom:-9%}
+.stage .s-cl2{right:auto;left:50%;bottom:-8%;width:130%;transform:translateX(-50%) scaleX(-1);animation:none}
+@media(max-width:860px){.stage{min-height:460px;margin:10px -28px 0}.stage .s-cl1{display:none}.stage .s-cl2{width:160%}.stage .s-shell{width:min(72%,300px)}.stage .s-col{width:min(30%,130px)}}
+.stage .s-cl2{bottom:-26%!important;width:115%!important;opacity:.9}
+@media(max-width:860px){.stage .s-cl2{width:130%!important;bottom:-22%!important}.stage{min-height:520px}}
+@media(min-width:861px){.stage .s-shell{width:min(82%,460px)}.stage .s-col{width:min(36%,210px)}.stage .s-cl1{width:70%;left:-10%;top:2%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
