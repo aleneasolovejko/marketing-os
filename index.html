@@ -207,6 +207,34 @@ body:after{display:none!important}
 .s-ball .mist,.aiball .mist{filter:none!important;mix-blend-mode:normal!important;opacity:.45}
 .s-ball,.aiball,.s-cl,.fcl,.tw,.minic,.pearl,.halo{will-change:transform}
 .row{transition:background .3s!important}.row:hover{transform:none!important}
+
+/* hero: text centred, clouds rise from below */
+.hero .w{grid-template-columns:1fr!important;text-align:center;justify-items:center}
+.hero .lead,.hero .meta,.hero .acts{margin-left:auto!important;margin-right:auto!important;justify-content:center}
+.hero .meta{grid-template-columns:repeat(3,auto)!important}
+.hero h1{max-width:900px}
+.stage{min-height:0!important;height:clamp(160px,22vw,300px);width:100vw;margin:-40px 0 0!important;display:block!important;overflow:visible}
+.stage .s-cl2{position:absolute;left:50%!important;bottom:-30%!important;width:min(1400px,170vw)!important;transform:translateX(-50%)!important;opacity:.95}
+@media(max-width:600px){.hero .meta{grid-template-columns:1fr 1fr!important}}
+
+.hero{padding-bottom:clamp(180px,24vw,320px)!important;overflow:hidden;position:relative}
+.hero .w{position:relative;z-index:2}
+.hero:after{content:"";position:absolute;left:50%;bottom:-2%;width:min(1500px,190vw);aspect-ratio:1000/717;transform:translateX(-50%) translateY(30%);background:url(img/mood/khmara.webp) center/contain no-repeat;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(180deg,#000 40%,transparent 72%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(180deg,#000 40%,transparent 72%);mask-composite:intersect;animation:cloudup 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cloudup{from{opacity:0;transform:translateX(-50%) translateY(50%)}}
+.hero .acts{padding-bottom:0!important}
+
+/* clean: no colour bands */
+html body .dark,html body .rdug,html body .pl.best{background:transparent!important;box-shadow:none!important}
+html body .pl.best{background:rgba(250,246,238,.82)!important;border:1px solid #C9A35A!important}
+html body .dark h2 em,html body .dark em{color:var(--dune)!important}
+.about .who{margin-bottom:26px!important}
+/* smooth stagger */
+.rows .row.rv:nth-child(2){transition-delay:.06s!important}.rows .row.rv:nth-child(3){transition-delay:.12s!important}.rows .row.rv:nth-child(4){transition-delay:.18s!important}
+.plans .pl.rv:nth-child(2){transition-delay:.1s!important}.plans .pl.rv:nth-child(3){transition-delay:.2s!important}
+.faq .q.rv:nth-child(even){transition-delay:.08s!important}
+.btn,.q,.pl{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .4s,color .4s!important}
+.pl:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(23,40,79,.35)}
+.q .a{transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -256,14 +284,7 @@ body:after{display:none!important}
    <div class="meta"><div><small>Що</small><b>AI-помічники і планер</b></div><div><small>Де</small><b>Браузер і телефон</b></div><div><small>Ціна</small><b>Free назавжди</b></div></div>
    <div class="acts"><a class="btn" href="app/">Почати безкоштовно →</a><a class="btn o" href="#inside">Що всередині</a></div>
   </div>
-  <div class="stage" id="stage" aria-hidden="true">
-   <img class="s-cl s-cl1" src="img/mood/khmara.webp" alt="">
-   <img class="s-col" src="img/mood/kolona.webp" alt="">
-   <div class="s-ball s-shell" id="ball"><span class="halo"></span><img src="img/mood/mushlia.webp" alt=""><span class="pearl"></span></div>
-   <img class="s-cl s-cl2" src="img/mood/khmara.webp" alt="">
-   <i class="tw t1"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t2"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t3"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i><i class="tw t4"><svg viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></svg></i>
-  </div>
- </div>
+   </div>
 </section>
 
 <style>
