@@ -3976,7 +3976,7 @@ const PRODUCTS=[
  {id:'strategy',tag:'Під ключ',title:'Контент-стратегія',kind:'Стратегія для твого блогу',price:'від $1 000',img:'aura-rose.jpg',orb:'orb-pearl.png',desc:'Розпаковка, аудиторія, рубрики, формати і сценарії, щоб почати публікуватись уже наступного тижня',code:'СТРАТЕГІЯ'}];
 const HOUSES=[['Гафелпаф','Демо наживо','$222','4 дзвінки зі мною, старт у середині січня'],['Рейвенклов','Уроки в записі','$222','Без обмеження місць, у своєму темпі'],['Ґрифіндор','Група зі мною','$333','13 місць, дзвінки й перевірка домашніх'],['Слизерин','Особисто','$999','3 місця, індивідуальна робота']];
 const BV_MODULES=[['I','Філософський камінь','Розпаковка особистого бренду'],['II','Таємна кімната','Конкуренти і позиціонування'],['III','В’язень бульбашки','Аналіз цільової аудиторії'],['IV','Кубок вогню','Стратегія контенту під продажі'],['V','Орден контенту','Ідеї методом «скелет і шкіра»'],['VI','Смертельні сценарії','Хуки, сценарії і зйомка рілс']];
-const ROOT=(/github\.io$/.test(location.hostname)||location.protocol==='file:')?(location.pathname.includes('/app/')?'../':''):'https://aleneasolovejko.github.io/marketing-os/';const ART=f=>(window.VEC&&window.VEC[f])||ROOT+'img/rk/art/'+f;
+const ROOT=location.pathname.includes('/app/')?'../':'';const ART=f=>(window.VEC&&window.VEC[f])||ROOT+'img/rk/art/'+f;
 S.acad={loaded:false,access:new Set(),lessons:[],view:null,lesson:null,adm:false,grants:[]};
 async function acadLoad(){if(!S.me){S.acad.loaded=true;return}try{const [a,l]=await Promise.all([sb.from('access').select('*'),sb.from('lessons').select('*').order('ord')]);
  S.acad.grants=a.data||[];S.acad.access=new Set((a.data||[]).filter(x=>(x.email||'').toLowerCase()===(S.me.email||'').toLowerCase()).map(x=>x.product));S.acad.lessons=l.data||[];
