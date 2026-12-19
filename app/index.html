@@ -3,7 +3,7 @@
 <head><script>try{if(!localStorage.getItem("mg_theme"))localStorage.setItem("mg_theme","day")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ob.content · Alena Solovejko</title>
+<title>ob.content · Alena Solovejko</title><meta name="claude:search" content="Застосунок ob.content для блогу творчих людей: план на сьогодні, AI-помічники для ідей, стратегії і сценаріїв, навчання, сад з краплями за виконані кроки. Світлий інтерфейс на тлі неба з хмарами, кремові картки, темно-сині кнопки.">
 <meta name="description" content="ob.content — робочий простір маркетолога від Alena Solovejko: від брифу до звіту в одній системі">
 <link rel="icon" href="../img/ob/ob.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6394,7 +6394,14 @@ var t=0,t2=0,t3=0;function q(){if(busy)return;clearTimeout(t);clearTimeout(t2);c
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes'&&m.attributeName==='data-obc')continue;if(m.type==='attributes'&&m.attributeName==='style'&&m.target.hasAttribute&&m.target.hasAttribute('data-obc'))continue;q();return}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 window.obContrast=fix;setTimeout(fix,300);
 })();
-</script><style id="ob-sky">html body #app .rkweek .dy.on b,html body #app .rkweek .dy.on small,html body #app .rkweek .dy.on span{color:#F3EBDD!important;-webkit-text-fill-color:#F3EBDD!important}
+</script><style id="ob-sky">html body *:not(svg):not(svg *){font-family:"PX",system-ui,sans-serif!important;font-synthesis:none!important}
+html body h1,html body h2,html body h3,html body h1 *,html body h2 *,html body h3 *{font-family:"PF",Georgia,serif!important;font-weight:400!important}
+html body h1 em,html body h2 em,html body h3 em,html body h2 span[style*="color"],html body h2 .or{font-style:italic}
+html body #app .sheet h2,html body .modal h2,html body [class*="team"] h2{font-family:"PF",Georgia,serif!important;font-weight:400!important;background:none!important;-webkit-text-stroke:0!important;text-shadow:none!important;color:#17284F!important}
+html body #app *,html body .sheet *,html body .agdrawer *{box-shadow:none}
+[data-obdark] *:not(svg):not(path){color:inherit}
+html body [data-obdark] small,html body [data-obdark] p{color:rgba(243,235,221,.8)!important}
+html body #app .rkweek .dy.on b,html body #app .rkweek .dy.on small,html body #app .rkweek .dy.on span{color:#F3EBDD!important;-webkit-text-fill-color:#F3EBDD!important}
 html body #app .tabbar button.on{background:#17284F!important;background-image:none!important}
 html body #app .tabbar button.on *{color:#F3EBDD!important}
 html body:before,html body.inapp:before,html.mg-day body:before,html.mg-night body:before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;background:url(../img/mood/nebo-blakytne.jpg) center/cover no-repeat!important;opacity:1!important;transform:translateZ(0)}
@@ -6451,5 +6458,39 @@ html body button,html body input,html body textarea,html body select{font-family
 #mosGate h1 em,#mosGate h2 em{color:#E2602A!important;background:none!important;-webkit-text-fill-color:#E2602A!important}
 #mosGate input{background:rgba(255,255,255,.7)!important;color:#17284F!important;border-color:rgba(23,40,79,.2)!important}
 html body .agdrawer{background:rgba(250,246,238,.96)!important}
-</style></body>
+</style><script id="ob-normalizer">
+(function(){
+const NAVY='#17284F',CREAM='#F3EBDD',GLASS='rgba(250,246,238,.84)',ORANGE='#E2602A';
+const SKIP=new Set(['IMG','SVG','PATH','CANVAS','VIDEO','SOURCE','SCRIPT','STYLE','LINK','META','HTML','BODY','BR','INPUT','TEXTAREA','OPTION','G','CIRCLE','RECT','LINE','POLYLINE','POLYGON','ELLIPSE','DEFS','STOP','LINEARGRADIENT','RADIALGRADIENT','USE','SYMBOL','TEXT','TSPAN']);
+function rgb(s){const m=s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
+function lum(c){return (0.299*c.r+0.587*c.g+0.114*c.b)/255}
+function isOrange(c){return c.r>200&&c.g<150&&c.b<100}
+function fix(el){
+  if(!el||el.nodeType!==1||SKIP.has(el.tagName.toUpperCase())||el.closest('svg'))return;
+  if(el.dataset.obn)return;el.dataset.obn='1';
+  const cs=getComputedStyle(el);const bi=cs.backgroundImage;let c=rgb(cs.backgroundColor);
+  const tg=el.tagName;
+  if(tg==='H1'||tg==='H2'||tg==='H3'||(el.parentElement&&/^H[123]$/.test(el.parentElement.tagName))){el.style.setProperty('font-family','"PF",Georgia,serif','important');el.style.setProperty('font-weight','400','important');el.style.setProperty('letter-spacing','0','important');el.style.setProperty('-webkit-text-stroke','0','important');el.style.setProperty('text-shadow','none','important');if(tg==='EM'||tg==='I')el.style.setProperty('font-style','italic','important')}
+  else{if(/Onest/i.test(cs.fontFamily))el.style.setProperty('font-family','"PX",system-ui,sans-serif','important');if(+cs.fontWeight>=600)el.style.setProperty('font-weight','400','important')}
+  const hasGrad=bi&&bi!=='none'&&bi.includes('gradient');
+  const hasArt=bi&&/\/art\/|aura|night|pearl|silk|orb-|iri-|rib-|wave/.test(bi);
+  if(hasGrad||hasArt){const g=rgb(bi)||c||{r:255,g:255,b:255,a:1};if(!c||c.a<.05)c=g;
+    if(el.tagName==='EM'||el.tagName==='SPAN'&&cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text'){el.style.setProperty('background','none','important');el.style.setProperty('-webkit-text-fill-color',ORANGE,'important');el.style.setProperty('color',ORANGE,'important');return}
+    el.style.setProperty('background-image','none','important');}
+  if(c&&c.a>0.25){
+    const r=el.getBoundingClientRect(); if(r.width<10&&r.height<10)return;
+    if(isOrange(c)&&r.width<220){el.style.setProperty('background-color',ORANGE,'important');el.style.setProperty('color','#fff','important');return}
+    if(lum(c)<0.42&&c.a<0.85){el.style.setProperty('background-color','rgba(23,40,79,'+(c.a*0.6).toFixed(2)+')','important');return}
+    if(lum(c)<0.42){el.style.setProperty('background-color',NAVY,'important');el.style.setProperty('color',CREAM,'important');el.dataset.obdark='1'}
+    else if(!(c.r>235&&c.g>230&&c.b>220&&Math.abs(c.r-c.b)<40)||hasGrad){el.style.setProperty('background-color',GLASS,'important');el.style.setProperty('color',NAVY,'important')}
+    else{el.style.setProperty('background-color',GLASS,'important')}
+    el.style.setProperty('border-color','rgba(23,40,79,.12)','important');
+  }
+}
+function walk(root){if(root.nodeType!==1)return;fix(root);root.querySelectorAll('*').forEach(fix)}
+function run(){document.documentElement.classList.remove('mg-night');document.documentElement.classList.add('mg-day');walk(document.body)}
+let q=[],t=0;new MutationObserver(ms=>{for(const m of ms){m.addedNodes.forEach(n=>q.push(n));if(m.type==='attributes'&&m.target.nodeType===1){delete m.target.dataset.obn;q.push(m.target)}}if(!t)t=requestAnimationFrame(()=>{t=0;const a=q;q=[];a.forEach(walk)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run);setTimeout(run,800);
+})();
+</script></body>
 </html>
